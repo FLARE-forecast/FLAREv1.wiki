@@ -1,0 +1,40 @@
+## FLARE Development Workflow
+
+The steps in the development of code and its packaging and deployment in containers for FLARE are outlined below
+
+### Repositories
+
+* Code for various FLARE modules resides in: https://github.com/FLARE-forecast/FLARE
+
+Note: FLARE code has been forked from https://github.com/CareyLabVT/FLARE in April 2020; development continues in that repository only for minor updates and bug fixes as needed for the SCC/Smart Reservoirs project
+
+* Dockerfiles, scripts and configuration files for FLARE containers reside in: https://github.com/FLARE-forecast/FLARE-containers
+
+Note: each FLARE container has its own branch in the FLARE-containers repository
+
+* Datasets curated for development and testing reside in: https://github.com/FLARE-forecast/test-data
+
+* FLARE containers are published on Dockerhub in: https://hub.docker.com/r/flareforecast
+
+* FLARE containers that run R will be built upon Rocker with Rstudio and tidyverse: https://hub.docker.com/r/rocker/tidyverse 
+
+### Container naming conventions
+
+* FLARE containers have a prefix FLARE- ; for instance, FLARE-QA-QC-FCR
+
+* FLARE containers under development/testing have a suffix -dev ; for instance, FLARE-QA-QC-FCR-dev
+
+### Code development and testing
+
+* During development, use the "dev" branch for FLARE code
+* Development of R code can be done from your own environment - e.g. Rstudio on your own desktop
+* To match the approach taken by our containers, ensure that all inputs/outputs should be retrieved from/pushed to GitHub test repositories - i.e., your code should work in a stateless fashion
+* Once you have gone through sufficient development/testing on your local environment, and would like to test on a FLARE container, commit your changes to the "dev" branch of the FLARE code
+** This triggers an automated build process to generate and publish a container image with -dev suffix 
+* Download and deploy the -dev container to your own computer for testing
+** We recommend a Linux environment to deploy your -dev container; this can be accomplished by running within a Linux Ubuntu virtual machine with VMware or VirtualBox, to mimic a production deployment environment
+** Set your container configuration files to run in interactive mode, and to ensure that all inputs/outputs should be retrieved from/pushed to GitHub test repositories
+* Once a -dev container has been successfully tested and you wish to have the changes committed to a production deployment
+** Issue a pull request for the FLARE "master" branch
+** The pull request needs to be reviewed by at least one other developer before committed
+** Commits to the master branch will triggers automated builds of production FLARE containers, which are then deployed in future forecast cycles by OpenWhisk
