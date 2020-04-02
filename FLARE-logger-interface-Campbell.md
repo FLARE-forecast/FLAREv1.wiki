@@ -14,8 +14,27 @@ This container is responsible for retrieving data from a Campbell Scientific dat
 This container is triggered by a timer
 
 ### Inputs and outputs
-This container has no inputs; it generates a CSV output with a time series of sensor data readings as an output. New readings are appended to this time series, and updates are pushed to a git repository.
+The inputs to this container, provided through the configuration file, are:
+* Name to be used for the CSV output file
+* Git server endpoint, repository, branch, and credentials to push updates
+
+The container generates a CSV output with a time series of sensor data readings as an output. New readings are appended to this time series, and updates are pushed to a git repository.
 
 ### Error logs
 
 ### Configuration file
+flare-logger-interface-campbell:
+  datalogger:
+    model                 : CR300            # device's model
+    interface             : WiredEthernet    # WiredEthernet, WiFi, or USB
+    output                : mylake_met.csv   # name of CSV file with logger measurements
+  git:  
+    local:                                   # local git repo is mounted from this volume from host
+      mounted_volume      : /home/user/flare-logger-interface-campbell                                    
+    remote:                                  # server, repo, branch, user where the data is committed to
+      server              : github.com
+      repository          : mylake/data.git
+      branch              : mylake_met
+      user                : gituser
+      private-ssh-key     : /home/user/.ssh/id_rsa
+
