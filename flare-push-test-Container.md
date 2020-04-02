@@ -9,7 +9,7 @@ Run the following steps in a terminal:
 **Step 1:** Run the `flare-install.sh` script to copy the required files into `/opt/flare` directory:
 
 ```bash
-source <(curl -s https://raw.githubusercontent.com/CareyLabVT/FLARE-containers/flare-push-test/flare-install.sh)
+source <(curl -s https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/flare-push-test/flare-install.sh)
 ```
 
 **Step 2:** Change the flare-config.yml file and update your GitHub user-name and user-email and any other settings you want:
@@ -29,19 +29,19 @@ It runs the container and the container runs `flare-container.sh` script and add
 
 Now, check in your web browser if you can see the new commit you just made in the repo:
 
-https://github.com/CareyLabVT/FLARE-containers/tree/test1
+https://github.com/FLARE-forecast/FLARE-containers/tree/test1
 
-https://github.com/CareyLabVT/FLARE-containers/tree/test2
+https://github.com/FLARE-forecast/FLARE-containers/tree/test2
 
 # Source Code
 
-https://github.com/CareyLabVT/FLARE-containers/tree/flare-push-test
+https://github.com/FLARE-forecast/FLARE-containers/tree/flare-push-test
 
 # Test Branches
 
-https://github.com/CareyLabVT/FLARE-containers/tree/test1
+https://github.com/FLARE-forecast/FLARE-containers/tree/test1
 
-https://github.com/CareyLabVT/FLARE-containers/tree/test2
+https://github.com/FLARE-forecast/FLARE-containers/tree/test2
 
 # Docker Hub Page
 
