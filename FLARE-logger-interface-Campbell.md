@@ -28,14 +28,13 @@ flare-logger-interface-campbell:
   datalogger:
     model                 : CR300            # device's model
     interface             : WiredEthernet    # WiredEthernet, WiFi, or USB
-    output                : mylake_met.csv   # name of CSV file with logger measurements
+    name                  : metsensor        # unique name for the logger; its output will be stored in a branch with the same name in the target git repo
   git:  
     local:                                   # local git repo is mounted from this volume from host
       mounted_volume      : /home/user/flare-logger-interface-campbell                                    
     remote:                                  # server, repo, branch, user where the data is committed to
       server              : github.com
       repository          : mylake/data.git
-      branch              : mylake_met
       user                : gituser
       private-ssh-key     : /home/user/.ssh/id_rsa
 ```
