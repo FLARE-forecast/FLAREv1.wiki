@@ -23,6 +23,7 @@ The container generates a CSV output with a time series of sensor data readings 
 ### Error logs
 
 ### Configuration file
+```yaml
 flare-logger-interface-campbell:
   datalogger:
     model                 : CR300            # device's model
@@ -37,4 +38,4 @@ flare-logger-interface-campbell:
       branch              : mylake_met
       user                : gituser
       private-ssh-key     : /home/user/.ssh/id_rsa
-
+```
