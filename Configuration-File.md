@@ -1,3 +1,7 @@
+The configuration file for FLARE containers uses the YAML format. Multiple containers that run on the same host are configured with the same YAML file; each container's configuration is preceded by the container's name, as in the example below.
+
+**Note: this is an example of the structure of the YAML file that may not reflect the latest configuration of a particular container. Please refer to each container's documentation in the FLARE wiki for the most up-to-date configuration information**
+
 ```yaml
 flare-logger-interface-campbell:
   datalogger:
