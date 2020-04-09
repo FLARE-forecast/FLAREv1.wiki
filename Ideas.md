@@ -6,3 +6,4 @@
 - Automate the initialization of GitLab Container
 - Monitor Nodes in the CLuster Using [Zabbix](https://www.zabbix.com/network_monitoring) or Similar Tools
 - Found a solution for retrying `git` command if it fails
+- Integrate all config files into a single one (Is it a good idea?)
