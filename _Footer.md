@@ -1,6 +1,6 @@
 [FLARE-forecast Website](http://flare-forecast.org) | [FLARE Wiki](home)
 
-                                             #  **OpenWhisk Setup on Ubuntu 18.04.4 LTS**
+# OpenWhisk Setup on Ubuntu 18.04.4 LTS**
 
 Reference: https://github.com/apache/openwhisk/tree/master/tools/ubuntu-setup
 
