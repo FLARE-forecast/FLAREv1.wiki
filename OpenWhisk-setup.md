@@ -1,1 +1,81 @@
-## Documentation for OpenWhisk setup at ACIS
+# Documentation for OpenWhisk setup at ACIS
+
+## OpenWhisk Setup on Ubuntu 18.04.4 LTS**
+
+Reference: https://github.com/apache/openwhisk/tree/master/tools/ubuntu-setup
+
+### Environment Setup and git clone
+
+```
+sudo apt-get install git -y
+
+git clone https://github.com/apache/openwhisk.git openwhisk
+
+sudo apt install openjdk-8-jre-headless
+
+cd openwhisk
+
+cd tools/ubuntu-setup && ./all.sh
+
+sudo apt-get install python-software-properties
+
+sudo apt-get install nodejs
+
+sudo apt install npm
+```
+
+### Build
+
+```
+sudo ./gradlew distDocker
+```
+
+### OpenWhisk Deploy
+
+Reference: https://github.com/apache/openwhisk/blob/master/ansible/README.md
+
+### Steps:
+
+```
+sudo apt-get install python-pip
+
+sudo pip install ansible==2.5.2
+
+sudo pip install jinja2==2.9.6
+
+ansible-playbook setup.yml
+
+ansible-playbook couchdb.yml
+
+ansible-playbook initdb.yml
+
+ansible-playbook wipe.yml
+
+ansible-playbook openwhisk.yml
+
+ansible-playbook postdeploy.yml
+
+ansible-playbook apigateway.yml
+
+ansible-playbook routemgmt.yml
+```
+
+### OpenWhisk Cli Configuration
+
+Reference: https://github.com/apache/openwhisk/blob/master/docs/cli.md
+
+The API host can be acquired from the edge.host property in whisk.properties file.
+
+### Steps:
+
+```
+./bin/wsk property set --apihost 172.17.0.1
+
+./bin/wsk property set --auth cat ansible/files/auth.guest
+```
+
+### Comments:
+
+- I faced one issue while running ansible-playbook openwhisk.yml command. I fixed this issue by using command - sudo iptables -P INPUT ACCEPT
+
+- I tried setting public ip in “/home/harshit/openwhisk/ansible/group_vars/all” file by setting variable whisk_api_host_name: "128.227.150.158" and rerunning ansible-playbook setup.yml, ansible-playbook openwhisk.yml, ansible-playbook apigateway.yml and ansible-playbook routemgmt.yml
