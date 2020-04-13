@@ -70,4 +70,4 @@ The API host can be acquired from the edge.host property in whisk.properties fil
 
 * I faced one issue while running ansible-playbook openwhisk.yml command. I fixed this issue by using command - sudo iptables -P INPUT ACCEPT
 
-* I tried setting public ip in “/home/harshit/openwhisk/ansible/group_vars/all” file by setting variable whisk_api_host_name: "128.227.150.158" and rerunning ansible-playbook apigateway.yml and ansible-playbook routemgmt.yml. But it is not setting public ip properly.
+* I tried setting public ip in “/home/harshit/openwhisk/ansible/group_vars/all” file by setting variable whisk_api_host_name: "128.227.150.158" and rerunning ansible-playbook setup.yml, ansible-playbook openwhisk.yml, ansible-playbook apigateway.yml and ansible-playbook routemgmt.yml
