@@ -9,3 +9,4 @@
 - Integrate all config files into a single one (Is it a good idea?)
 - Retry flare-external-driver-interface-noaa
 - What to do with logs, especially error logs?
+- Use [Bash3 Boilerplate](https://bash3boilerplate.sh/).
