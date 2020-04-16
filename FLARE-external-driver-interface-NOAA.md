@@ -21,22 +21,33 @@ This container is triggered on a daily timer
 ### Configuration file
 
 ```yaml
+## General Settings
+ssh-key:
+  private:
+git:
+  remote:
+    server: github.com
+    branch: master
+    user:
+      name:
+      email:
+## flare-external-driver-interface-noaa
 flare-external-driver-interface-noaa:
   noaa:
     site:
-      name                : fcre
-      latitude            : 37.27
-      longitude           : 79.9
+      name: fcre
+      latitude: 37.27
+      longitude: 79.9
   git:
     ssh-key:
-      private             : # /home/$USER/.ssh/id_rsa (default for non-root), /root/.ssh/id_rsa (default for root)
+      private:
     remote:
-      server              : github.com
-      repository          : FLARE-forecast/test-data
-      branch              : flare-external-driver-interface-noaa
+      server: github.com
+      repository: FLARE-forecast/test-data
+      branch: flare-external-driver-interface-noaa
       user:
-        name              :
-        email             :
+        name:
+        email:
 ```
 
 ### How to Run
@@ -46,7 +57,7 @@ Run the following steps in a terminal:
 **Step 1:** Run the `flare-install.sh` script to copy the required files into `/opt/flare` directory:
 
 ```bash
-source <(curl -s https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/flare-external-driver-interface-noaa/flare-install.sh)
+wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/flare-external-driver-interface-noaa/flare-install.sh | /bin/bash
 ```
 
 **Step 2:** Change the flare-config.yml file and update your GitHub user-name and user-email and any other settings you want:
