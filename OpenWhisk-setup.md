@@ -145,4 +145,7 @@ The API host can be acquired from the edge.host property in whisk.properties fil
 
 * Use ansible-playbook -i environments/<environment> openwhisk.yml to avoid wiping the data store. This is useful to start OpenWhisk after restarting your Operating System(Important).
 
+* Currently I am storing openwhisk temp files at /home/harshit/openwhisk_temp location. You can use it for checking all the openwhisk's component configuration and logs(for example Nginx logs and configuration is here)
+
+
 
