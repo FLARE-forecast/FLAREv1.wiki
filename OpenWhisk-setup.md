@@ -133,5 +133,16 @@ The API host can be acquired from the edge.host property in whisk.properties fil
 
 ### Comments:
 
-- I faced one issue while running ansible-playbook openwhisk.yml command. I fixed this issue by using command - sudo iptables -P INPUT ACCEPT
+* I faced one issue while running ansible-playbook openwhisk.yml command. I fixed this issue by using command - sudo iptables -P INPUT ACCEPT
+
+* You need to run initdb.yml every time you do a fresh deploy CouchDB to initialize the subjects database.
+
+* The wipe.yml playbook should be run on a fresh deployment only, otherwise actions and activations will be lost(Important).
+
+* Run postdeploy.yml after deployment to install a catalog of useful packages.
+
+* To use the API Gateway, you'll need to run apigateway.yml and routemgmt.yml.
+
+* Use ansible-playbook -i environments/<environment> openwhisk.yml to avoid wiping the data store. This is useful to start OpenWhisk after restarting your Operating System(Important).
+
 
