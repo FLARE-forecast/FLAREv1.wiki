@@ -34,6 +34,26 @@ sudo ./gradlew distDocker
 
 Reference: https://github.com/apache/openwhisk/blob/master/ansible/README.md
 
+### Setting public domain name: -
+
+Set public ip in “/home/harshit/openwhisk/ansible/group_vars/all” file by setting variable whisk_api_host_name: "cibr-flare1-pub.acis.ufl.edu"
+
+### Configuring SSL: -
+
+* Get the SSl certificate from certbot
+
+ https://certbot.eff.org/lets-encrypt/ubuntubionic-nginx
+
+* Copy the fullchain.pem and privkey.pem obtained from certbot to openwhisk/ansible/roles/nginx/files
+
+* Update the nginx certificate section on line number 235 & 236 in file file openwhisk/ansible/group_vars/all to our certificate name(We can also do it by setting environment variable)
+
+cert: "{{ nginx_ssl_server_cert | default('fullchain.pem') }}"
+
+key: "{{ nginx_ssl_server_key | default('privkey.pem') }}"
+
+* If you are setting certificate after initial setup then just run these commands after updating the certificate in group_vars/all file ansible-playbook setup.yml, ansible-playbook openwhisk.yml, ansible-playbook postdeploy.yml, ansible-playbook apigateway.yml, ansible-playbook routemanagement.yml(otherwise skip this step) 
+
 ### Steps:
 
 ```
@@ -74,24 +94,8 @@ The API host can be acquired from the edge.host property in whisk.properties fil
 ./bin/wsk property set --auth cat ansible/files/auth.guest
 ```
 
-### Configuring SSL: -
-
-* Get the SSl certificate from certbot
-
- https://certbot.eff.org/lets-encrypt/ubuntubionic-nginx
-
-* Copy the fullchain.pem and privkey.pem obtained from certbot to openwhisk/ansible/roles/nginx/files
-
-* Update the nginx certificate section on line number 235 & 236 in file file openwhisk/ansible/group_vars/all to our certificate name(We can also do it by setting environment variable)
-
-cert: "{{ nginx_ssl_server_cert | default('fullchain.pem') }}"
-
-key: "{{ nginx_ssl_server_key | default('privkey.pem') }}"
-
-* Run setup.yml, openwhisk.yml, postdeploy.yml, apigateway.yml, routemanagement.yml
 
 ### Comments:
 
 - I faced one issue while running ansible-playbook openwhisk.yml command. I fixed this issue by using command - sudo iptables -P INPUT ACCEPT
 
-- I tried setting public ip in “/home/harshit/openwhisk/ansible/group_vars/all” file by setting variable whisk_api_host_name: "128.227.150.158" and rerunning ansible-playbook setup.yml, ansible-playbook openwhisk.yml, ansible-playbook apigateway.yml and ansible-playbook routemgmt.yml
