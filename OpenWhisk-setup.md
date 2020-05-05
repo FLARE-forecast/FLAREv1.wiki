@@ -80,9 +80,9 @@ export OW_DB_PORT=<your couchdb port>
 
 db_provider=CouchDB
 
-db_username=admin
+db_username=**********
 
-db_password=****
+db_password=**********
 
 db_protocol=http
 
