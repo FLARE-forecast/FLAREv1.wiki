@@ -147,5 +147,7 @@ The API host can be acquired from the edge.host property in whisk.properties fil
 
 * Currently I am storing openwhisk temp files at /home/harshit/openwhisk_temp location. You can use it for checking all the openwhisk's component configuration and logs(for example Nginx logs and configuration is here)
 
+* /home/harshit/letsencrypt this folder contains all certbot files generated during certificate creation.
+
 
 
