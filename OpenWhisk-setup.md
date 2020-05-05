@@ -46,7 +46,7 @@ Set public ip in “/home/harshit/openwhisk/ansible/group_vars/all” file by se
 
 * Copy the fullchain.pem and privkey.pem obtained from certbot to openwhisk/ansible/roles/nginx/files
 
-* Update the nginx certificate section on line number 235 & 236 in file file openwhisk/ansible/group_vars/all to our certificate name(We can also do it by setting environment variable)
+* Update the nginx certificate section on line number 235 & 236 in file openwhisk/ansible/group_vars/all to our certificate name(We can also do it by setting environment variable also)
 
 cert: "{{ nginx_ssl_server_cert | default('fullchain.pem') }}"
 
