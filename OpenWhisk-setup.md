@@ -54,6 +54,42 @@ key: "{{ nginx_ssl_server_key | default('privkey.pem') }}"
 
 * If you are setting certificate after initial setup then just run these commands after updating the certificate in group_vars/all file ansible-playbook setup.yml, ansible-playbook openwhisk.yml, ansible-playbook postdeploy.yml, ansible-playbook apigateway.yml, ansible-playbook routemanagement.yml(otherwise skip this step) 
 
+### Setting CouchDb database on host and linking it with our openwhisk: 
+
+* Install Couchdb on host using Cluster setting. Follow the below url for help -
+
+  https://linuxize.com/post/how-to-install-couchdb-on-ubuntu-18-04/
+
+* Set the following environment variables before running ansible-playbook
+
+export OW_DB=CouchDB
+
+export OW_DB_USERNAME=<your couchdb user>
+
+export OW_DB_PASSWORD=<your couchdb password>
+
+export OW_DB_PROTOCOL=<your couchdb protocol>
+
+export OW_DB_HOST=<your couchdb host>
+
+export OW_DB_PORT=<your couchdb port>
+
+* After running setup.yml you can verify that database setting got updated properly in openwhisk/ansible/db_local.ini file if not you can update this file before proceeding further
+
+* Current setting is as follows: -
+
+db_provider=CouchDB
+
+db_username=admin
+
+db_password=****
+
+db_protocol=http
+
+db_host=10.244.32.173
+
+db_port=5984
+
 ### Steps:
 
 ```
