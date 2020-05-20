@@ -168,10 +168,16 @@ The API host can be acquired from the edge.host property in whisk.properties fil
 
 * * accessToken: Your GitHub personal access token
 
-    events: The GitHub event type of interest
+* * events: The GitHub event type of interest
 
 wsk trigger create myGitTrigger --feed /whisk.system/github/webhook --param username <your username> --param repository <your repository name> --param accessToken <your access Token> --param events <event name>
 
 ## Example:-
 
 wsk trigger create myGitTrigger --feed /whisk.system/github/webhook --param username harshitagrawal91 --param repository openwhisk_git_test --param accessToken 2528f1406a8hj490c5e53g667fc26631e8126c3de --param events push
+
+# Running Action In different Docker Container:
+
+Please refer below link:-
+
+https://github.com/apache/openwhisk/blob/master/docs/actions-docker.md
