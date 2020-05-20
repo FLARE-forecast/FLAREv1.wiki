@@ -150,4 +150,28 @@ The API host can be acquired from the edge.host property in whisk.properties fil
 * /home/harshit/letsencrypt this folder contains all certbot files generated during certificate creation.
 
 
+# GitHub Integration for Openwhisk
 
+* Generate a GitHub personal access token
+
+* While creating your personal access token, be sure to select the following scopes:
+
+* * repo: repo:status to allow access to commit status
+
+* * admin:repo_hook: write:repo_hook to allow the feed action to create your webhook
+
+* Create a trigger for the GitHub push event type by using your myGit/webhook feed. The parameters are as follows:
+
+* * username: The user name of the GitHub repository
+
+* * repository: The GitHub repository
+
+* * accessToken: Your GitHub personal access token
+
+* * events: The GitHub event type of interest
+
+wsk trigger create myGitTrigger --feed /whisk.system/github/webhook --param username <your username> --param repository <your repository name> --param accessToken <your access Token> --param events <event name>
+
+## Example:-
+
+wsk trigger create myGitTrigger --feed /whisk.system/github/webhook --param username harshitagrawal91 --param repository openwhisk_git_test --param accessToken 2528f1406a8hj490c5e53g667fc26631e8126c3de --param events push
