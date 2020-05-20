@@ -168,7 +168,7 @@ The API host can be acquired from the edge.host property in whisk.properties fil
 
 * * accessToken: Your GitHub personal access token
 
-* * events: The GitHub event type of interest
+    events: The GitHub event type of interest
 
 wsk trigger create myGitTrigger --feed /whisk.system/github/webhook --param username <your username> --param repository <your repository name> --param accessToken <your access Token> --param events <event name>
 
