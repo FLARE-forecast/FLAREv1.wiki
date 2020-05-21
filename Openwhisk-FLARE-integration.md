@@ -37,13 +37,13 @@ It should be possible to have a single image that can be used to run in both mod
 
 Follow the instructions [in this tutorial](https://medium.com/openwhisk/advanced-debugging-of-openwhisk-actions-518414636932) in your own computer. You should be able to start the openwhisk/nodejs6action Dockerhub container, and get to the point where you can init and run an action:
 
-'''
+```
 > invoke.py init hello.js 
 {"OK":true}
 
 > invoke.py run '{"name":"manual invoke"}'
 {"greeting":"Hello manual invoke!"}
-'''
+```
 
 #### Task 2: manual invoke, simple Python action
 
@@ -53,9 +53,9 @@ Repeat task 1, but now use a Python action instead of .js, using the openwhisk/p
 
 Repeat task 2, but now invoke using Openwhisk on the ACIS cluster, with something along the lines of:
 
-'''
+```
 wsk action create <ACTION_NAME> --docker <IMAGE>
-'''
+```
 
 #### Task 4: Openwhisk invoke, FLARE container
 
