@@ -180,9 +180,4 @@ wsk trigger create myGitTrigger --feed /whisk.system/github/webhook --param user
 
 Please refer below links:-
 
-* **Docker Action Documentation:** https://github.com/apache/openwhisk/blob/master/docs/actions-docker.md  
-* **Understanding and using Docker actions in IBM Bluemix OpenWhisk:** https://www.ibm.com/cloud/blog/docker-bluemix-openwhisk  
-* **Docker Action Sample Tutorial:** https://jamesthom.as/2017/01/openwhisk-docker-actions/  
-* **Sample:** https://stackoverflow.com/questions/39154762/how-do-i-make-a-python-docker-image-an-openwhisk-action  
-* **`openwhisk/dockerskeleton` Dockerfile:** https://hub.docker.com/r/openwhisk/dockerskeleton/dockerfile  
-* **`python:2.7.12-alpine` Dockerfile:** https://github.com/docker-library/python/blob/693a75332e8ae5ad3bfae6e8399c4d7cc3cb6181/2.7/alpine/Dockerfile  
+**Docker Action Documentation:** https://github.com/apache/openwhisk/blob/master/docs/actions-docker.md  
