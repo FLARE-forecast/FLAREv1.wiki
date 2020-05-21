@@ -29,4 +29,42 @@ It should be possible to have a single image that can be used to run in both mod
 * In Openwhisk mode, the container does not run FLARE code upon container startup - FLARE code is invoked through the API stub upon receiving the /init REST call from Openwhisk. This may involve some pre-FLARE-execution steps (e.g. download a snapshot of git local files), and post-FLARE-execution steps (e.g. upload new snapshot of git local files)
 
 
+## Near-term tasks:
+
+### Test manual invocation of a .js action without Openwhisk
+
+#### Task 1: manual invoke, simple Javascript action
+
+Follow the instructions [in this tutorial](https://medium.com/openwhisk/advanced-debugging-of-openwhisk-actions-518414636932) in your own computer. You should be able to start the openwhisk/nodejs6action Dockerhub container, and get to the point where you can init and run an action:
+
+'''
+> invoke.py init hello.js 
+{"OK":true}
+
+> invoke.py run '{"name":"manual invoke"}'
+{"greeting":"Hello manual invoke!"}
+'''
+
+#### Task 2: manual invoke, simple Python action
+
+Repeat task 1, but now use a Python action instead of .js, using the openwhisk/python3action Dockerhub container
+
+#### Task 3: Openwhisk invoke, simple Python action
+
+Repeat task 2, but now invoke using Openwhisk on the ACIS cluster, with something along the lines of:
+
+'''
+wsk action create <ACTION_NAME> --docker <IMAGE>
+'''
+
+#### Task 4: Openwhisk invoke, FLARE container
+
+Start with the flareforecast/flare-external-driver-interface-noaa Dockerhub container.
+
+Then, add Python, FLASK and whatever else is necessary to get the Openwhisk API endpoint up and running on port 8080. 
+
+Invoke the flare-forecast.sh script inside the modified flareforecast/flare-external-driver-interface-noaa container, using an Openwhisk action
+
+
+
 
