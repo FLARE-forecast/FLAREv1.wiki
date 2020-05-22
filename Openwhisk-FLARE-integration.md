@@ -34,7 +34,7 @@ In manual mode, the ${DIRECTORY_CONTAINER_SHARED} directory is setup as a result
 
 * pull a tar.gz ball from a LAN repository
 * untar it in ${DIRECTORY_CONTAINER_SHARED}
-* (run flare-forecast.sh)
+* (run flare-container.sh)
 * create a tar.gz from ${DIRECTORY_CONTAINER_SHARED}
 * push tar.gz ball to LAN repository
 
