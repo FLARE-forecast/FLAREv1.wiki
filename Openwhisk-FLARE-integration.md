@@ -91,7 +91,7 @@ wsk action create <ACTION_NAME> --docker <IMAGE>
 
 Start with the flareforecast/flare-external-driver-interface-noaa Dockerhub container.
 
-Then, add Python, FLASK and whatever else is necessary to get the Openwhisk API endpoint up and running on port 8080. 
+Then, add Python, FLASK and whatever else is necessary to get the Openwhisk API endpoint up and running on port 8080. It may be helpful to look at the [Openwhisk "skeleton" container](https://hub.docker.com/r/openwhisk/dockerskeleton) to see how they set up a container that can run an arbitrary executable (e.g. a shell script). 
 
 Invoke the flare-forecast.sh script inside the modified flareforecast/flare-external-driver-interface-noaa container, using an Openwhisk action
 
