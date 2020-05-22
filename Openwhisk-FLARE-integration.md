@@ -20,6 +20,36 @@ In this mode, the container image needs to have a Web service endpoint (e.g. FLA
 
 While in manual mode we can use a mounted volume for performance enhancements (e.g. local files that were downloaded from git repositories pulled in previous invocations), in Openwhisk mode we'll need to figure out a different mechanism. We can use gitlab containers running locally in the same LAN as the Openwhisk cluster to store this state. 
 
+### Volume mounts vs. save/restore
+
+In manual mode, the assumption of running in a single host with a mounted volume facilitates the deployment by an end-user - there is no need to configure a storage service. In Openwhisk mode, we can use the storage service to: 1) pack the contents of a working directory that might be used for another container downstream, 2) push it to a local storage service, 3) pull from a local storage service, and 4) unpack. Steps 1) and 2) happen at the end of the container's execution, while steps 3) and 4) happen at startup. In this way, we can emulate the behavior of the host volume mount, and avoid changes to the rest of the container.
+
+For instance, when running in manual mode, a docker container starts with:
+
+```
+docker run -v ${DIRECTORY_HOST_SHARED}/${CONTAINER}:${DIRECTORY_CONTAINER_SHARED} ${DOCKERHUB_ID}/${CONTAINER} ${DIRECTORY_CONTAINER}/${CONTAINER_SCRIPT}
+```
+
+In manual mode, the ${DIRECTORY_CONTAINER_SHARED} directory is setup as a result of docker run invocation, whereas in Openwhisk mode, - v cannot be used. Instead, the /run action within the container can proceed as follows:
+
+* pull a tar.gz ball from a LAN repository
+* untar it in ${DIRECTORY_CONTAINER_SHARED}
+* (run flare-forecast.sh)
+* create a tar.gz from ${DIRECTORY_CONTAINER_SHARED}
+* push tar.gz ball to LAN repository
+
+We need to be mindful of where to store and how to name these files that carry over from one container. One possibility could be:
+
+* use per-lake repository names, e.g. fcre-working-files
+* use per-forecast branch names, such as a [standard date/time format](https://en.wikipedia.org/wiki/ISO_8601), e.g. 2020-05-22T00:00Z
+* use per-container file names, e.g. flare-external-driver-interface-noaa.tgz
+
+We can have a cleanup container that removes old working files from storage
+
+### Dealing with ssh keys
+
+One of the key parameters we pass from host to container is ssh keys to authenticate to git server(s). In the absence of a host mount, it seems like one possibility would be to store these keys in CouchDB, as long as an Openwhisk action can retrieve them from the database and pass along to the /run API endpoint
+
 ### Container image design
 
 It should be possible to have a single image that can be used to run in both modes:
