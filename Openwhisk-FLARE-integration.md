@@ -44,7 +44,7 @@ We need to be mindful of where to store and how to name these files that carry o
 * use per-forecast branch names, such as a [standard date/time format](https://en.wikipedia.org/wiki/ISO_8601), e.g. 2020-05-22T00:00Z
 * use per-container file names, e.g. flare-external-driver-interface-noaa.tgz
 
-We can have a cleanup container that removes old working files from storage
+With this naming approach, a single Openwhisk cluster could run multiple lakes concurrently. We could have not only daily forecasts, but support other periods as well. We can have a cleanup container that removes old working files from storage
 
 ### Dealing with ssh keys
 
