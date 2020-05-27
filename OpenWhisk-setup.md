@@ -130,6 +130,19 @@ The API host can be acquired from the edge.host property in whisk.properties fil
 ./bin/wsk property set --auth cat ansible/files/auth.guest
 ```
 
+### Starting Openwhisk after a host reboot
+
+The following steps are needed to start Openwhisk after a host reboot:
+
+```
+ansible-playbook openwhisk.yml
+
+ansible-playbook postdeploy.yml
+
+ansible-playbook apigateway.yml
+
+ansible-playbook routemgmt.yml
+```
 
 ### Comments:
 
