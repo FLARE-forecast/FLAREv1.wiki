@@ -132,7 +132,7 @@ The API host can be acquired from the edge.host property in whisk.properties fil
 
 ### Starting Openwhisk after a host reboot
 
-The following steps are needed to start Openwhisk after a host reboot:
+The following steps are needed to start Openwhisk after a host reboot in cibr-flare1:
 
 ```
 ansible-playbook openwhisk.yml
@@ -142,6 +142,12 @@ ansible-playbook postdeploy.yml
 ansible-playbook apigateway.yml
 
 ansible-playbook routemgmt.yml
+```
+
+And in cibr-flare3 (couchdb):
+
+```
+sudo service couchdb restart
 ```
 
 ### Comments:
