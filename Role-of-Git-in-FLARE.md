@@ -1,5 +1,7 @@
 # Introduction
 
+A common question we encounter when describing FLARE is, what is the role of Git/GitHub in the system? The purpose of this document is to elaborate on the reasons behind the use of Git in FLARE, how it is used, and advantages and disadvantages compared to other related systems. We hope this will not only help clarify how FLARE leverages Git, but also help others in the community better understand if/where Git is a good choice for their systems.
+
 # What is Git?
 
 ## What is the difference between Git and GitHub?
