@@ -107,4 +107,11 @@ ansible-playbook apigateway.yml
 ansible-playbook openwhisk.yml
 ansible-playbook postdeploy.yml
 ```
-Now you're all set!
+
+Now you're all set! To test Openwhisk, run following commands.
+```
+wsk -i property get
+### try to invoke something
+wsk -i action invoke /whisk.system/utils/echo -p message hello --result
+```
+
