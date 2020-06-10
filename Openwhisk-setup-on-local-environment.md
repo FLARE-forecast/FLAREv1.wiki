@@ -92,7 +92,11 @@ cd openwhisk-cli
 ./gradlew compile -PbuildPlatforms=linux-386
 ```
 Simplify access to the wsk executable by moving or copying the wsk binary file to a path listed in your PATH environment variable. This will enable you to invoke the OpenWhisk CLI by just typing 'wsk' on the command line from anywhere.
-`sudo cp ~/openwhisk-cli/build/linux-386/wsk /usr/local/bin/wsk`
+```
+sudo cp ~/openwhisk-cli/build/linux-386/wsk /usr/local/bin/wsk
+wsk property set --apihost 172.17.0.1
+wsk property set --auth `cat ~/openwhisk/ansible/files/auth.guest`
+```
 
 Then continue deploying it, these steps may take a long time. If some fails, try to rerun with `sudo`:
 ```
