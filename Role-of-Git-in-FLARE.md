@@ -25,17 +25,25 @@ In summary:
 * A person deploying FLARE *may elect to use GitHub* as a repository for convenience
 * A person deploying FLARE *may elect to use any other open-source Git server* as a repository
 
-## What are open-source implementations of Git available?
-
-Git has several open-source implementations, including [GitLab](https://gitlab.com/gitlab-org/gitlab-ce), [Gitea](https://gitea.io), [Gitbucket](https://github.com/gitbucket/gitbucket)
-
-In particular, GitLab has a Web interface and is deployable using containers, making it a good candidate for use in FLARE as an alternative (or complement to) GitHub.
-
 # Why is Git used in FLARE?
+
+FLARE has been designed to use Git as a framework to handle data transfers and storage. Having covered the basics of Git, let's dive deeper into a discussion of the several aspects that have motivated this choice.
 
 ## Git is an open protocol with a robust open-source software ecosystem
 
+One of the key motivations for using Git is that it's an open, mature, widely-used, and well-understood protocol. This means we can leverage Git for data transfers and storage, and expect a robust implementation. Getting reliable data transfer and storage right is a challenging problem - we don't want to reinvent the wheel with a custom solution.
+
+Git has several open-source implementations, including [GitLab](https://gitlab.com/gitlab-org/gitlab-ce), [Gitea](https://gitea.io), [Gitbucket](https://github.com/gitbucket/gitbucket). In particular, GitLab has a Web interface and is deployable using containers, making it a good candidate for use in FLARE as an alternative (or complement to) GitHub.
+
 ## Git implements a reliable transfer mechanism
+
+FLARE is an end-to-end distributed system that allows modules to run right next to where the data is captured by sensors. Small computers that run in the field - which we call *sensor gateways* - provide the starting point for data driving the execution of FLARE. Sensor gateways read from data loggers to retrieve raw sensor data, and need to securely transfer data to storage servers that "feed" the next stages in the FLARE workflow.
+
+Think of sensor gateways as small, field-hardened computers that run Linux - an example device we use is the [fitlet2](https://fit-iot.com/web/products/fitlet2/). These gateways run at the *edge* of the network, in conditions that are very different from a conventional cloud system: they may be battery-powered and run only a fraction of the time, and they may be connected to the Internet via cell phone links that are unreliable. Bottom line, there are many chances for things to go wrong during transfers, such as: the cell link may disconnect for long periods of time, or the device may be powered off when a battery is drained. 
+
+What we need is a mechanism that ensures that, no matter how many times a device restarts, or a cell link disconnects, that a transfer is accomplished in a reliable fashion. Git provides this capability: if a device powers off or gets disconnected during a transfer, Git will ensure that the transfer is properly resumed when the device is back on and connected. 
+
+Git uses [cryptography techniques for data assurance](https://git-scm.com/about/info-assurance). Regardless of how many retries are needed to perform a transfer, once it completes, we can be assured that when the transfer is eventually completed, we can be assured the information stored in the server matches the information sent by the client.
 
 ## Git only transfers differences
 
