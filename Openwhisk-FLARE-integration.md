@@ -87,16 +87,51 @@ Repeat task 2, but now invoke using Openwhisk on the ACIS cluster, with somethin
 wsk action create <ACTION_NAME> --docker <IMAGE>
 ```
 
-#### Task 4: Openwhisk invoke, FLARE container
+#### Task 4: Openwhisk invoke, FLARE container, first step
 
-Start with the flareforecast/flare-external-driver-interface-noaa Dockerhub container.
+Start with the flareforecast/flare-external-driver-interface-noaa Dockerhub container. 
 
 Then, add Python, FLASK and the actionproxy.py script to get the Openwhisk API endpoints for /init and /run up and running on port 8080. It may be helpful to look at the [Openwhisk "skeleton" container](https://hub.docker.com/r/openwhisk/dockerskeleton) to see how they set up a container that can run an arbitrary executable (e.g. a shell script).
 
-Take a look at actionproxy.py within the "skeleton" container - this is what they use to run code within the container, and we should be able to reuse it to run the flare-forecast.sh script from Openwhisk.
+Take a look at actionproxy.py within the "skeleton" container - this is what they use to run code within the container, and we should be able to leverage it as a starting point.
 
-Invoke the flare-forecast.sh script inside the modified flareforecast/flare-external-driver-interface-noaa container, using an Openwhisk action
+* For the /init web service endpoint: I don't think we need to do anything, since we already have all the code we need inside our
+* For the /run endpoint: implement it such that it just runs a simple hello_world.sh shell script (just a simple script that echoes hello world will suffice)
 
+Create your own DockerHub account - you'll need to save and publish this modified container to DockerHub to test invoking from OpenWhisk
 
+Use a wsk action to start your modified container, with no arguments associated with the action. Check that it invokes the hello_world.sh script inside your modified container
 
+#### Task 5: Openwhisk invoke, FLARE container, second step
+
+Extend what you did in task 4, but now instead of running the simple hello_world.sh script, try:
+
+* Passing the following arguments through the /run endpoint: a lake name (a string, e.g. "fcre"), a container name (also a string, e.g. flare-external-driver-interface-noaa), a server IP, a user name, and an SSH key
+* Create and run a new script, echo_whisk_arguments.sh script, that reads these arguments, and echoes them out
+
+Publish this new version of the container, and test it again, now invoking with arguments
+
+#### Task 6: Openwhisk invoke, FLARE container, third step
+
+Extend what you did in task 5, but now instead of just echoing arguments out, use them to fetch data from a Git repository in your GitLab container:
+
+* Create a repository on the GitLab server with the lake name, and a branch with the container name, and store a tar.gz file there that contains just a config.yml file
+* Create and run a new script, flare_pullworkdir.sh that does the following: 
+* Uses the IP, user name, and SSH key to connect to the GitLab server
+* Checks out the container name branch from the lake name repository
+* Unzip/untar the file in a working directory within the container
+* Echoes the content of the config.yml file
+
+Test this modified container to ensure you can see the config.yml file output
+
+#### Task 7: Openwhisk invoke, FLARE container, fourth step
+
+Extend what you did in task 5, but now instead of just echoing the config.yml file, you should set it up so that it is fed to flare_container.sh. Get a sample config.yml file from Vahid for testing. You should ensure that flare_container.sh runs properly, and that it downloads data from NOAA
+
+#### Task 8: Openwhisk invoke, FLARE container, fifth step
+
+Now develop the flare_pushworkdir.sh script that:
+
+* tar+gzips the working directory (where the NOAA data should have been downloaded to)
+* uploads to the repo/branch for this container name
 
