@@ -9,7 +9,7 @@ The guide is based on [the OpenWhisk Ansible README](https://github.com/openwhis
 ```
 sudo apt-get update
 sudo apt-get upgrade
-sudo apt-get install git python-pip python-setuptools build-essential libssl-dev libffi-dev python-dev software-properties-common
+sudo apt-get install curl git python-pip python-setuptools build-essential libssl-dev libffi-dev python-dev software-properties-common
 sudo pip install ansible==2.5.2
 sudo pip install jinja2==2.9.6
 ````
@@ -41,6 +41,7 @@ We're using a self-hosted CouchDB here, but you can choose to skip this step and
 
 ```
 sudo apt-get install -y apt-transport-https gnupg ca-certificates
+curl -L https://couchdb.apache.org/repo/bintray-pubkey.asc | sudo apt-key add -
 echo "deb https://apache.bintray.com/couchdb-deb bionic main" | sudo tee -a /etc/apt/sources.list.d/couchdb.list
 sudo apt-get update
 sudo apt-get install couchdb -y
