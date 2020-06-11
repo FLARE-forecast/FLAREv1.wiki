@@ -77,4 +77,4 @@ Note that, while Git is used at the core of FLARE data transfers, it does not ne
 
 For example, a FLARE workflow may generate outputs that are committed to long-term data repositories, such as [EDI](https://environmentaldatainitiative.org/). Such repositories may have custom APIs and metadata requirements to publish data that is [FAIR - Findable, Accessible, Interoperable, and Reusable](https://www.go-fair.org/go-fair-initiative/). FLARE modules/containers can be designed to retrieve data from FLARE Git servers, prepare metadata, package and publish to a long-term repository such as EDI.
 
-# What are the challenges in using Git in FLARE?
+# What are the challenges/limitations in using Git in FLARE?
