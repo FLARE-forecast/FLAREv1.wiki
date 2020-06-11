@@ -45,11 +45,21 @@ What we need is a mechanism that ensures that, no matter how many times a device
 
 Git uses [cryptography techniques for data assurance](https://git-scm.com/about/info-assurance). Regardless of how many retries are needed to perform a transfer, once it completes, we can be assured that when the transfer is eventually completed, we can be assured the information stored in the server matches the information sent by the client.
 
-## Git only transfers differences
+## Git only transfers differences for text files
 
-## Git supports version control
+Files that are retrieved from data loggers by sensor gateways tend to be text-based - such as a CSV file where each row has a timestamp and columns with the various fields/observations read from sensors. 
+
+It is simple to append new measurements to a text CSV file - data loggers can be programmed to do so. With Git, we can be assured that although a file grows in size with appends, only the differences are transferred. This reduces network usage (which is important when using cell data plans), while keeping the process of buffering and sending data simple. 
+
+We want the sensor gateways to be as simple as possible in terms of the software they run - by appending measurements to a file and using Git to reliably transfer differences, the gateway software does not need to worry about corner cases such as restarts in the middle of multi-file transfers. 
+
+## Git keeps track of versions
+
+Another benefit of using Git is that we have visibility into every single update to a file. This is especially important when something unexpected happens that may require manual troubleshooting. For instance, if problems arise in a sensor that lead to problems in the data during a period of time, it is possible to isolate the problem (and possibly correct the data) by zooming in to a particular version.
 
 ## Git is familiar to many practitioners in the ecology and forecasting communities
+
+For usability and productivity, it is important to expose interfaces that are relatively familiar to our target end users. One could argue that a custom system, or an alternative system to Git might perform better in terms of data transfers and storage. However, using a system that has little to no adoption in a community creates a barrier to entry. Git, however, is used by many in the ecology community, and provides a familiar interface. We have had success in having FLARE used by ecology students in our projects, in no small part due to the fact that data is available and can be accessed from Git repositories.
 
 ## Git servers can be public or private without changes to FLARE
 
