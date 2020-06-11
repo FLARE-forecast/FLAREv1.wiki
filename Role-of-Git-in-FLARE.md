@@ -21,11 +21,15 @@ A flagship Git-based service on the Internet is [GitHub](https://github.com). Gi
 In summary:
 
 * FLARE relies on the *open Git protocol*
-* FLARE deployments *do not rely on GitHub*
-* A FLARE deployment *may* elect to use GitHub as a repository for convenience, but use of GitHub is not a requirement.
-
+* FLARE *does not require GitHub* to work
+* A person deploying FLARE *may elect to use GitHub* as a repository for convenience
+* A person deploying FLARE *may elect to use any other open-source Git server* as a repository
 
 ## What are open-source implementations of Git available?
+
+Git has several open-source implementations, including [GitLab](https://gitlab.com/gitlab-org/gitlab-ce), [Gitea](https://gitea.io), [Gitbucket](https://github.com/gitbucket/gitbucket)
+
+In particular, GitLab has a Web interface and is deployable using containers, making it a good candidate for use in FLARE as an alternative (or complement to) GitHub.
 
 # Why is Git used in FLARE?
 
