@@ -12,4 +12,4 @@ A list of helpful resources people come across for Openwhisk:
 * `openwhisk/dockerskeleton` Dockerfile: https://hub.docker.com/r/openwhisk/dockerskeleton/dockerfile  
 * `python:2.7.12-alpine` Dockerfile: https://github.com/docker-library/python/blob/693a75332e8ae5ad3bfae6e8399c4d7cc3cb6181/2.7/alpine/Dockerfile  
 
-* I follow this link to build OpenWhisk debug environment: `https://github.com/nheidloff/openwhisk-debug-nodejs`
+* This is very helpful to build OpenWhisk debug environment: https://github.com/nheidloff/openwhisk-debug-nodejs
