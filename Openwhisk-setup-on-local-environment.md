@@ -23,7 +23,7 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io
 You can check whether Docker is running via `sudo service docker status`. Also, **importantly**, make sure to **enable the remote API**. When the Docker Host is in a remote machine, we need a way to access the docker engine API . For accomplishing this task, we can open up a TCP port which allows us to connect with the remote docker host.
 ```
 sudo vi /lib/systemd/system/docker.service
-### Modify the line that starts with ExecStart to look like this,  Where my addition i “-H tcp://0.0.0.0:4243”.
+### Modify the line that starts with ExecStart to look like this,  Where my addition is “-H tcp://0.0.0.0:4243”.
 ExecStart=/usr/bin/docker daemon -H fd:// -H tcp://0.0.0.0:4243
 ### end edit
 
@@ -70,8 +70,8 @@ export OW_DB=CouchDB
 export OW_DB_PROTOCOL=http
 export OW_DB_HOST=<the IP of your CouchDB server (should be accessible from Docker containers)>
 export OW_DB_PORT=5984
-export OW_DB_USERNAME=USERNAME
-export OW_DB_PASSWORD=PASSWORD
+export OW_DB_USERNAME=<your couchdb user>
+export OW_DB_PASSWORD=<your couchdb password>
 
 ansible-playbook setup.yml
 ```
