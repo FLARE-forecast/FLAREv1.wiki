@@ -75,13 +75,21 @@ export OW_DB_PASSWORD=<your couchdb password>
 
 ansible-playbook setup.yml
 ```
-Now `db_local.ini` should contain the correct DB settings. Let's continue with building OpenWhisk (it'll take a while):
+Now `db_local.ini` should contain the correct DB settings. 
+As Openwhisk has default 5mins timeout setting is not enough for our project, we should modify it before building.
+```
+nano ~/openwhisk/common/scala/src/main/resources/application.conf
+### modify line 394
+max = 500 m
+```
+Let's continue with building OpenWhisk (it'll take a while):
 ```
 ### install nodejs and npm, as prerequisites for openwhisk
 curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
 sudo apt-get install -y nodejs
 
 ansible-playbook prereq.yml
+
 cd ~/openwhisk
 sudo ./gradlew distDocker
 ```
