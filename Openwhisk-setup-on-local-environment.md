@@ -99,14 +99,14 @@ wsk property set --apihost 172.17.0.1
 wsk property set --auth `cat ~/openwhisk/ansible/files/auth.guest`
 ```
 
-Then continue deploying it, these steps may take a long time. If some fails, try to rerun with `sudo`:
+Then continue deploying it, these steps may take a long time:
 ```
 cd ~/openwhisk/ansible
 ansible-playbook initdb.yml
 ansible-playbook wipe.yml
-ansible-playbook apigateway.yml
-ansible-playbook openwhisk.yml
-ansible-playbook postdeploy.yml
+sudo ansible-playbook apigateway.yml
+sudo ansible-playbook openwhisk.yml
+sudo ansible-playbook postdeploy.yml
 ```
 
 Now you're all set! To test Openwhisk, run following commands.
