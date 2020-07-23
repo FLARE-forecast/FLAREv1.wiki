@@ -1,4 +1,14 @@
+## Fitlet2 Bios Update
+[Fitlet2 Bios Update](http://www.fit-pc.com/wiki/index.php?title=Fitlet2:_BIOS_Update)
+
 ## Ubuntu Installation on SD Card
+
+1- [Download the Ubuntu Desktop image.](https://ubuntu.com/#download)  
+2- Write the image on a USB drive.  
+3- Connect the USB drive to the gateway.  
+4- Insert the SD card into the gateway.  
+5- Turn on the gateway and install Ubuntu on the SD card.  
+6- Reboot the gateway. Remove the USB drive and boot into Ubuntu.  
 
 ## Upgrade Ubuntu
 
@@ -27,4 +37,99 @@ Change the hostname before a reboot:
 
 ```
 sudo hostname <new_hostname>
+```
+
+## Disable Auto Updates and Unattended Upgrades
+
+Edit the following file:
+
+```
+sudo vi /etc/apt/apt.conf.d/20auto-upgrades
+```
+
+The file should look like as follows:
+
+```
+APT::Periodic::Update-Package-Lists "0";
+APT::Periodic::Unattended-Upgrade "0";
+```
+
+## Install OpenSSH Server
+
+```
+sudo apt install openssh-server -y
+```
+
+## Recover from Kernel Panics and Lockups
+
+Create the following file:
+
+```
+sudo vi /etc/sysctl.d/panic.conf
+```
+
+Add the following lines to that:
+
+```
+# Reboot this many seconds after panic
+kernel.panic = 20
+
+# Panic if the kernel detects an I/O channel
+# check (IOCHK). 0=no | 1=yes
+kernel.panic_on_io_nmi = 1
+
+# Panic if a hung task was found. 0=no, 1=yes
+kernel.hung_task_panic = 1
+
+# Setup timeout for hung task,
+# in seconds (suggested 300)
+kernel.hung_task_timeout_secs = 300
+
+# Panic on out of memory.
+# 0=no | 1=usually | 2=always
+vm.panic_on_oom=2
+
+# Panic when the kernel detects an NMI
+# that usually indicates an uncorrectable
+# parity or ECC memory error. 0=no | 1=yes
+kernel.panic_on_unrecovered_nmi=1
+
+# Panic if the kernel detects a soft-lockup
+# error (1). Otherwise it lets the watchdog
+# process skip it's update (0)
+# kernel.softlockup_panic=0
+
+# Panic on oops too. Use with caution.
+# kernel.panic_on_oops=30
+```
+
+Load it:
+
+```
+sudo sysctl -p /etc/sysctl.d/panic.conf
+```
+
+## Setup FTP Server
+
+Install FTP Server:
+
+```
+sudo apt install vsftpd
+```
+
+Change the Configurations:
+
+```
+sudo vi /etc/vsftpd.conf
+```
+
+Uncomment the following line:
+```
+write_enable=YES
+```
+
+Restart `vsftpd`:
+
+```
+sudo systemctl restart vsftpd.service
 ```
