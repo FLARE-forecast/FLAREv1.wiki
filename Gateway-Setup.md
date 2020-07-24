@@ -109,6 +109,8 @@ Load it:
 sudo sysctl -p /etc/sysctl.d/panic.conf
 ```
 
+[source](https://www.supertechcrew.com/kernel-panics-and-lockups/)
+
 ## Setup FTP Server
 
 Install FTP Server:
@@ -133,3 +135,19 @@ Restart `vsftpd`:
 ```
 sudo systemctl restart vsftpd.service
 ```
+
+## SSH Setup
+
+Generate SSH Keys:
+
+```
+ssh-keygen
+```
+
+Copy SSH Keys for `root`, as well.
+
+```
+sudo cp -r ~/.ssh /root/
+```
+
+Add SSH public key to [your GitHub account](https://github.com/settings/keys).
