@@ -192,3 +192,11 @@ sudo timedatectl set-timezone EST
 ## Partition the SSD Disk
 
 [Source](https://help.ubuntu.com/community/InstallingANewHardDrive)
+
+## Setting up Static IP Address for Gateway-Datalogger Ethernet Interface
+
+**Interface:** enp2s0  
+**IP Address:** 192.168.5.5  
+**Netmask:** 255.255.255.0
+
+[Source](https://linuxhint.com/setup_static_ip_address_ubuntu/)
