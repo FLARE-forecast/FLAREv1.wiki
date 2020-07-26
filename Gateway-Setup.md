@@ -54,12 +54,6 @@ APT::Periodic::Update-Package-Lists "0";
 APT::Periodic::Unattended-Upgrade "0";
 ```
 
-## Install OpenSSH Server
-
-```
-sudo apt install openssh-server -y
-```
-
 ## Recover from Kernel Panics and Lockups
 
 Create the following file:
@@ -109,9 +103,9 @@ Load it:
 sudo sysctl -p /etc/sysctl.d/panic.conf
 ```
 
-[source](https://www.supertechcrew.com/kernel-panics-and-lockups/)
+[Source](https://www.supertechcrew.com/kernel-panics-and-lockups/)
 
-## Setup FTP Server
+## Set up FTP Server
 
 Install FTP Server:
 
@@ -136,7 +130,13 @@ Restart `vsftpd`:
 sudo systemctl restart vsftpd.service
 ```
 
-## SSH Setup
+## Install OpenSSH Server
+
+```
+sudo apt install openssh-server -y
+```
+
+## Set up SSH
 
 Generate SSH Keys:
 
@@ -151,3 +151,44 @@ sudo cp -r ~/.ssh /root/
 ```
 
 Add SSH public key to [your GitHub account](https://github.com/settings/keys).
+
+## Monitor Network Traffic
+
+Install vnStat:
+
+```
+sudo apt install vnstat -y
+```
+
+Create a DB for the interface in the first run:
+
+```
+sudo vnstat -u -i [interface]
+```
+
+Get the Statistics:
+
+```
+vnstat -i [interface]
+```
+
+## Update the Time
+
+```
+sudo apt install ntpdate -y
+sudo ntpdate -buv ntp.ubuntu.com
+```
+
+## Change Timezone to EST
+
+```
+sudo timedatectl set-timezone EST
+```
+
+## Watchdog Configuration
+
+[Source](http://www.fit-pc.com/wiki/index.php/Linux_Mint:_Watchdog_configuration)
+
+## Partition the SSD Disk
+
+[Source](https://help.ubuntu.com/community/InstallingANewHardDrive)
