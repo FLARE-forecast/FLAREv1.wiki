@@ -144,13 +144,20 @@ Generate SSH Keys:
 ssh-keygen
 ```
 
-Copy SSH Keys for `root`, as well.
+Copy SSH keys for `root`, as well.
 
 ```
 sudo cp -r ~/.ssh /root/
 ```
 
 Add SSH public key to [your GitHub account](https://github.com/settings/keys).
+
+
+For passwordless SSH login to the gateway, run the following command on the node from which you want to connect to the gateway:
+
+```
+ssh-copy-id remote-user@remote-node-ip
+```
 
 ## Monitor Network Traffic
 
