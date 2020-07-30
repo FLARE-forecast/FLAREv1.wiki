@@ -57,8 +57,9 @@
 
 Ubuntu Desktop (64-bit)
 
-## Fitlet2 Bios Update
-[Fitlet2 Bios Update](http://www.fit-pc.com/wiki/index.php?title=Fitlet2:_BIOS_Update)
+## Bios Update
+
+[Source](http://www.fit-pc.com/wiki/index.php?title=Fitlet2:_BIOS_Update)
 
 ## Ubuntu Installation on SD Card
 
@@ -276,3 +277,12 @@ sudo timedatectl set-timezone EST
 ```
 sudo apt install -y s-nail
 ```
+
+## Controlling Front LEDs
+
+[Source](http://www.fit-pc.com/wiki/index.php?title=Application_note_-_fitlet2_controlling_front_LEDs)
+
+## Best Practices
+
+- The USB73L modems are plug and play and don't need any configuration to work. Trying to configure them may result in unstable connections.
+- The gateway may not recognize the SD card after insertion. In that case, removing and reinserting that should fix the issue.
