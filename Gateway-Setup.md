@@ -80,7 +80,7 @@ sudo apt autoremove -y
 ## Install Vim
 
 ```
-sudo apt install vim -y
+sudo apt install -y vim
 ```
 
 ## Change Hostname
@@ -173,7 +173,7 @@ sudo sysctl -p /etc/sysctl.d/panic.conf
 Install FTP Server:
 
 ```
-sudo apt install vsftpd
+sudo apt install -y vsftpd
 ```
 
 Change the Configurations:
@@ -196,7 +196,7 @@ sudo systemctl restart vsftpd.service
 ## Install OpenSSH Server
 
 ```
-sudo apt install openssh-server -y
+sudo apt install -y openssh-server
 ```
 
 ## Set up SSH
@@ -227,7 +227,7 @@ ssh-copy-id remote-user@remote-node-ip
 Install vnStat:
 
 ```
-sudo apt install vnstat -y
+sudo apt install -y vnstat
 ```
 
 Create a DB for the interface in the first run:
@@ -245,7 +245,7 @@ vnstat -i [interface]
 ## Update the Time
 
 ```
-sudo apt install ntpdate -y
+sudo apt install -y ntpdate
 sudo ntpdate -buv ntp.ubuntu.com
 ```
 
@@ -270,3 +270,9 @@ sudo timedatectl set-timezone EST
 **Netmask:** 255.255.255.0
 
 [Source](https://linuxhint.com/setup_static_ip_address_ubuntu/)
+
+## S-nail Mail Service
+
+```
+sudo apt install -y s-nail
+```
