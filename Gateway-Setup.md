@@ -282,6 +282,32 @@ sudo apt install -y s-nail
 
 [Source](http://www.fit-pc.com/wiki/index.php?title=Application_note_-_fitlet2_controlling_front_LEDs)
 
+## Read-Only Filesystem
+
+```
+sudo apt install -y overlayroot
+```
+
+Edit the following file:
+
+```
+sudo vi /etc/overlayroot.conf
+```
+
+Add the following line:
+
+```
+overlayroot="tmpfs:swap=1,recurse=0"
+```
+
+Reboot to make it effective.
+
+To apply changes to the read-only filesystem:
+
+```
+sudo overlayroot-chroot
+```
+
 ## Best Practices
 
 - The USB73L modems are plug and play and don't need any configuration to work. Trying to configure them may result in unstable connections.
