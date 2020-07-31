@@ -300,6 +300,12 @@ Add the following line:
 overlayroot="tmpfs:swap=1,recurse=0"
 ```
 
+Update Grub:
+
+```
+sudo update-grub2
+```
+
 Reboot to make it effective.
 
 To apply changes to the read-only filesystem:
