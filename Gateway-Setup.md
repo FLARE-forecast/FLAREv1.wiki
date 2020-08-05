@@ -238,6 +238,12 @@ cd ~/applications
 git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
 ```
 
+Install Python2 (For some reason, depot_tools doesn't work properly with Python3.):
+
+```
+sudo apt install -y python2
+```
+
 add the following lines to `~/.bashrc`:
 
 ```
@@ -246,10 +252,12 @@ vi ~/.bashrc
 ```
 # enable dept_tools
 export PATH=~/applications/depot_tools:$PATH
+
+# make depot_tools work with python2
 export GCLIENT_PY3=0
 ```
 
-Enable the changes to `~/.bashrc`:
+Enable the changes to `~/.bashrc` without reboot:
 
 ```
 source ~/.bashrc
