@@ -223,6 +223,38 @@ For passwordless SSH login to the gateway, run the following command on the node
 ssh-copy-id remote-user@remote-node-ip
 ```
 
+## Git
+
+Install Git:
+
+```
+sudo apt install -y git
+```
+
+Install depot_tools:
+
+```
+cd ~/applications
+git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+```
+
+add the following lines to `~/.bashrc`:
+
+```
+vi ~/.bashrc
+```
+```
+# enable dept_tools
+export PATH=~/applications/depot_tools:$PATH
+export GCLIENT_PY3=0
+```
+
+Enable the changes to `~/.bashrc`:
+
+```
+source ~/.bashrc
+```
+
 ## Monitor Network Traffic
 
 Install vnStat:
@@ -260,7 +292,11 @@ sudo timedatectl set-timezone EST
 
 [Source](http://www.fit-pc.com/wiki/index.php/Linux_Mint:_Watchdog_configuration)
 
-## Partition the SSD Disk
+## Controlling Front LEDs
+
+[Source](http://www.fit-pc.com/wiki/index.php?title=Application_note_-_fitlet2_controlling_front_LEDs)
+
+## Partition the Hard Drive
 
 [Source](https://help.ubuntu.com/community/InstallingANewHardDrive)
 
