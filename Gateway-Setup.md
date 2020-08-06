@@ -57,9 +57,17 @@
 
 Ubuntu Desktop (64-bit)
 
-## Bios Update
+## Bios
+
+### Bios Update
 
 [Source](http://www.fit-pc.com/wiki/index.php?title=Fitlet2:_BIOS_Update)
+
+### Bios Settings
+
+Main > OS Selection > Linux  
+Boot > Setup Prompt Timeout > 1
+Boot > Fixed Boot Order Priorities  
 
 ## Ubuntu Installation on SD Card
 
