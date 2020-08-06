@@ -207,9 +207,6 @@ chown -R ftpuser:ftpuser /data/datalogger-data/
 
 [Source](https://linuxroutes.com/create-ftp-user-with-specific-directory-access/)
 
-
-
-
 ## Install OpenSSH Server
 
 ```
@@ -329,6 +326,9 @@ sudo timedatectl set-timezone EST
 **Interface:** enp2s0  
 **IP Address:** 192.168.5.5  
 **Netmask:** 255.255.255.0
+
+**Datalogger IP Address** 192.168.5.2  
+**Datalogger Netmask:** 255.255.255.0
 
 [Source](https://linuxhint.com/setup_static_ip_address_ubuntu/)
 
