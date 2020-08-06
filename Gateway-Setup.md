@@ -329,6 +329,20 @@ sudo timedatectl set-timezone EST
 
 [Source](https://help.ubuntu.com/community/InstallingANewHardDrive)
 
+```
+sudo vi /etc/fstab
+```
+
+It should look like this:
+
+```
+UUID=ab4dbe7c-1343-4bcf-a136-8bb15cc9bb5e /               ext4    errors=remount-ro 0       1
+# /boot/efi was on /dev/mmcblk0p1 during installation
+UUID=6C11-5CA7  /boot/efi       vfat    umask=0077      0       1
+/swapfile                                 none            swap    sw              0       0
+/dev/disk/by-label/data /data auto nosuid,nodev,nofail,x-gvfs-show 0 0
+```
+
 ## Setting up Static IP Address for Gateway-Datalogger Ethernet Interface
 
 **Interface:** enp2s0  
