@@ -169,7 +169,7 @@ sudo sysctl -p /etc/sysctl.d/panic.conf
 
 [Source](http://www.fit-pc.com/wiki/index.php/Linux_Mint:_Watchdog_configuration)
 
-## Set up FTP Server
+## FTP
 
 Install FTP Server:
 
@@ -193,6 +193,22 @@ Restart `vsftpd`:
 ```
 sudo systemctl restart vsftpd.service
 ```
+
+## Create FTP user with Specific Directory Access
+
+**FTP User:** `ftpuser`  
+**Home Directory:** `/data/datalogger-data/`
+
+```
+chmod 755 /data/
+mkdir -p /data/datalogger-data/
+chown -R ftpuser:ftpuser /data/datalogger-data/
+```
+
+[Source](https://linuxroutes.com/create-ftp-user-with-specific-directory-access/)
+
+
+
 
 ## Install OpenSSH Server
 
