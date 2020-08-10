@@ -4,7 +4,7 @@ This article is about how to invoke flareforecast/flare-external-driver-interfac
 
 In Openwhisk mode, the container does not run FLARE code upon container startup - FLARE code is invoked through the API stub upon receiving the /init REST call from Openwhisk. This may involve some pre-FLARE-execution steps (e.g. download a snapshot of git local files), and post-FLARE-execution steps (e.g. upload new snapshot of git local files)
 
-Openwhisk is already set on one of ACIS clusters: `harshit@10.244.32.171`. Couchdb and gitlab is on `harshit@10.244.32.173`. You can `ssh harshit@10.244.32.171` to use wsk command lines. If you are interested in how to set up openwhisk, please refer to this article: https://github.com/FLARE-forecast/FLARE/wiki/Openwhisk-setup-on-local-environment
+Openwhisk is already set on one of ACIS clusters: `harshit@10.244.32.171`. Couchdb and gitlab is on `harshit@10.244.32.173`. Gitlab is already here: http://10.244.32.173:8929. (Log in with username: root and password: password). Couchdb is already here: http://10.244.32.173:5984/_utils/#. (Log in with username: admin and password: password). You can `ssh harshit@10.244.32.171` to use wsk command lines. If you are interested in how to set up openwhisk, please refer to this article: https://github.com/FLARE-forecast/FLARE/wiki/Openwhisk-setup-on-local-environment
 
 
 ```sh
@@ -49,7 +49,7 @@ $ wsk -i action invoke pushtest --param-file payload.json
 wget -O - https://raw.githubusercontent.com/Jyuqi/FLARE-containers/flare-external-driver-interface-noaa-dev/flare-install.sh | /bin/bash
 ```
 
-**Step 1:** Run the `flare_pullworkdir.sh` script (also can be found in `FLARE_DEBUG_NODEJS/functions/docker` directory). A repository is on the GitLab server with the lake name, and a branch with the container name, and store a tar.gz file there that contains just a config.yml file. Gitlab is already here: http://10.244.32.173:8929. (Log in with username: root and password: password). This step uses the IP, port and SSH key to connect to the GitLab server, get the config.yml file and save to /opt/flare/shared/flare-external-driver-interface-noaa/:
+**Step 1:** Run the `flare_pullworkdir.sh` script (also can be found in `FLARE_DEBUG_NODEJS/functions/docker` directory). A repository is on the GitLab server with the lake name, and a branch with the container name, and store a tar.gz file there that contains just a config.yml file.  This step uses the IP, port and SSH key to connect to the GitLab server, get the config.yml file and save to /opt/flare/shared/flare-external-driver-interface-noaa/:
 
 **Step 2:** Run the `flare-host.sh` script:
 
