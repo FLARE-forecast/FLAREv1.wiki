@@ -1,5 +1,10 @@
-[[https://fit-iot.com/web/wp-content/uploads/2017/10/front-annotated.jpg|alt=Fitlet2 Front]]
+1- Report the status of the gateway before and after applying any changes.
 
+2- Verify that the gateway works fine before leaving the field.
+
+## LEDs Status
+
+[[https://fit-iot.com/web/wp-content/uploads/2017/10/front-annotated.jpg|alt=Fitlet2 Front]]
 
 **Power Button LED:**
 
