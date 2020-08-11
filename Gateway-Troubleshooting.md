@@ -24,7 +24,7 @@ ping -I enx0015ff025968 8.8.8.8
 ## Check IPOP VPN Connectivity
 
 ```
-ping 192.168.10.1
+ping 192.168.10.2
 ```
 
 ## Check Uptime
