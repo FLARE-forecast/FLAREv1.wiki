@@ -1,10 +1,24 @@
 ## Verizon Global Modem USB730L
 
-[Linux Integration Guide](https://www.verizonwireless.com/dam/support/pdf/verizon-usb730l-integration-guide.pdf)
+[Verizon Global Modem USB730L - Linux Integration Guide](https://www.verizonwireless.com/dam/support/pdf/verizon-usb730l-integration-guide.pdf)
+
+[Verizon Global Modem USB730L - View Software Version](https://www.verizon.com/support/knowledge-base-211908/)
+
+[Verizon Global Modem USB730L - Software Update](https://www.verizon.com/support/verizon-global-usb-modem-usb730l-update/)
+
+[Verizon Global Modem USB730L - Install Device Software Update](https://www.verizon.com/support/knowledge-base-211897/)
 
 ## Verizon Jetpack MiFi 8800L
 
-[User Guide](https://ss7.vzw.com/is/content/VerizonWireless/Devices/Verizon/Jetpack%20MiFi%208800L/User%20Manual/verizon-jetpack-mifi-8800l-um.pdf)
+[Verizon Jetpack® MiFi® 8800L - User Guide](https://ss7.vzw.com/is/content/VerizonWireless/Devices/Verizon/Jetpack%20MiFi%208800L/User%20Manual/verizon-jetpack-mifi-8800l-um.pdf)
+
+[Verizon Jetpack® MiFi® 8800L - View Software Version](https://www.verizon.com/support/knowledge-base-220939/)
+
+[Verizon Jetpack® MiFi® 8800L - Software Update](https://www.verizon.com/support/verizon-jetpack-mifi-8800l-update/)
+
+[Verizon Jetpack® MiFi® 8800L - Update Firmware](https://www.verizon.com/support/knowledge-base-220985/)
+
+[Verizon Jetpack® MiFi® 8800L - Restore Settings to Factory Defaults](https://www.verizon.com/support/knowledge-base-220943/)
 
 ## Check the Health Status of the System
 
