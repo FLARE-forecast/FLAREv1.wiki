@@ -3,31 +3,38 @@
 
 ### Carina:
 **SN:** 1180222-01905  
-**PN:** FITLET2-CJ3455-D2-M32S-FPCI-WI8260-J0-HTI-TE
+**PN:** FITLET2-CJ3455-D2-M32S-FPCI-WI8260-J0-HTI-TE  
+**TeamViewer ID:**  
 
 ### Mia
 **SN:** 1180423-00507  
-**PN:** FITLET2-CJ3455-D2-M32S-FPCI-WI8260-J0-HTI-TE
+**PN:** FITLET2-CJ3455-D2-M32S-FPCI-WI8260-J0-HTI-TE  
+**TeamViewer ID:**  
 
 ### Zoe
 **SN:** 1180712-04018  
-**PN:** FITLET2-CJ3455-D4-M64S-FPCI-WI8260-J0-HTI-TI
+**PN:** FITLET2-CJ3455-D4-M64S-FPCI-WI8260-J0-HTI-TI  
+**TeamViewer ID:** 331 560 795  
 
 ### Diana
 **SN:** 1190117-11930  
-**PN:** FITLET2-CJ3455-D4-M64S-FPCI-WI8260-J0-HTI-TI
+**PN:** FITLET2-CJ3455-D4-M64S-FPCI-WI8260-J0-HTI-TI  
+**TeamViewer ID:**  
 
 ### Bita
 **SN:** 1190124-02963  
-**PN:** FITLET2-CJ3455-D4-M64S-FPCI-WI8260-J0-HTI-TI
+**PN:** FITLET2-CJ3455-D4-M64S-FPCI-WI8260-J0-HTI-TI  
+**TeamViewer ID:**  
 
 ### Bjorn
 **SN:** 1200227-00314  
-**PN:** FITLET2-CJ3455-D4-M64S-FPCI-WI8260-J0-HTI-TE
+**PN:** FITLET2-CJ3455-D4-M64S-FPCI-WI8260-J0-HTI-TE  
+**TeamViewer ID:**  
 
 ### Leo
 **SN:** 1200227-00315  
-**PN:** FITLET2-CJ3455-D4-M64S-FPCI-WI8260-J0-HTI-TE
+**PN:** FITLET2-CJ3455-D4-M64S-FPCI-WI8260-J0-HTI-TE  
+**TeamViewer ID:**  
 
 ## Hardware Specifications
 
@@ -363,6 +370,36 @@ sudo apt install -y s-nail
 ## Controlling Front LEDs
 
 [Source](http://www.fit-pc.com/wiki/index.php?title=Application_note_-_fitlet2_controlling_front_LEDs)
+
+## TeamViewer
+
+### Install TeamViewer
+
+```
+wget https://download.teamviewer.com/download/linux/teamviewer_amd64.deb
+sudo apt install -y ./teamviewer_amd64.deb
+```
+
+### Set a Permanent Password
+
+Set the permanent password at:
+
+Options > Security > Personal password (for unattended access)
+
+Then edit the following file:
+
+```
+sudo vi /etc/gdm3/custom.conf
+```
+
+Uncomment this line:
+
+```
+WaylandEnable=false
+```
+
+and Reboot.
+
 
 ## Read-Only Filesystem
 
