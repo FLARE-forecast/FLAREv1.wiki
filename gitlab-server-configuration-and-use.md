@@ -1,0 +1,60 @@
+This article is about how to configure and use gitlab server, including accounts/repos configured and where to find ssh keys.
+
+## Configure gitlab
+
+**Pre Step:** Set up the volumes location
+
+```export GITLAB_HOME=/srv/gitlab```
+
+**Step 1:** Install GitLab using Docker Engine
+
+```bash
+sudo docker run --detach \
+  --hostname gitlab.example.com \
+  --publish 443:443 --publish 80:80 --publish 22:22 \
+  --name gitlab \
+  --restart always \
+  --volume $GITLAB_HOME/config:/etc/gitlab \
+  --volume $GITLAB_HOME/logs:/var/log/gitlab \
+  --volume $GITLAB_HOME/data:/var/opt/gitlab \
+  gitlab/gitlab-ee:latest
+```
+
+If any of these ports is already in use, we can expose gitlab on different ports. For example, to expose the web interface on the host’s port 8929, and the SSH service on port 2289:
+
+```
+### changed /etc/gitlab/gitlab.rb:
+external_url "http://gitlab.example.com:8929" # set the address of gitlab
+nginx['listen_port'] = 8929                   # make nginx to listen on the same port as confgured in external_url
+gitlab_rails['gitlab_shell_ssh_port'] = 2289
+
+### reconfigure gitlab ecosystem
+$ gitlab-ctl reconfigure
+
+### finally
+$ docker run --detach \      
+   --hostname gitlab.example.com \
+   --publish 8929:8929 \                                    
+   --publish 2289:22 \
+   --name gitlab-test \ 
+   --restart always \
+   --volume /srv/gitlab/config:/etc/gitlab \
+   --volume /srv/gitlab/logs:/var/log/gitlab \
+   --volume /srv/gitlab/data:/var/opt/gitlab gitlab/gitlab-ce:latest
+```
+
+**Step 2:** After waiting for several minutes, gitlab server is up. We can visit http://10.244.32.173:8929 to access to the gitlab interface. The administrator username is root and password is password.
+
+Here is how we would configure the repositories:
+
+* Every lake name corresponds to one repository on the GitLab server with the same name, and a branch to the container name, and there stores a tar.gz file there that contains just a config.yml file. config.yml is exactly same with: https://github.com/FLARE-forecast/FLARE/wiki/FLARE-external-driver-interface-NOAA#configuration-file
+
+In openwhisk mode, we connect to gitlab server to store previous data. We use flare_pullworkdir.sh that does the following: 
+* Uses the gitlab server IP, port  and SSH key to connect to the GitLab server
+* Checks out the container name branch from the lake name repository
+* Unzip/untar the file in a working directory within the container
+
+We also use flare_pushworkdir.sh that does the following:
+* Uses the gitlab server IP, port and SSH key to connect to the GitLab server
+* Checks out the container name branch from the lake name repository
+* tar the downloaded/generated files in the working directory with a daily timestamp, in the format: working_directory_DD_MM_YYYY.tgz. so, every day there will be one working directory file created. we can develop a scheme later on to delete old working directory files
