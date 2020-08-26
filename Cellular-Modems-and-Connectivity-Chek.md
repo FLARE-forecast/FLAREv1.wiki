@@ -8,6 +8,8 @@
 
 [Verizon Global Modem USB730L - Install Device Software Update](https://www.verizon.com/support/knowledge-base-211897/)
 
+[Verizon Global Modem USB730L - Sign in to the Admin Page](https://www.verizon.com/support/knowledge-base-211887/)
+
 ## Verizon Jetpack MiFi 8800L
 
 [Verizon Jetpack® MiFi® 8800L - User Guide](https://ss7.vzw.com/is/content/VerizonWireless/Devices/Verizon/Jetpack%20MiFi%208800L/User%20Manual/verizon-jetpack-mifi-8800l-um.pdf)
@@ -95,6 +97,12 @@ PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
 64 bytes from 8.8.8.8: icmp_seq=2 ttl=55 time=7.02 ms
 64 bytes from 8.8.8.8: icmp_seq=3 ttl=55 time=7.00 ms
 ```
+
+## Signal Strenth
+
+[How to measure signal strength in Decibels on your cell phone?](https://www.signalbooster.com/blogs/news/how-to-measure-signal-strength-in-decibels-on-your-cell-phone)
+
+![3g_vs_4g_lte_signal_strength_in_dbm](https://cdn.shopify.com/s/files/1/1142/1404/articles/3g_vs_4g_lte_signal_strength_in_dbm.png)
 
 ## Best Practices
 
