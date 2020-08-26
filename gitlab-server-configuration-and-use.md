@@ -47,14 +47,47 @@ $ docker run --detach \
 
 Here is how we would configure the repositories:
 
-* Every lake name corresponds to one repository on the GitLab server with the same name, and a branch to the container name, and there stores a tar.gz file there that contains just a config.yml file. config.yml is exactly same with: https://github.com/FLARE-forecast/FLARE/wiki/FLARE-external-driver-interface-NOAA#configuration-file
+* Every lake name corresponds to one repository on the GitLab server with the same name, and a branch to the container name, and there stores a tar.gz file there that contains just a config.yml file. It is consistent with: https://github.com/FLARE-forecast/FLARE/wiki/FLARE-external-driver-interface-NOAA#configuration-file. You should modify some parameters like username. 
+
+
+### Configuration file
+
+```yaml
+## General Settings
+ssh-key:
+  private: /root/.ssh/id_rsa
+git:
+  remote:
+    server: github.com
+    branch: master
+    user:
+      name: *****
+      email: ********
+## flare-external-driver-interface-noaa
+flare-external-driver-interface-noaa:
+  noaa:
+    site:
+      name: fcre
+      latitude: 37.27
+      longitude: 79.9
+  git:
+    ssh-key:
+      private:
+    remote:
+      server: github.com
+      repository: *****/test-data      
+      branch: flare-external-driver-interface-noaa
+      user:
+        name:
+        email:
+```
 
 In openwhisk mode, we connect to gitlab server to store previous data. We use flare_pullworkdir.sh that does the following: 
-* Uses the gitlab server IP, port  and SSH key to connect to the GitLab server
+* Uses the gitlab server IP, port and SSH key to connect to the GitLab server. We have already sent the SSH key when invoking the openwhisk action. So we can use the key stored in /root/.ssh/id_rsa within the container.
 * Checks out the container name branch from the lake name repository
 * Unzip/untar the file in a working directory within the container
 
 We also use flare_pushworkdir.sh that does the following:
 * Uses the gitlab server IP, port and SSH key to connect to the GitLab server
 * Checks out the container name branch from the lake name repository
-* tar the downloaded/generated files in the working directory with a daily timestamp, in the format: working_directory_DD_MM_YYYY.tgz. so, every day there will be one working directory file created. we can develop a scheme later on to delete old working directory files
+* tar the downloaded/generated files in the working directory with a daily timestamp, in the format: working_directory_DD_MM_YYYY.tgz. so, every day there will be one working directory file created. 
