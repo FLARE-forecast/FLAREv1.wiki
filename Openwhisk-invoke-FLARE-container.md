@@ -4,7 +4,7 @@ This article is about how to invoke flareforecast/flare-external-driver-interfac
 
 In Openwhisk mode, the container does not run FLARE code upon container startup - FLARE code is invoked through the API stub upon receiving the /init REST call from Openwhisk. This may involve some pre-FLARE-execution steps (e.g. download a snapshot of git local files), and post-FLARE-execution steps (e.g. upload new snapshot of git local files)
 
-Openwhisk is already set on one of ACIS clusters: `harshit@10.244.32.171`. Couchdb and gitlab is on `harshit@10.244.32.173`. Gitlab is already here: http://10.244.32.173:8929. (Log in with username: root and password: password). You can see more details about gitlab configurations here: https://github.com/FLARE-forecast/FLARE/wiki/gitlab-server-configuration-and-use. Couchdb is already here: http://10.244.32.173:5984/_utils/#. (Log in with username: admin and password: password). You can `ssh harshit@10.244.32.171` to use wsk command lines. If you are interested in how to set up openwhisk, please refer to this article: https://github.com/FLARE-forecast/FLARE/wiki/Openwhisk-setup-on-local-environment
+Openwhisk is already set on one of ACIS clusters: `harshit@10.244.32.171`. Couchdb and gitlab is on `harshit@10.244.32.173`. Gitlab is already here: http://10.244.32.173:8929. You can see more details about gitlab configurations here: https://github.com/FLARE-forecast/FLARE/wiki/gitlab-server-configuration-and-use. Couchdb is already here: http://10.244.32.173:5984/_utils/#. You can `ssh harshit@10.244.32.171` to use wsk command lines. If you are interested in how to set up openwhisk, please refer to this article: https://github.com/FLARE-forecast/FLARE/wiki/Openwhisk-setup-on-local-environment
 
 
 ```sh
