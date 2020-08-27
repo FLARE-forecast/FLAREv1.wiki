@@ -2,8 +2,6 @@ Welcome to the FLARE Wiki!
 
 Links to pages are organized by audience and topic of interest in the following tables
 
-## Table of Contents
-
 ### FLARE Guide for Users and Technicians
 
 | Title | Topic |
