@@ -24,6 +24,7 @@ Links to pages are organized by audience and topic of interest in the following 
 | Title | Topic |
 |---|---|
 | [CIBR Manuscript Authorship Guidelines](CIBR-Manuscript-Authorship-Guidelines) | Papers |
+| [CIBR Mailing List](https://groups.io/g/CIBR-FLARE) | Mailing list |
 | [CIBR Group Meetings](CIBR-Group-Meetings) | Meetings |
 | [CIBR Wiki Best Practices](CIBR-Wiki-Best-Practices) | Wiki |
 
