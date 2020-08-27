@@ -1,6 +1,6 @@
-Welcome to the FLARE wiki!
+Welcome to the FLARE Wiki! 
 
-Choose from "Pages" panel to read.
+Links to pages are organized by audience and topic of interest in the following tables
 
 ## Table of Contents
 
@@ -19,6 +19,7 @@ Choose from "Pages" panel to read.
 | [flare-qa-qc User's Guide](flare-qa-qc-user-guide) | Containers |
 | [flare-driver-glm User's Guide](flare-driver-glm-user-guide) | Containers |
 | [flare-run-enkf-glm User's Guide](flare-run-enkf-glm-user-guide) | Containers |
+| [Container Configuration](Configuration-File) | Containers |
 
 ### Collaboration Tools
 
@@ -27,6 +28,13 @@ Choose from "Pages" panel to read.
 | [CIBR Manuscript Authorship Guidelines](CIBR-Manuscript-Authorship-Guidelines) | Papers |
 | [CIBR Group Meetings](CIBR-Group-Meetings) | Meetings |
 | [CIBR Wiki Best Practices](CIBR-Wiki-Best-Practices) | Wiki |
+
+### FLARE Software Architecture
+
+| Title | Topic |
+|---|---|
+| [FLARE Architecture Overview](FLARE-Architecture-Overview) | Architecture |
+| [Role of Git in FLARE](Role-of-Git-in-FLARE) | Git |
 
 
 ### FLARE Documentation for Developers
