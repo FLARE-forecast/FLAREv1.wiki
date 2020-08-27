@@ -19,7 +19,7 @@ Links to pages are organized by audience and topic of interest in the following 
 | [flare-run-enkf-glm User's Guide](flare-run-enkf-glm-user-guide) | Containers |
 | [Container Configuration](Configuration-File) | Containers |
 
-### Collaboration Tools
+### Collaboration
 
 | Title | Topic |
 |---|---|
