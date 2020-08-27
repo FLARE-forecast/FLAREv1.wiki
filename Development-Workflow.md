@@ -38,3 +38,26 @@ Note: each FLARE container has its own branch in the FLARE-containers repository
 ** Issue a pull request for the FLARE "master" branch
 ** The pull request needs to be reviewed by at least one other developer before committed
 ** Commits to the master branch will triggers automated builds of production FLARE containers, which are then deployed in future forecast cycles by OpenWhisk
+
+## GitHub
+
+### Main and Development Branches
+
+Each container has two branches under `https://github.com/FLARE-forecast/FLARE-containers/` repo:
+- **{$CONTAINER} Main Branch:** Keeps the fully tested *production* code for the container. For instance:  
+https://github.com/FLARE-forecast/FLARE-containers/tree/flare-download-noaa
+
+- **{$CONTAINER}-dev Development Branch:** Keeps the on-going *development* code for the container. It may be buggy and not ready for production. For instance:  
+https://github.com/FLARE-forecast/FLARE-containers/tree/flare-download-noaa-dev
+
+### Common Branch
+
+Common files among containers are stored under the common branch:  
+https://github.com/FLARE-forecast/FLARE-containers/tree/common
+
+## DockerHub
+
+The *production* container image based on the main branch gets published on DockerHub under `https://hub.docker.com/repository/docker/flareforecast/`. For instance:  
+https://hub.docker.com/repository/docker/flareforecast/flare-download-noaa
+
+The *development* container image based on the dev branch doesn't get published on DockerHub. It must be manually built from the `Dockerfile`.
