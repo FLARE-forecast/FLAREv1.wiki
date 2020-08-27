@@ -43,7 +43,7 @@ $ docker run --detach \
    --volume /srv/gitlab/data:/var/opt/gitlab gitlab/gitlab-ce:latest
 ```
 
-**Step 2:** After waiting for several minutes, gitlab server is up. We can visit http://10.244.32.173:8929 to access to the gitlab interface. The administrator username is root and password is password.
+**Step 2:** After waiting for several minutes, gitlab server is up. We can visit http://xxx.xxx.xxx.xxx:8929 to access to the gitlab interface. 
 
 Here is how we would configure the repositories:
 
