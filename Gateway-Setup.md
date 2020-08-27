@@ -401,6 +401,13 @@ WaylandEnable=false
 and Reboot.
 
 
+## DNS Settings
+
+In case the DNS settings need to be changed after setting up the networks and modem:
+
+[DNS on Ubuntu](https://datawookie.netlify.app/blog/2018/10/dns-on-ubuntu-18.04/)
+
+
 ## Read-Only Filesystem
 
 ```
