@@ -3,6 +3,16 @@ The configuration file for FLARE containers uses the YAML format. Multiple conta
 **Note: this is an example of the structure of the YAML file that may not reflect the latest configuration of a particular container. Please refer to each container's documentation in the FLARE wiki for the most up-to-date configuration information**
 
 ```yaml
+### Configuration File for CIBR-FLARE Project
+## General Settings
+git:
+  remote:
+    server: github.com
+    branch: master
+    ssh-key-private:
+    user-name:
+    user-email:
+
 flare-logger-interface-campbell:
   datalogger:
     port                  : tty1
@@ -14,7 +24,7 @@ flare-logger-interface-campbell:
       branch              : master
       user                : vahid-dan
 
-flare-external-driver-interface-noaa:
+flare-download-noaa:
   noaa:
     server                : noaa.com
     coordinate:
