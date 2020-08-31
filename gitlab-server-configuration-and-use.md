@@ -1,4 +1,4 @@
-This article is about how to configure and use gitlab server, including accounts/repos configured and where to find ssh keys.
+This article is about how to configure and use gitlab server, including accounts/repos configured and where to find ssh keys. We set gitlab server up on cibr-flare3 machine.
 
 ## Configure gitlab
 
