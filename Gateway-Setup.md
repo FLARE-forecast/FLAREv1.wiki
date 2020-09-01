@@ -439,8 +439,3 @@ To apply changes to the read-only filesystem:
 ```
 sudo overlayroot-chroot
 ```
-
-## Best Practices
-
-- The USB73L modems are plug and play and don't need any configuration to work. Trying to configure them may result in unstable connections.
-- The gateway may not recognize the SD card after insertion. In that case, removing and reinserting that should fix the issue.
