@@ -4,12 +4,11 @@ This article is about how to invoke flareforecast/flare-external-driver-interfac
 
 In Openwhisk mode, the container does not run FLARE code upon container startup - FLARE code is invoked through the API stub upon receiving the /init REST call from Openwhisk. This may involve some pre-FLARE-execution steps (e.g. download a snapshot of git local files), and post-FLARE-execution steps (e.g. upload new snapshot of git local files)
 
-Openwhisk is already set on one of ACIS clusters: `harshit@10.244.32.171`. Couchdb and gitlab is on `harshit@10.244.32.173`. Gitlab is already here: http://10.244.32.173:8929. You can see more details about gitlab configurations here: https://github.com/FLARE-forecast/FLARE/wiki/gitlab-server-configuration-and-use. Couchdb is already here: http://10.244.32.173:5984/_utils/#. You can `ssh harshit@10.244.32.171` to use wsk command lines. If you are interested in how to set up openwhisk, please refer to this article: https://github.com/FLARE-forecast/FLARE/wiki/Openwhisk-setup-on-local-environment
+Openwhisk is already set on one of ACIS clusters: cibr-flare1. Couchdb and gitlab is on cibr-flare3. Gitlab is already here: http://[ip address of cibr-flare1]:8929. You can see more details about gitlab configurations here: https://github.com/FLARE-forecast/FLARE/wiki/gitlab-server-configuration-and-use. Couchdb is already here: http://[ip address of cibr-flare3]:5984/_utils/#. You can ssh to cibr-flare1 to use wsk command lines. If you are interested in how to set up openwhisk, please refer to this article: https://github.com/FLARE-forecast/FLARE/wiki/Openwhisk-setup-on-local-environment.
 
+You can see the source code here: https://github.com/Jyuqi/FLARE_DEBUG_NODEJS/tree/master/functions/docker. And if you want to try this yourself, you can clone the source code, build the docker image and push it to your docker hub account as following.
 
 ```sh
-$ ssh harshit@10.244.32.171
-### All the scripts related to this action is stored here
 $ cd FLARE_DEBUG_NODEJS/functions/docker
 $ docker build -t <dockerhub-name>/flare-openwhisk-nodejs-debug .
 $ docker push <dockerhub-name>/flare-openwhisk-nodejs-debug
@@ -27,9 +26,11 @@ We need to create the payload.json. It should contain all the parameters we need
 {
     "lake": "fcre",
     "container": "flare-external-driver-interface-noaa",
-    "gitlab_server": "10.244.32.173",
+    "gitlab_server": [ip address of cibr-flare3],
     "gitlab_port": "2289",
-    "username": "...",
+    "username": "acis",
+    "lake_name": "fcre",
+    "container_name": "flare-download-noaa-dev",
     "ssh_key": ["-----BEGIN RSA PRIVATE KEY-----", "MIIJJwIBAAKCAgEAwUcArjhUsg5IgN0lKUgaSB2yomKJjhTLupTj+aPpttC2ILsP", "...", ..., "-----END RSA PRIVATE KEY-----"]
 
 }
@@ -46,22 +47,22 @@ $ wsk -i action invoke pushtest --param-file payload.json
 **Pre Step:** Run the `flare-install.sh` script to copy the required files into `/opt/flare` directory:
 
 ```bash
-wget -O - https://raw.githubusercontent.com/Jyuqi/FLARE-containers/flare-external-driver-interface-noaa-dev/flare-install.sh | /bin/bash
+wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/flare-download-noaa-dev/flare-install.sh | /bin/bash
 ```
 
-**Step 1:** Run the `flare_pullworkdir.sh` script (also can be found in `FLARE_DEBUG_NODEJS/functions/docker` directory). A repository is on the GitLab server with the lake name, and a branch with the container name, and store a tar.gz file there that contains just a config.yml file.  This step does the following:
-* Uses the gitlab server IP, port and SSH key to connect to the GitLab server. We have already sent the SSH key when invoking the openwhisk action. So we can use the key stored in /root/.ssh/id_rsa within the container.
+**Step 1:** Run the `flare_pullworkdir.sh` script. A repository is on the GitLab server with the lake name, and a branch with the container name, and store a tar.gz file there that contains just a config.yml file.  This step does the following:
+* Uses the gitlab server IP, port, lake name, container name, username and SSH key to connect to the GitLab server. We have already sent the SSH key when invoking the openwhisk action. So we can use the key stored in /root/.ssh/id_rsa within the container.
 * Checks out the container name branch from the lake name repository
-* Unzip/untar the file in a working directory(/opt/flare/shared/flare-external-driver-interface-noaa/) within the container.
+* Unzip/untar the file in a working directory(/opt/flare/shared/flare-download-noaa-dev/) within the container.
 
-**Step 2:** Run the `flare-host.sh` script:
+**Step 2:** Run the `flare-host.sh` script in openwhisk. This script can be run in both manual and openwhisk mode, so we could run this with `--openwhisk` flag, or `-o` for short:
 
 ```bash
-/opt/flare/flare-external-driver-interface-noaa/flare-host.sh
+/opt/flare/flare-download-noaa-dev/flare-host.sh -d --openwhisk
 ```
 
-**Step 3:** Run the `flare_pushworkdir.sh` script (also can be found in `FLARE_DEBUG_NODEJS/functions/docker` directory) that does the following: 
-* Uses the gitlab server IP, port and SSH key to connect to the GitLab server
+**Step 3:** Run the `flare_pushworkdir.sh` script that does the following: 
+* Uses the gitlab server IP, port, lake name, container name, username and SSH key to connect to the GitLab server
 * Checks out the container name branch from the lake name repository
 * tar the downloaded/generated files in the working directory with a daily timestamp, in the format: working_directory_DD_MM_YYYY.tgz. so, every day there will be one working directory file created. 
 
