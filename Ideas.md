@@ -1,13 +1,9 @@
 - Set up the host, do the configuration, and run the Docker on the host all by running a single command from the web.
 - Do the configuration directly from the terminal using [Zenity](https://linuxconfig.org/how-to-use-graphical-widgets-in-bash-scripts-with-zenity) or similar tools.
 - Set up [automated build](https://docs.docker.com/docker-hub/builds/) for Docker containers.
-- Set up automated test for Docker containers.
-- Add GitLab Configurations to the Config File
-- Automate the initialization of GitLab Container
-- Monitor Nodes in the CLuster Using [Zabbix](https://www.zabbix.com/network_monitoring) or Similar Tools
-- Found a solution for retrying `git` command if it fails
+- Set up automated tests for Docker containers.
+- Monitor Nodes in the Cluster Using [Zabbix](https://www.zabbix.com/network_monitoring) or Similar Tools
 - Integrate all config files into a single one (Is it a good idea?)
-- Retry flare-external-driver-interface-noaa
+- Retry flare-download-noaa
 - What to do with logs, especially error logs?
-- Use [Bash3 Boilerplate](https://bash3boilerplate.sh/).
 - Repo Monitoring Using GitHub Actions (Crontab, Email Notification)
