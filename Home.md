@@ -1,12 +1,12 @@
 Welcome to the FLARE Wiki! 
 
-Links to pages are organized by audience and topic of interest in the following tables
+Links to pages are organized by audience and topic of interest in the following tables:
 
 ### FLARE Guide for Users and Technicians
 
 | Title | Topic |
 |---|---|
-| [Cellular Modems and Connectivity Check](Cellular-Modems-and-Connectivity-Chek) | Field gateways |
+| [Gateway Guidelines for Field Crew](Gateway-Guidelines-for-Field-Crew) | Field gateways |
 | [Gateway Troubleshooting](Gateway-Troubleshooting) | Field gateways |
 
 ### FLARE Container Documentation for Users
@@ -53,5 +53,3 @@ Links to pages are organized by audience and topic of interest in the following 
 |---|---|
 | [Gitlab Server](gitlab-server-configuration-and-use) | Git |
 | [OpenWhisk Setup](OpenWhisk-setup) | OpenWhisk |
-
-
