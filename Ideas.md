@@ -6,3 +6,4 @@
 - Retry flare-download-noaa
 - What to do with logs, especially error logs?
 - Repo Monitoring Using GitHub Actions (Crontab, Email Notification)
+- FLARE Uninstaller
