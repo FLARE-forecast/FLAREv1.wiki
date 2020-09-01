@@ -104,6 +104,9 @@ PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
 
 ![3g_vs_4g_lte_signal_strength_in_dbm](https://cdn.shopify.com/s/files/1/1142/1404/articles/3g_vs_4g_lte_signal_strength_in_dbm.png)
 
+
 ## Best Practices
 
-- USB730L should work out of the box without absolutely any configuration. Any modification may make it unstable.
+- The USB730L modems should work out of the box without absolutely any configuration change. Trying to configure them may result in unstable connections.
+- The USB730L modems won't work if the computer is connected to another network, WiFi or Ethernet, using IP address in the range of 192.168.1.xxx.
+- The gateway may not recognize the SD card after insertion. In that case, removing and reinserting that should fix the issue.
