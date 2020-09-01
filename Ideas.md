@@ -3,7 +3,6 @@
 - Set up [automated build](https://docs.docker.com/docker-hub/builds/) for Docker containers.
 - Set up automated tests for Docker containers.
 - Monitor Nodes in the Cluster Using [Zabbix](https://www.zabbix.com/network_monitoring) or Similar Tools
-- Integrate all config files into a single one (Is it a good idea?)
 - Retry flare-download-noaa
 - What to do with logs, especially error logs?
 - Repo Monitoring Using GitHub Actions (Crontab, Email Notification)
