@@ -53,41 +53,44 @@ Here is how we would configure the repositories:
 ### Configuration file
 
 ```yaml
+### Configuration File for CIBR-FLARE Project
 ## General Settings
-ssh-key:
-  private: /root/.ssh/id_rsa
 git:
   remote:
     server: github.com
     branch: master
-    user:
-      name: *****
-      email: ********
-## flare-external-driver-interface-noaa
-flare-external-driver-interface-noaa:
-  noaa:
-    site:
-      name: fcre
-      latitude: 37.27
-      longitude: 79.9
-  git:
-    ssh-key:
-      private:
-    remote:
-      server: github.com
-      repository: *****/test-data      
-      branch: flare-external-driver-interface-noaa
-      user:
-        name:
-        email:
+    ssh-key-private: /root/.ssh/id_rsa
+    user-name: ******
+    user-email: ******
+## Container Settings
+flare-download-noaa-dev:
+  site:
+    name: fcre
+    latitude: 37.27
+    longitude: 79.9
+    output:
+      git:
+        remote:
+        - server: github.com
+          repository: *******/test-data
+          branch: flare-download-noaa
+## Parameters to Be Set in R
+# parameters:
+#   group1:
+#     parameter1: value1
+#     parameter2: value2
+#   group2:
+#     parameter3: value3
 ```
 
 In openwhisk mode, we connect to gitlab server to store previous data. We use flare_pullworkdir.sh that does the following: 
-* Uses the gitlab server IP, port and SSH key to connect to the GitLab server. We have already sent the SSH key when invoking the openwhisk action. So we can use the key stored in /root/.ssh/id_rsa within the container.
+* Uses the gitlab server IP, port, lake name, container name and SSH key to connect to the GitLab server. We have already sent the SSH key when invoking the openwhisk action. So we can use the key stored in /root/.ssh/id_rsa within the container.
 * Checks out the container name branch from the lake name repository
 * Unzip/untar the file in a working directory within the container
 
 We also use flare_pushworkdir.sh that does the following:
-* Uses the gitlab server IP, port and SSH key to connect to the GitLab server
+* Uses the gitlab server IP, port, lake name, container name and SSH key to connect to the GitLab server
 * Checks out the container name branch from the lake name repository
 * tar the downloaded/generated files in the working directory with a daily timestamp, in the format: working_directory_DD_MM_YYYY.tgz. so, every day there will be one working directory file created. 
+
+Source code: https://github.com/Jyuqi/FLARE_DEBUG_NODEJS/tree/master/functions/docker
