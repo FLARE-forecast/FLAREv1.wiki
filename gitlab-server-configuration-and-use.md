@@ -84,12 +84,12 @@ flare-download-noaa-dev:
 ```
 
 In openwhisk mode, we connect to gitlab server to store previous data. We use flare_pullworkdir.sh that does the following: 
-* Uses the gitlab server IP, port, lake name, container name and SSH key to connect to the GitLab server. We have already sent the SSH key when invoking the openwhisk action. So we can use the key stored in /root/.ssh/id_rsa within the container.
+* Uses the gitlab server IP, port, lake name, container name, username and SSH key to connect to the GitLab server. We have already sent the SSH key when invoking the openwhisk action. So we can use the key stored in /root/.ssh/id_rsa within the container.
 * Checks out the container name branch from the lake name repository
 * Unzip/untar the file in a working directory within the container
 
 We also use flare_pushworkdir.sh that does the following:
-* Uses the gitlab server IP, port, lake name, container name and SSH key to connect to the GitLab server
+* Uses the gitlab server IP, port, lake name, container name, username and SSH key to connect to the GitLab server
 * Checks out the container name branch from the lake name repository
 * tar the downloaded/generated files in the working directory with a daily timestamp, in the format: working_directory_DD_MM_YYYY.tgz. so, every day there will be one working directory file created. 
 
