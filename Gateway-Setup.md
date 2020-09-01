@@ -73,7 +73,7 @@ Ubuntu Desktop (64-bit)
 ### Bios Settings
 
 Main > OS Selection > Linux  
-Boot > Setup Prompt Timeout > 1
+Boot > Setup Prompt Timeout > 1  
 Boot > Fixed Boot Order Priorities  
 
 ## Ubuntu Installation on SD Card
