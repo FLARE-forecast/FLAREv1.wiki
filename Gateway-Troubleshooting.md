@@ -133,6 +133,14 @@ On a web browser window, go to http://my.usb or http://192.168.1.1. Make sure yo
 uptime
 ```
 
+## Bios Settings
+
+Press the DEL or Esc key during the boot until the BIOS Setup appears.
+
+## Boot Menu
+
+Press the F7 key during the boot until the Boot Menu appears.
+
 ## Best Practices
 
 - The USB730L modems should work out of the box without absolutely any configuration change. Trying to configure them may result in unstable connections.
