@@ -20,12 +20,11 @@ $ wsk -i action update pushtest --docker <dockerhub-name>/flare-openwhisk-nodejs
 
 We need to create the payload.json. It should contain all the parameters we need to pass while invoking the action through the /run endpoint. 
 
-* a lake name (a string, e.g. "fcre"), a container name (also a string, e.g. flare-external-driver-interface-noaa), a server IP, a user name, and an SSH key. For example,
+* a lake name (a string, e.g. "fcre"), a container name (also a string, e.g. flare-download-noaa-dev), a server IP and port, a user name, and an SSH key. For example,
 
 ```
 {
     "lake": "fcre",
-    "container": "flare-external-driver-interface-noaa",
     "gitlab_server": [ip address of cibr-flare3],
     "gitlab_port": "2289",
     "username": "acis",
