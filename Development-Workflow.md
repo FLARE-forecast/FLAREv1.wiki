@@ -20,9 +20,9 @@ Note: each FLARE container has its own branch in the FLARE-containers repository
 
 ### Container naming conventions
 
-* FLARE containers have a prefix FLARE- ; for instance, FLARE-QA-QC-FCR
+* FLARE containers have a prefix "flare-"; for instance, "flare-download-noaa".
 
-* FLARE containers under development/testing have a suffix -dev ; for instance, FLARE-QA-QC-FCR-dev
+* FLARE containers under development/testing have a suffix "-dev"; for instance, "flare-download-noaa-dev".
 
 ### Code development and testing
 
@@ -39,7 +39,17 @@ Note: each FLARE container has its own branch in the FLARE-containers repository
 ** The pull request needs to be reviewed by at least one other developer before committed
 ** Commits to the master branch will trigger automated builds of production FLARE containers, which are then deployed in future forecast cycles by OpenWhisk
 
-## GitHub
+## Dealing with Shared Content among Multiple Runs
+
+### Running Containers in Manual Mode
+
+It uses a shared volume on the host machine as the working directory for shared content among the containers and also the files needed to be preserved for the next runs of the containers. "Manual Mode" is the default mode for running the containers. 
+
+### Running Containers in OpenWhisk Mode
+
+It uses a GitLab container for shared content among the containers and also the files needed to be preserved for the next runs of the containers. The working directory is stored in compressed format on a daily basis and can be restored when needed. To run a container in OpenWhisk mode, you can use `-o` or `--openwhisk` parameter when executing `flare-host.sh` or `flare-container.sh`.
+
+## Branching Structure on GitHub
 
 ### Main and Development Branches
 
@@ -52,10 +62,10 @@ https://github.com/FLARE-forecast/FLARE-containers/tree/flare-download-noaa-dev
 
 ### Commons Branch
 
-Common files among containers are stored under the commons branch:  
+Common files among containers are stored under the "commons" branch:  
 https://github.com/FLARE-forecast/FLARE-containers/tree/commons
 
-## DockerHub
+## Publishing Containers on DockerHub
 
 The *production* container image based on the main branch gets published on DockerHub under `https://hub.docker.com/repository/docker/flareforecast/`. For instance:  
 https://hub.docker.com/repository/docker/flareforecast/flare-download-noaa
