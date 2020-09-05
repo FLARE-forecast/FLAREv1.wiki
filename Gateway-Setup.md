@@ -259,7 +259,7 @@ Install Git:
 sudo apt install -y git
 ```
 
-Install depot_tools:
+Install Chromium depot_tools (It requires python 2.7 or 3.8 for python 3 support.):
 
 ```
 cd ~/applications
@@ -277,7 +277,7 @@ add the following lines to `~/.bashrc`:
 ```
 vi ~/.bashrc
 ```
-```
+
 # enable dept_tools
 export PATH=~/applications/depot_tools:$PATH
 
