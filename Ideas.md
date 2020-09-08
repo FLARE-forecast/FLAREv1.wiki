@@ -8,3 +8,4 @@
 - Repo Monitoring Using GitHub Actions (Crontab, Email Notification)
 - FLARE Uninstaller
 - TeamViewer IoT Agent
+- Chromium depot_tools git-retry (Currently not working as a cron job or on Ubuntu 18.04)
