@@ -78,3 +78,9 @@ Note that, while Git is used at the core of FLARE data transfers, it does not ne
 For example, a FLARE workflow may generate outputs that are committed to long-term data repositories, such as [EDI](https://environmentaldatainitiative.org/). Such repositories may have custom APIs and metadata requirements to publish data that is [FAIR - Findable, Accessible, Interoperable, and Reusable](https://www.go-fair.org/go-fair-initiative/). FLARE modules/containers can be designed to retrieve data from FLARE Git servers, prepare metadata, package and publish to a long-term repository such as EDI.
 
 # What are the challenges/limitations in using Git in FLARE?
+
+* Git excels for text data that is appended - such as sensor data logged as time series in a CSV file. For data that is binary (e.g. NetCDF files), Git still works, but it does not benefit from keeping track of differences between versions
+* Git servers impose limits on file and repository sizes, posing limitations when storing large files. These limits depend on the provider of Git services; for instance, for public services, as of Jan 2019, GitHub has a limit of 100MB per file and 2GB per repository in its free tier, while Gitlab has a 10GB cap on file/repo sizes. Private servers can be configured with larger limits
+
+Overall, Git is particularly well-suited for FLARE use cases of forecasting in aquatic systems - aggregating time-series sensor data from sensor gateways deployed in the field, as well as to hold model outputs (e.g. NetCDF files) of the order of MBs/file, if backed by a server provisioned with sufficient file/repository capacity limits. Other use cases that demand high-volume binary data (e.g. high-definition images) from sensors are not particularly well-served by Git.
+
