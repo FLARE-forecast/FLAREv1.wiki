@@ -74,7 +74,7 @@ curl -X PUT http://127.0.0.1:5984/_node/_local/_config/query_server_config/reduc
 curl -X PUT http://127.0.0.1:5984/_node/_local/_config/chttpd/bind_address -d '"0.0.0.0"' -u admin:<your CouchDB password>
 curl -X PUT http://127.0.0.1:5984/_node/_local/_config/httpd/bind_address -d '"0.0.0.0"' -u admin:<your CouchDB password>
 ```
-Restart via `sudo service couchdb restart` to access CouchDB from Docker containers: running `curl <your CouchDB IP>:5984` should now output CouchDB info. My couchdb IP is: `172.17.0.1`
+After modify configs, restart couchDB service via `sudo service couchdb restart` to access CouchDB from Docker containers: running `curl <your CouchDB IP>:5984` should now output CouchDB info. My couchdb IP is: `172.17.0.1`
 
 ## 3. OpenWhisk
 
