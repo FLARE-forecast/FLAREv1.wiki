@@ -52,7 +52,7 @@ Run the following steps in a terminal:
 **Step 1:** Run the `flare-install.sh` script to copy the required files into `/opt/flare` directory:
 
 ```bash
-wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/flare-download-noaa-dev/flare-install.sh | /usr/bin/env bash -s flare-download-noaa-dev
+wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/commons/flare-install.sh | /usr/bin/env bash -s flare-download-noaa-dev
 ```
 
 **Step 2:** Change the flare-config.yml file and update your GitHub user-name and user-email and any other settings you want:
