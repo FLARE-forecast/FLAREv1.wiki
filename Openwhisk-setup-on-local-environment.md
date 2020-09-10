@@ -54,7 +54,7 @@ Now you enter couchdb setup.
 Setup it as **single node**. Set CouchDB interface bind address: 0.0.0.0. 
 And also set password as administrator.
 
-After installation and initial startup, 
+After installation and initial startup, you need to modify config file by using one of these methods.
 1. visit Fauxton at http://127.0.0.1:5984/_utils#setup
 In configuration page, Set the `reduce_limit` property to `false` (as per [OpenWhisk instructions](https://github.com/openwhisk/openwhisk/blob/master/ansible/README.md#persistent-couchdb)). 
 Also set `bind_address=0.0.0.0` (if you have not set it before).
