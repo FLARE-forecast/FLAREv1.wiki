@@ -64,10 +64,6 @@ Also set `bind_address=0.0.0.0` (if you have not set it before).
 ### First check configuration file, and see which config varables you need to modified
 curl 127.0.0.1:5984/_node/_local/_config/ -u admin:<your CouchDB password>
 
-### Modify reduce_limit under uery_server_config
-curl -X PUT 
-http://127.0.0.1:5984/_node/_local/_config/uery_server_config/reduce_limit -d '"false"' -u admin:<your CouchDB password>
-
 ### Modify reduce_limit under query_server_config
 curl -X PUT http://127.0.0.1:5984/_node/_local/_config/query_server_config/reduce_limit -d '"false"' -u admin:<your CouchDB password>
 
