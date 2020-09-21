@@ -277,7 +277,7 @@ add the following lines to `~/.bashrc`:
 ```
 vi ~/.bashrc
 ```
-
+```
 # enable dept_tools
 export PATH=~/applications/depot_tools:$PATH
 
