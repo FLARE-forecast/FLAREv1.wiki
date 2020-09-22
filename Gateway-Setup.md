@@ -29,7 +29,7 @@
 ### Bjorn
 **SN:** 1200227-00314  
 **PN:** FITLET2-CJ3455-D4-M64S-FPCI-WI8260-J0-HTI-TE  
-**TeamViewer ID:** 346 008 060  
+**TeamViewer ID:** 346 008 060 - 444 689 395  
 
 ### Leo
 **SN:** 1200227-00315  
@@ -264,12 +264,13 @@ Install Chromium depot_tools (It requires python 2.7 or 3.8 for python 3 support
 ```
 cd ~/applications
 git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+git checkout chrome/3987
 ```
 
 Install Python2 (For some reason, depot_tools doesn't work properly with Python3.):
 
 ```
-sudo apt install -y python2
+sudo apt install -y python-minimal
 ```
 
 add the following lines to `~/.bashrc`:
