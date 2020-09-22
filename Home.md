@@ -56,3 +56,4 @@ Links to pages are organized by audience and topic of interest in the following 
 | [OpenWhisk Setup](OpenWhisk-setup) | OpenWhisk |
 | [OpenWhisk CLI invocations for NOAA container](Openwhisk-invoke-FLARE-container) | OpenWhisk |
 | [OpenWhisk Alarm](Install-alarm-package-in-Openwhisk) | OpenWhisk |
+| [OpenWhisk Compound trigger](Build-a-"compound-trigger"-action-in-Openwhisk) | OpenWhisk |
