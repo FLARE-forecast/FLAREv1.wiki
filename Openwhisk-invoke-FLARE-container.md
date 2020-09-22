@@ -22,16 +22,16 @@ We need to create the payload.json. It should contain all the parameters we need
 
 * a lake name (a string, e.g. "fcre"), a container name (also a string, e.g. flare-download-noaa-dev), a server IP and port, a user name, and an SSH key. For example,
 
-```
+```json
 {
+    "type": "payload",
     "lake": "fcre",
-    "gitlab_server": [ip address of cibr-flare3],
+    "gitlab_server": "[ip address of cibr-flare3]",
     "gitlab_port": "2289",
     "username": "acis",
     "lake_name": "fcre",
     "container_name": "flare-download-noaa-dev",
-    "ssh_key": ["-----BEGIN RSA PRIVATE KEY-----", "MIIJJwIBAAKCAgEAwUcArjhUsg5IgN0lKUgaSB2yomKJjhTLupTj+aPpttC2ILsP", "...", ..., "-----END RSA PRIVATE KEY-----"]
-
+    "ssh_key": ["-----BEGIN RSA PRIVATE KEY-----", "MIIJJwIBAAKCAgEAwUcArjhUsg5IgN0lKUgaSB2yomKJjhTLupTj+aPpttC2ILsP", "...", "-----END RSA PRIVATE KEY-----"]
 }
 ```
 
