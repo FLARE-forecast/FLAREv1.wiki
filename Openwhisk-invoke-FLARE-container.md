@@ -20,7 +20,7 @@ $ wsk -i action update pushtest --docker <dockerhub-name>/flare-openwhisk-nodejs
 
 We need to create the payload.json. It should contain all the parameters we need to pass while invoking the action through the /run endpoint. 
 
-* a lake name (a string, e.g. "fcre"), a container name (also a string, e.g. flare-download-noaa-dev), a server IP and port, a user name, and an SSH key. For example,
+* a lake name (a string, e.g. "fcre"), a container name (also a string, e.g. flare-download-noaa), a server IP and port, a user name, and an SSH key. For example,
 
 ```json
 {
@@ -30,7 +30,7 @@ We need to create the payload.json. It should contain all the parameters we need
     "gitlab_port": "2289",
     "username": "acis",
     "lake_name": "fcre",
-    "container_name": "flare-download-noaa-dev",
+    "container_name": "flare-download-noaa",
     "ssh_key": ["-----BEGIN RSA PRIVATE KEY-----", "MIIJJwIBAAKCAgEAwUcArjhUsg5IgN0lKUgaSB2yomKJjhTLupTj+aPpttC2ILsP", "...", "-----END RSA PRIVATE KEY-----"]
 }
 ```
@@ -46,18 +46,18 @@ $ wsk -i action invoke pushtest --param-file payload.json
 **Pre Step:** Run the `flare-install.sh` script to copy the required files into `/opt/flare` directory:
 
 ```bash
-wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/flare-download-noaa-dev/flare-install.sh | /bin/bash
+wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/flare-download-noaa/flare-install.sh | /bin/bash
 ```
 
 **Step 1:** Run the `flare_pullworkdir.sh` script. A repository is on the GitLab server with the lake name, and a branch with the container name, and store a tar.gz file there that contains just a config.yml file.  This step does the following:
 * Uses the gitlab server IP, port, lake name, container name, username and SSH key to connect to the GitLab server. We have already sent the SSH key when invoking the openwhisk action. So we can use the key stored in /root/.ssh/id_rsa within the container.
 * Checks out the container name branch from the lake name repository
-* Unzip/untar the file in a working directory(/opt/flare/shared/flare-download-noaa-dev/) within the container.
+* Unzip/untar the file in a working directory(/opt/flare/shared/flare-download-noaa/) within the container.
 
 **Step 2:** Run the `flare-host.sh` script in openwhisk. This script can be run in both manual and openwhisk mode, so we could run this with `--openwhisk` flag, or `-o` for short:
 
 ```bash
-/opt/flare/flare-download-noaa-dev/flare-host.sh -d --openwhisk
+/opt/flare/flare-download-noaa/flare-host.sh -d --openwhisk
 ```
 
 **Step 3:** Run the `flare_pushworkdir.sh` script that does the following: 
