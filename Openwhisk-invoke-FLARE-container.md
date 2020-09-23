@@ -4,7 +4,7 @@ This article is about how to invoke flareforecast/flare-external-driver-interfac
 
 In Openwhisk mode, the container does not run FLARE code upon container startup - FLARE code is invoked through the API stub upon receiving the /init REST call from Openwhisk. This may involve some pre-FLARE-execution steps (e.g. download a snapshot of git local files), and post-FLARE-execution steps (e.g. upload new snapshot of git local files)
 
-Openwhisk is already set on one of ACIS clusters: cibr-flare1. Couchdb and gitlab is on cibr-flare3. Gitlab is already here: http://[ip address of cibr-flare1]:8929. You can see more details about gitlab configurations here: https://github.com/FLARE-forecast/FLARE/wiki/gitlab-server-configuration-and-use. Couchdb is already here: http://[ip address of cibr-flare3]:5984/_utils/#. You can ssh to cibr-flare1 to use wsk command lines. If you are interested in how to set up openwhisk, please refer to this article: https://github.com/FLARE-forecast/FLARE/wiki/Openwhisk-setup-on-local-environment.
+Openwhisk is already set on one of ACIS clusters: cibr-flare1. Couchdb and gitlab is on cibr-flare3. Gitlab is already here: http://XXX.XXX.XXX.XXX:8929. You can see more details about gitlab configurations here: https://github.com/FLARE-forecast/FLARE/wiki/gitlab-server-configuration-and-use. Couchdb is already here: http://XXX.XXX.XXX.XXX:5984/_utils/#. You can ssh to cibr-flare1 to use wsk command lines. If you are interested in how to set up openwhisk, please refer to this article: https://github.com/FLARE-forecast/FLARE/wiki/Openwhisk-setup-on-local-environment.
 
 You can see the source code here: https://github.com/Jyuqi/FLARE_DEBUG_NODEJS/tree/master/functions/docker. And if you want to try this yourself, you can clone the source code, build the docker image and push it to your docker hub account as following.
 
@@ -26,12 +26,12 @@ We need to create the payload.json. It should contain all the parameters we need
 {
     "type": "payload",
     "lake": "fcre",
-    "gitlab_server": "[ip address of cibr-flare3]",
+    "gitlab_server": "XXX.XXX.XXX.XXX",
     "gitlab_port": "2289",
     "username": "acis",
     "lake_name": "fcre",
     "container_name": "flare-download-noaa",
-    "ssh_key": ["-----BEGIN RSA PRIVATE KEY-----", "MIIJJwIBAAKCAgEAwUcArjhUsg5IgN0lKUgaSB2yomKJjhTLupTj+aPpttC2ILsP", "...", "-----END RSA PRIVATE KEY-----"]
+    "ssh_key": ["-----BEGIN RSA PRIVATE KEY-----", "...", "-----END RSA PRIVATE KEY-----"]
 }
 ```
 
@@ -73,8 +73,8 @@ If one of these three steps fails, stop executing and return with code 1 and err
 ## Useful wsk Cli
 
 ```sh
-### see all activaions
+### see all activations
 $ wsk -i activation list
-### see single activaion's log and return
+### see single activation's log and return
 $ wsk -i activation get <activation ID>
 ````
