@@ -36,7 +36,7 @@ Reference: https://github.com/apache/openwhisk/blob/master/ansible/README.md
 
 ### Setting public domain name: -
 
-Set public ip in “/home/harshit/openwhisk/ansible/group_vars/all” file by setting variable whisk_api_host_name: "cibr-flare1-pub.acis.ufl.edu"
+Set public ip in “/home/harshit/openwhisk/ansible/group_vars/all” file by setting variable whisk_api_host_name to the public address of the web server 
 
 ### Configuring SSL: -
 
@@ -86,7 +86,7 @@ db_password=**********
 
 db_protocol=http
 
-db_host=10.244.32.173
+db_host=XXX.XXX.XXX.XXX
 
 db_port=5984
 
@@ -193,7 +193,7 @@ wsk trigger create myGitTrigger --feed /whisk.system/github/webhook --param user
 
 ## Example:-
 
-wsk trigger create myGitTrigger --feed /whisk.system/github/webhook --param username harshitagrawal91 --param repository openwhisk_git_test --param accessToken 2528f1406a8hj490c5e53g667fc26631e8126c3de --param events push
+wsk trigger create myGitTrigger --feed /whisk.system/github/webhook --param username harshitagrawal91 --param repository openwhisk_git_test --param accessToken [token] --param events push
 
 # Running Action In different Docker Container:
 
