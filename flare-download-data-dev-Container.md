@@ -1,7 +1,7 @@
 ## Documentation for flare-download-data-dev container
 
 ### Overview of container functionality
-This container is responsible for downloading meteorological data from NOAA, on a daily basis, for one or more geo-coordinates.
+This container is responsible for downloading sensor data for a specific location required for running the forecasts.
 
 ### Key software dependencies
 
