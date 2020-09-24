@@ -4,7 +4,6 @@
 This container is responsible for downloading meteorological data from NOAA, on a daily basis, for one or more geo-coordinates.
 
 ### Key software dependencies
-* R
 
 ### Trigger
 This container is triggered on a daily timer 
@@ -32,38 +31,48 @@ git:
 ## Container Settings
 container:
   name: flare-download-data-dev
+  working-directory:
+    server: 192.168.20.20
+    repository: FLARE-forecast/test-data
+    branch: master
+    directory: fcre
+    pre-run:
+      pull: FALSE
+    post-run:
+      push: FALSE
+
 ## Parameters
 lake_name_code: fcre
 lake_name: Falling Creek Reservoir
 noaa_location: flare-download-noaa-dev/test-data/fcre
 realtime_insitu_location:
   git:
-  remote:
-    server: github.com
-    repository: FLARE-forecast/FCRE-data
-    branch: fcre-catwalk-data
-    directory:
+    remote:
+      server: github.com
+      repository: FLARE-forecast/FCRE-data
+      branch: fcre-catwalk-data
+      directory:
 realtime_met_station_location:
   git:
-  remote:
-    server: github.com
-    repository: FLARE-forecast/FCRE-data
-    branch: fcre-metstation-data
-    directory:
+    remote:
+      server: github.com
+      repository: FLARE-forecast/FCRE-data
+      branch: fcre-metstation-data
+      directory:
 manual_data_location:
   git:
-  remote:
-    server: github.com
-    repository: FLARE-forecast/FCRE-data
-    branch: fcre-manual-data
-    directory:
+    remote:
+      server: github.com
+      repository: FLARE-forecast/FCRE-data
+      branch: fcre-manual-data
+      directory:
 realtime_inflow_data_location:
   git:
-  remote:
-    server: github.com
-    repository: FLARE-forecast/FCRE-data
-    branch: fcre-weir-data
-    directory:
+    remote:
+      server: github.com
+      repository: FLARE-forecast/FCRE-data
+      branch: fcre-weir-data
+      directory:
 ```
 
 ### How to Run
