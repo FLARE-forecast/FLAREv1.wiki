@@ -337,6 +337,12 @@ sudo timedatectl set-timezone EST
 
 [Source](https://help.ubuntu.com/community/InstallingANewHardDrive)
 
+Add label to the data partition:
+
+```
+sudo e2label /dev/sda1 data
+```
+
 ```
 sudo vi /etc/fstab
 ```
