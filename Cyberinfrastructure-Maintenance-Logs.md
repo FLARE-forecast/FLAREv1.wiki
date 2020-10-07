@@ -41,7 +41,7 @@
 **Date:** Friday, September 25, 2020  
 **Location:** BVR  
 **Event:** Bjorn Didn't Wake Up  
-**Description:** Bjorn didn't wake up by the timer switch after shut down. We insitially thought its is caused by the chnage of IP address for the datalogger connection and that has messed up the modem connection stability. So we re-wrote the microSD card image using Mia's image. 
+**Description:** Bjorn didn't wake up by the timer switch after shut down. We insitially thought its is caused by the chnage of IP address for the datalogger connection and that has messed up the modem connection stability. So we re-wrote the microSD card image using Mia's image.   
 **Contact:** Vahid  
 **Action:** Rewtite mcroSD Card Using Mia's Image  
 **Status:** Done  
