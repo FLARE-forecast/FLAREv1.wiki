@@ -32,12 +32,17 @@ git:
 container:
   name: flare-download-data-dev
   working-directory:
-    server: 192.168.20.20
-    repository: FLARE-forecast/test-data
-    branch: master
-    directory: fcre
     pre-run-pull: FALSE
     post-run-push: FALSE
+    git:
+      remote:
+        server: 192.168.20.20
+        repository: FLARE-forecast/test-data
+        branch: master
+        directory: fcre
+        ssh-key-private:
+        user-name:
+        user-email:
 ## Parameters
 lake_name_code: fcre
 lake_name: Falling Creek Reservoir
@@ -63,6 +68,9 @@ manual_data_location:
       repository: FLARE-forecast/FCRE-data
       branch: fcre-manual-data
       directory:
+  manual-downloads:
+  - url: https://portal.edirepository.org/nis/dataviewer?packageid=edi.389.4&entityid=c1db8816742823eba86696b29f106d0f
+    file-name: Met_final_2015_2019.csv
 realtime_inflow_data_location:
   git:
     remote:
@@ -91,11 +99,20 @@ vi /opt/flare/shared/flare-download-data-dev/flare-config.yml
 **Step 3:** Run the `flare-host.sh` script:
 
 ```bash
-/opt/flare/flare-download-data-dev/flare-host.sh flare-download-data-dev
+/opt/flare/flare-download-data-dev/flare-host.sh
 ```
 
 It runs the container and the container runs the `flare-container.sh` script which invokes another R script to get the sensor data for the given site.
 
+### Run in Debug Mode
+
+To run the scripts in debug mode, just add a `-d` parameter right after the script name. For instance:
+
+```bash
+wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/commons/flare-install.sh -d | /usr/bin/env bash -s flare-download-data-dev
+/opt/flare/flare-download-data-dev/flare-host.sh -d
+
+```
 
 ### Source Code
 
