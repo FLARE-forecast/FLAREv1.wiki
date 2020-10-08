@@ -33,6 +33,19 @@ git:
 ## Container Settings
 container:
   name: flare-download-noaa-dev
+  working-directory:
+    pre-run-pull: FALSE
+    post-run-push: FALSE
+    git:
+      remote:
+        server: 192.168.20.20
+        port:
+        repository: FLARE-forecast/test-data
+        branch: master
+        directory: fcre
+        ssh-key-private:
+        user-name:
+        user-email:
   site:
     name: fcre
     latitude: 37.27
@@ -40,9 +53,14 @@ container:
     output:
       git:
         remote:
-        - server: github.com
+          server: github.com
+          port:
           repository: FLARE-forecast/test-data
           branch: flare-download-noaa
+          directory:
+          ssh-key-private:
+          user-name:
+          user-email:
 ```
 
 ### How to Run
@@ -72,6 +90,17 @@ It runs the container and the container runs the `flare-container.sh` script whi
 Now, check with your web browser if you can see the new commit you just made in the repo:
 
 https://github.com/FLARE-forecast/test-data/tree/flare-download-noaa
+
+### Run in Debug Mode
+
+To run the scripts in debug mode, just add a `-d` parameter right after the script name. For instance:
+
+```bash
+wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/commons/flare-install.sh -d | /usr/bin/env bash -s flare-download-noaa-dev
+/opt/flare/flare-download-noaa-dev/flare-host.sh -d
+
+```
+
 
 ### Source Code
 
