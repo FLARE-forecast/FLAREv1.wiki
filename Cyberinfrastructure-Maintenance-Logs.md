@@ -41,15 +41,15 @@
 **Date:** Friday, September 25, 2020  
 **Location:** BVR  
 **Event:** Bjorn Didn't Wake Up  
-**Description:** Bjorn didn't wake up by the timer switch after shut down. We insitially thought its is caused by the chnage of IP address for the datalogger connection and that has messed up the modem connection stability. So we re-wrote the microSD card image using Mia's image.   
+**Description:** Bjorn didn't wake up by the timer switch after shut down. We initially thought it is caused by the change of IP address for the datalogger connection and that has messed up the modem connection stability. So we re-wrote the microSD card image using Mia's image.   
 **Contact:** Vahid  
 **Action:** Rewtite mcroSD Card Using Mia's Image  
 **Status:** Done  
 
-**Date:** Wednesday, October 6, 2020  
+**Date:** Tuesday, October 6, 2020  
 **Location:** FCR  
 **Event:** Bita's Intemittent Connection    
-**Description:** Bita misses her Git push about once per 3 retries a day. 
+**Description:** Bita misses her Git push about once per 3 retries a day.  
 **Contact:** Adrienne  
 **Action:** Rewtite mcroSD Card Using Mia's Image  
 **Status:** Done  
