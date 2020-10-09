@@ -14,7 +14,7 @@ This container is triggered after a successful run of `flare-download-data-dev` 
 
 **Input:** Name of a Site, Paths to the Sensor Data of the Site
 
-**Output:** Process Observations for the Site and Save the Output Files in `manual-data` Directory on the Host under `/opt/flare/shared/flare-download-data-dev/
+**Output:** Process Observations for the Site and Save the Output Files in `manual-data` Directory on the Host under `/opt/flare/shared/flare-download-data-dev/`
 
 ### Error logs
 
