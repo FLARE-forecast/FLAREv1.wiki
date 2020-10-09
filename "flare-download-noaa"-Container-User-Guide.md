@@ -1,14 +1,20 @@
 ## Documentation for flare-download-noaa-dev container
 
 ### Overview of container functionality
+
 This container is responsible for downloading meteorological data from NOAA, on a daily basis, for one or more geo-coordinates.
 
+
 ### Key software dependencies
-* R
-* rNOMADS
+
+* System Packages: R
+* R Packages: rNOMADS, RCurl, stringr, yaml
+
 
 ### Trigger
-This container is triggered on a daily timer 
+
+This container is triggered on a daily timer.
+
 
 ### Inputs and outputs
 
@@ -16,7 +22,9 @@ This container is triggered on a daily timer
 
 **Output:** NOAA Forecast for the Site
 
+
 ### Error logs
+
 
 ### Configuration file
 
@@ -50,18 +58,8 @@ container:
     name: fcre
     latitude: 37.27
     longitude: 79.9
-    output:
-      git:
-        remote:
-          server: github.com
-          port:
-          repository: FLARE-forecast/test-data
-          branch: flare-download-noaa
-          directory:
-          ssh-key-private:
-          user-name:
-          user-email:
 ```
+
 
 ### How to Run
 
@@ -85,11 +83,8 @@ vi /opt/flare/shared/flare-download-noaa-dev/flare-config.yml
 /opt/flare/flare-download-noaa-dev/flare-host.sh
 ```
 
-It runs the container and the container runs the `flare-container.sh` script which invokes another R script to get the NOAA forecast data for the given point in the config file and pushes them to the corresponding repo/branch/directory on the remote server specified in the config file.
+It runs the container and the container runs the `flare-container.sh` script which invokes another R script to get the NOAA forecast data for the given point in the config file.
 
-Now, check with your web browser if you can see the new commit you just made in the repo:
-
-https://github.com/FLARE-forecast/test-data/tree/flare-download-noaa
 
 ### Run in Debug Mode
 
@@ -102,6 +97,24 @@ wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/comm
 ```
 
 
+### Access Container Bash for Debugging
+
+```bash
+docker run -v /opt/flare/shared/:/root/flare/shared/ -it flareforecast/flare-download-noaa-dev /bin/bash
+```
+
+Run `flare-container.sh` script in debug mode from the bash inside the container:
+
+```bash
+/root/flare/flare-container.sh -d flare-download-noaa-dev
+```
+
+
 ### Source Code
 
 https://github.com/FLARE-forecast/FLARE-containers/tree/flare-download-noaa-dev
+
+
+### Docker Hub
+
+Dev containers are not pushed to Docker Hub Container Registry. You need to build them yourself.
