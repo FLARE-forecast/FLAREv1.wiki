@@ -63,6 +63,15 @@ container:
 
 ### How to Run
 
+Build the container:
+
+```bash
+git clone git@github.com:FLARE-forecast/FLARE-containers
+cd FLARE-containers
+git checkout flare-download-noaa-dev
+docker build -t flareforecast/flare-download-noaa-dev .
+```
+
 Run the following steps in a terminal:
 
 **Step 1:** Run the `flare-install.sh` script to copy the required files into `/opt/flare` directory:
