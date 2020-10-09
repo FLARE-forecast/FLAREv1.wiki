@@ -1,12 +1,17 @@
 ## Documentation for flare-download-data-dev container
 
 ### Overview of container functionality
+
 This container is responsible for downloading sensor data for a specific location required for running the forecasts.
+
 
 ### Key software dependencies
 
+
 ### Trigger
+
 This container is triggered on a daily timer 
+
 
 ### Inputs and outputs
 
@@ -14,7 +19,9 @@ This container is triggered on a daily timer
 
 **Output:** Downloaded Sensor Data of the Site
 
+
 ### Error logs
+
 
 ### Configuration file
 
@@ -37,6 +44,7 @@ container:
     git:
       remote:
         server: 192.168.20.20
+        port:
         repository: FLARE-forecast/test-data
         branch: master
         directory: fcre
@@ -46,7 +54,7 @@ container:
 ## Parameters
 lake_name_code: fcre
 lake_name: Falling Creek Reservoir
-noaa_location: flare-download-noaa-dev/test-data/fcre
+noaa_location: flare-download-noaa-dev/fcre
 realtime_insitu_location:
   git:
     remote:
@@ -80,7 +88,17 @@ realtime_inflow_data_location:
       directory:
 ```
 
+
 ### How to Run
+
+Build the container:
+
+```bash
+git clone git@github.com:FLARE-forecast/FLARE-containers
+cd FLARE-containers
+git checkout flare-download-data-dev
+docker build -t flareforecast/flare-download-data-dev .
+```
 
 Run the following steps in a terminal:
 
@@ -102,7 +120,8 @@ vi /opt/flare/shared/flare-download-data-dev/flare-config.yml
 /opt/flare/flare-download-data-dev/flare-host.sh
 ```
 
-It runs the container and the container runs the `flare-container.sh` script which invokes another R script to get the sensor data for the given site.
+It runs the container and the container runs the `flare-container.sh` script which does the job in the container.
+
 
 ### Run in Debug Mode
 
@@ -114,6 +133,25 @@ wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/comm
 
 ```
 
+
+### Access Container Bash for Debugging
+
+```bash
+docker run -v /opt/flare/shared/:/root/flare/shared/ -it flareforecast/flare-download-data-dev /bin/bash
+```
+
+Run `flare-container.sh` script in debug mode from the bash inside the container:
+
+```bash
+/root/flare/flare-container.sh -d flare-download-data-dev
+```
+
+
 ### Source Code
 
 https://github.com/FLARE-forecast/FLARE-containers/tree/flare-download-data-dev
+
+
+### Docker Hub
+
+Dev containers are not pushed to Docker Hub Container Registry. You need to build them yourself.
