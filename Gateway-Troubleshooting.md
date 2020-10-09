@@ -146,3 +146,167 @@ Press the F7 key during the boot until the Boot Menu appears.
 - The USB730L modems should work out of the box without absolutely any configuration change. Trying to configure them may result in unstable connections.
 - The USB730L modems won't work if the computer is connected to another network, WiFi or Ethernet, using an IP address in the range of 192.168.1.xxx.
 - The gateway may not recognize the SD card after insertion. In that case, removing and reinserting that should fix the issue.
+
+## Unstable Connection in the Gateway Logs
+
+In `{gateway}-logs/monitor.log`:
+
+```
+Bus 001 Device 021: ID 1410:9031 Novatel Wireless 
+
+
+[    5.621090] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[ 6562.165953] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[ 6563.174182] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[ 7052.144496] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[ 7053.153212] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[34592.535062] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[34593.523169] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[34701.657512] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[34702.648456] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[34714.815426] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[34715.633869] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[35132.129949] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[35133.150564] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[36989.499833] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[36990.518546] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[37277.771684] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[37278.762585] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[40010.899680] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[40011.892356] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[42134.685401] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[42135.687901] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[42180.935078] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[42181.773757] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[42500.973732] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[42501.975667] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[42942.265330] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[42943.286257] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[43202.728803] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[43203.685242] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[43974.757249] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[43975.757256] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[45255.760640] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[45256.742988] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[53867.602592] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[53868.627783] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+```
+
+Device number, `021` here, should be a small number such as `005` when the modem got recognized by the operating system. If it fails to register to the network and connect to the internet, it disconnects and reconnects. Every disconnection/reconnection increases the device number. So a large device number, `021` here, means the modem has disconnected and reconnected a lot which is caused by an unstable signal.  
+
+To check if the modem is recognized by the operating system, run the following command:
+
+```bash
+$ lsusb | grep Novatel
+```
+
+```
+Bus 001 Device 021: ID 1410:9031 Novatel Wireless 
+```
+
+Modem connection and disconnection is also reflected in the registering and unregistering `rndis_host` kernel module.
+
+To check if te kernel module for the modem has been registered the device, run the following command:
+
+```bash
+dmesg | grep rndis_host
+```
+
+```
+[    5.621090] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[ 6562.165953] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[ 6563.174182] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[ 7052.144496] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[ 7053.153212] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[34592.535062] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[34593.523169] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[34701.657512] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[34702.648456] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[34714.815426] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[34715.633869] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[35132.129949] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[35133.150564] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[36989.499833] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[36990.518546] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[37277.771684] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[37278.762585] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[40010.899680] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[40011.892356] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[42134.685401] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[42135.687901] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[42180.935078] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[42181.773757] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[42500.973732] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[42501.975667] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[42942.265330] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[42943.286257] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[43202.728803] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[43203.685242] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[43974.757249] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[43975.757256] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[45255.760640] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[45256.742988] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+[53867.602592] rndis_host 1-5:1.0 enx0015ff030033: unregister 'rndis_host' usb-0000:00:15.0-5, RNDIS device
+[53868.627783] rndis_host 1-5:1.0 enx0015ff030033: renamed from eth0
+```
+
+## Failing to Push to GitHub in the Gateway Logs
+
+In `{gateway}-logs/git.log`:
+
+```
+############################ carina - 10/08/20 14:05:01 EST ############################
+
+Data:
+
+Already up to date.
+[fcre-metstation-data 2fa196e] 10/08/20 14:05:01 EST: Git Backup
+ 2 files changed, 720 insertions(+)
+ssh: Could not resolve hostname github.com: Name or service not known
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+Logs:
+
+ssh: Could not resolve hostname github.com: Name or service not known
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+[carina-logs 65ec941a] 10/08/20 14:05:01 EST: Logs
+ 5 files changed, 973 insertions(+)
+ssh: Could not resolve hostname github.com: Name or service not known
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+[carina-logs cb3410b8] 10/08/20 14:05:01 EST: Logs
+ 1 file changed, 7 insertions(+)
+ssh: Could not resolve hostname github.com: Name or service not known
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+############################ carina - 10/08/20 20:05:01 EST ############################
+
+Data:
+
+Already up to date.
+[fcre-metstation-data 84697ed] 10/08/20 20:05:01 EST: Git Backup
+ 2 files changed, 720 insertions(+)
+packet_write_wait: Connection to 140.82.113.4 port 22: Broken pipe
+fatal: The remote end hung up unexpectedly
+fatal: The remote end hung up unexpectedly
+
+Logs:
+
+Already up to date.
+[carina-logs c1eadc0f] 10/08/20 20:05:01 EST: Logs
+ 3 files changed, 848 insertions(+)
+packet_write_wait: Connection to 140.82.112.4 port 22: Broken pipe
+fatal: The remote end hung up unexpectedly
+fatal: The remote end hung up unexpectedly
+```
