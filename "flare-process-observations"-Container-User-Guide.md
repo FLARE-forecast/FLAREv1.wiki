@@ -1,18 +1,20 @@
 ## Documentation for flare-process-observations-dev container
 
 ### Overview of container functionality
+
 This container is responsible for processing sensor data for a specific location required for running the forecasts.
 
 ### Key software dependencies
 
 ### Trigger
-This container is triggered on a daily timer 
+
+This container is triggered after a successful run of `flare-download-data-dev` container. 
 
 ### Inputs and outputs
 
 **Input:** Name of a Site, Paths to the Sensor Data of the Site
 
-**Output:** Process Observations for the Site
+**Output:** Process Observations for the Site and Save the Output Files in `manual-data` Directory on the Host under `/opt/flare/shared/flare-download-data-dev/
 
 ### Error logs
 
@@ -179,40 +181,4 @@ measurement_methods:
         - exo_sensor
 ```
 
-### How to Run
-
-Run the following steps in a terminal:
-
-**Step 1:** Run the `flare-install.sh` script to copy the required files into `/opt/flare` directory:
-
-```bash
-wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/commons/flare-install.sh | /usr/bin/env bash -s flare-process-observations-dev
-```
-
-**Step 2:** Change the flare-config.yml file and update your GitHub user-name and user-email and any other settings you want:
-
-```bash
-vi /opt/flare/shared/flare-process-observations-dev/flare-config.yml
-```
-
-**Step 3:** Run the `flare-host.sh` script:
-
-```bash
-/opt/flare/flare-process-observations-dev/flare-host.sh
-```
-
-It runs the container and the container runs the `flare-container.sh` script which invokes another R script to get the sensor data for the given site.
-
-### Run in Debug Mode
-
-To run the scripts in debug mode, just add a `-d` parameter right after the script name. For instance:
-
-```bash
-wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/commons/flare-install.sh -d | /usr/bin/env bash -s flare-process-observations-dev
-/opt/flare/flare-process-observations-dev/flare-host.sh -d
-
-```
-
-### Source Code
-
-https://github.com/FLARE-forecast/FLARE-containers/tree/flare-download-data-dev
+## [How to Run FLARE Container](https://github.com/FLARE-forecast/FLARE/wiki/How-to-Run-FLARE-Containers)
