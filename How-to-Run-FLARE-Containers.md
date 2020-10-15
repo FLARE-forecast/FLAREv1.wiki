@@ -22,7 +22,7 @@ docker build -t flareforecast/{container-name} .
 
 # Install Container on Host
 
-Run the `flare-install.sh` script to copy the required files into `/opt/flare` directory:
+Run the `flare-install.sh` script to copy the required files into `/opt/flare` directory. That needs root access and asks for `sudo` password.
 
 ```bash
 wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/commons/flare-install.sh | /usr/bin/env bash -s {container-name}
