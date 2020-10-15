@@ -21,14 +21,9 @@ sudo apt update
 sudo apt-get install docker-ce docker-ce-cli containerd.io
 ```
 You can check whether Docker is running via `sudo service docker status`. Also, **importantly**, make sure to **enable the remote API**. When the Docker Host is in a remote machine, we need a way to access the docker engine API . For accomplishing this task, we can open up a TCP port which allows us to connect with the remote docker host.
-```
-sudo vi /lib/systemd/system/docker.service +14
 
-### Modify the line that starts with ExecStart to look like below ###
-### Where my addition is “-H tcp://0.0.0.0:4243”. ###
+**TBD: document how to do this with SSL certificates**
 
-ExecStart=/usr/bin/dockerd -H tcp://0.0.0.0:4243 --containerd=/run/containerd/containerd.sock
-```
 
 ``` 
 ### Make sure the Docker service notices the modified configuration:
