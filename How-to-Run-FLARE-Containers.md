@@ -14,7 +14,7 @@
 # Build Container
 
 ```bash
-git clone git@github.com:FLARE-forecast/FLARE-containers
+git clone git://github.com/FLARE-forecast/FLARE-containers
 cd FLARE-containers
 git checkout {container-name}
 docker build -t flareforecast/{container-name} .
