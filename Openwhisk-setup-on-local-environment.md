@@ -127,11 +127,17 @@ wsk property set --auth `cat ~/openwhisk/ansible/files/auth.guest`
 Then continue deploying it, these steps may take a long time:
 ```
 cd ~/openwhisk/ansible
+ansible-playbook couchdb.yml
 ansible-playbook initdb.yml
 ansible-playbook wipe.yml
-sudo ansible-playbook apigateway.yml
 sudo ansible-playbook openwhisk.yml
+
+# installs a catalog of public packages and actions
 sudo ansible-playbook postdeploy.yml
+
+# to use the API gateway
+sudo ansible-playbook apigateway.yml
+sudo ansible-playbook routemgmt.yml
 ```
 
 Now you're all set! To test Openwhisk, run following commands.
