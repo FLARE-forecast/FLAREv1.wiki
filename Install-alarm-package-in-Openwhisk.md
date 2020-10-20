@@ -2,43 +2,43 @@ We have set up Openwhisk on our sever, following steps here: https://github.com/
 
 ## Step 1: Install alarm package with installCatalog.sh. 
 ```sh
-$ export WSK_HOME="$HOME/openwhisk"
-$ export OPENWHISK_HOME=$WSK_HOME
-$ export AUTH_KEY=`cat ~/openwhisk/ansible/files/auth.whisk.system`
-$ export DB_HOST=`awk -F "=" '/db_host/ {print $2}' $WSK_HOME/ansible/db_local.ini`
-$ export DB_PORT=`awk -F "=" '/db_port/ {print $2}' $WSK_HOME/ansible/db_local.ini`
-$ export DB_URL=http://[your_username]:[your_password]@$DB_HOST:$DB_PORT
-$ export DB_PREFIX=`awk -F "=" '/db.prefix/ {print $2}' $WSK_HOME/whisk.properties`
-$ export EDGE_HOST=`awk -F "=" '/APIHOST/ {print $2}' $HOME/.wskprops`
-$ export API_HOST=`awk -F "=" '/APIHOST/ {print $2}' $HOME/.wskprops`
+export WSK_HOME="$HOME/openwhisk"
+export OPENWHISK_HOME=$WSK_HOME
+export AUTH_KEY=`cat ~/openwhisk/ansible/files/auth.whisk.system`
+export DB_HOST=`awk -F "=" '/db_host/ {print $2}' $WSK_HOME/ansible/db_local.ini`
+export DB_PORT=`awk -F "=" '/db_port/ {print $2}' $WSK_HOME/ansible/db_local.ini`
+export DB_URL=http://[your_username]:[your_password]@$DB_HOST:$DB_PORT
+export DB_PREFIX=`awk -F "=" '/db.prefix/ {print $2}' $WSK_HOME/whisk.properties`
+export EDGE_HOST=`awk -F "=" '/APIHOST/ {print $2}' $HOME/.wskprops`
+export API_HOST=`awk -F "=" '/APIHOST/ {print $2}' $HOME/.wskprops`
 
 # ./installCatalog.sh <authkey> <edgehost> <apihost> <workers> <dburl> <dbprefix>
-$ ./installCatalog.sh $AUTH_KEY $EDGE_HOST $API_HOST 2 $DB_URL $DB_PREFIX
+./installCatalog.sh $AUTH_KEY $EDGE_HOST $API_HOST 2 $DB_URL $DB_PREFIX
 ```
 EDGEHOST and APIHOST are the IP:port of your OpenWhisk controller.
 To verify the installation, use following command.
 
 ```sh 
-$ wsk -i package get --summary /whisk.system/alarms
-$ wsk -i action get --summary /whisk.system/alarms/alarm
+wsk -i package get --summary /whisk.system/alarms
+wsk -i action get --summary /whisk.system/alarms/alarm
 ``` 
 
 ## Step 2:  Build the alarm provider docker image
 
 ```sh
-$ ./gradlew :distDocker
+./gradlew :distDocker
 ```
 
 ## Step 3: Run the alarm provider docker
 
 ```sh
-$ set -e
-$ set -x
-$ WSK_HOME=$HOME/openwhisk
-$ DB_PROTOCOL=`awk -F "=" '/db_protocol/ {print $2}' $WSK_HOME/ansible/db_local.ini`
-$ DB_HOST=`awk -F "=" '/db_host/ {print $2}' $WSK_HOME/ansible/db_local.ini`
-$ DB_PORT=`awk -F "=" '/db_port/ {print $2}' $WSK_HOME/ansible/db_local.ini`
-$ DB_PREFIX=`awk -F "=" '/db.prefix/ {print $2}' $WSK_HOME/whisk.properties`
+set -e
+set -x
+WSK_HOME=$HOME/openwhisk
+DB_PROTOCOL=`awk -F "=" '/db_protocol/ {print $2}' $WSK_HOME/ansible/db_local.ini`
+DB_HOST=`awk -F "=" '/db_host/ {print $2}' $WSK_HOME/ansible/db_local.ini`
+DB_PORT=`awk -F "=" '/db_port/ {print $2}' $WSK_HOME/ansible/db_local.ini`
+DB_PREFIX=`awk -F "=" '/db.prefix/ {print $2}' $WSK_HOME/whisk.properties`
 
 $ docker run -d -p 11001:8080 -v $HOME/wsklogs/alarms:/logs \
 -e PORT=8080 -e ROUTER_HOST=172.17.0.1 \
