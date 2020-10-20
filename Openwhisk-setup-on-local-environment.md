@@ -42,7 +42,8 @@ After installation and initial startup, you need to modify config file by using 
 1. visit Fauxton at http://127.0.0.1:5984/_utils#setup
 In configuration page, Set the `reduce_limit` property to `false` (as per [OpenWhisk instructions](https://github.com/openwhisk/openwhisk/blob/master/ansible/README.md#persistent-couchdb)). 
 Also set `bind_address=0.0.0.0` (if you have not set it before).
-2. use below commands to modify configuration file if the step 1 is not available
+2. If the step 1 is not available to you, try this one.
+
 Setting up admin user account is required. You can modify /opt/couchdb/etc/local.d/10-admins.ini
 ```sh
 # Package-introduced administrative user
@@ -50,6 +51,7 @@ Setting up admin user account is required. You can modify /opt/couchdb/etc/local
 ;admin = <your couchdb admin password>    #insert this line
 admin = ******
 ```
+use below commands to modify configuration file 
 ```sh
 ### First check configuration file, and see which config varables you need to modified
 curl 127.0.0.1:5984/_node/_local/_config/ -u admin:<your CouchDB password>
