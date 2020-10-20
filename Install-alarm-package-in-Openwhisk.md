@@ -41,6 +41,7 @@ DB_HOST=`awk -F "=" '/db_host/ {print $2}' $WSK_HOME/ansible/db_local.ini`
 DB_PORT=`awk -F "=" '/db_port/ {print $2}' $WSK_HOME/ansible/db_local.ini`
 DB_PREFIX=`awk -F "=" '/db.prefix/ {print $2}' $WSK_HOME/whisk.properties`
 
+### look up your user name and password in $WSK_HOME/ansible/db_local.ini
 $ docker run -d -p 11001:8080 -v $HOME/wsklogs/alarms:/logs \
 -e PORT=8080 -e ROUTER_HOST=172.17.0.1 \
 -e DB_PREFIX=${DB_PREFIX} -e DB_USERNAME=[your_username] \
