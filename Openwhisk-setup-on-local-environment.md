@@ -141,7 +141,7 @@ sudo ansible-playbook routemgmt.yml
 ```
 
 Now you're all set! To test Openwhisk, run following commands.
-```
+```sh
 wsk -i property get
 ### try to invoke something
 wsk -i action invoke /whisk.system/utils/echo -p message hello --result
