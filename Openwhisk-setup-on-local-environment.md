@@ -20,19 +20,7 @@ sudo add-apt-repository  "deb [arch=amd64] https://download.docker.com/linux/ubu
 sudo apt update
 sudo apt-get install docker-ce docker-ce-cli containerd.io
 ```
-You can check whether Docker is running via `sudo service docker status`. Also, **importantly**, make sure to **enable the remote API**. When the Docker Host is in a remote machine, we need a way to access the docker engine API . For accomplishing this task, we can open up a TCP port which allows us to connect with the remote docker host.
 
-**TBD: document how to do this with SSL certificates**
-
-
-``` sh
-### Make sure the Docker service notices the modified configuration:
-sudo systemctl daemon-reload
-### Restart the Docker service:
-sudo service docker restart
-### Test that the Docker API is indeed accessible:
-curl http://localhost:4243/version
-```
 
 ## 2. CouchDB
 
@@ -54,7 +42,14 @@ After installation and initial startup, you need to modify config file by using 
 1. visit Fauxton at http://127.0.0.1:5984/_utils#setup
 In configuration page, Set the `reduce_limit` property to `false` (as per [OpenWhisk instructions](https://github.com/openwhisk/openwhisk/blob/master/ansible/README.md#persistent-couchdb)). 
 Also set `bind_address=0.0.0.0` (if you have not set it before).
-2. use below commands to modify configuration file
+2. use below commands to modify configuration file if the step 1 is not available
+Setting up admin user account is required. You can modify /opt/couchdb/etc/local.d/10-admins.ini
+```sh
+# Package-introduced administrative user
+[admins]
+;admin = <your couchdb admin password>    #insert this line
+admin = ******
+```
 ```sh
 ### First check configuration file, and see which config varables you need to modified
 curl 127.0.0.1:5984/_node/_local/_config/ -u admin:<your CouchDB password>
@@ -127,6 +122,7 @@ wsk property set --auth `cat ~/openwhisk/ansible/files/auth.guest`
 Then continue deploying it, these steps may take a long time:
 ```sh
 cd ~/openwhisk/ansible
+sudo service couchdb stop
 ansible-playbook couchdb.yml
 ansible-playbook initdb.yml
 ansible-playbook wipe.yml
