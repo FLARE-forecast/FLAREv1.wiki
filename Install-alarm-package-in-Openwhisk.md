@@ -7,6 +7,7 @@ export OPENWHISK_HOME=$WSK_HOME
 export AUTH_KEY=`cat ~/openwhisk/ansible/files/auth.whisk.system`
 export DB_HOST=`awk -F "=" '/db_host/ {print $2}' $WSK_HOME/ansible/db_local.ini`
 export DB_PORT=`awk -F "=" '/db_port/ {print $2}' $WSK_HOME/ansible/db_local.ini`
+### look up your user name and password in $WSK_HOME/ansible/db_local.ini
 export DB_URL=http://[your_username]:[your_password]@$DB_HOST:$DB_PORT
 export DB_PREFIX=`awk -F "=" '/db.prefix/ {print $2}' $WSK_HOME/whisk.properties`
 export EDGE_HOST=`awk -F "=" '/APIHOST/ {print $2}' $HOME/.wskprops`
