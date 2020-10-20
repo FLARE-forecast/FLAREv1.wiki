@@ -35,13 +35,13 @@ sudo apt-get install couchdb -y
 sudo service couchdb start
 ```
 Now you enter couchdb setup.
-Setup it as **single node**. Set CouchDB interface bind address: 0.0.0.0. 
+Setup it as **single node**. Set CouchDB interface bind address: 172.17.0.1. 
 And also set password as administrator.
 
 After installation and initial startup, you need to modify config file by using one of these methods.
 1. visit Fauxton at http://127.0.0.1:5984/_utils#setup
 In configuration page, Set the `reduce_limit` property to `false` (as per [OpenWhisk instructions](https://github.com/openwhisk/openwhisk/blob/master/ansible/README.md#persistent-couchdb)). 
-Also set `bind_address=0.0.0.0` (if you have not set it before).
+Also set `bind_address=172.17.0.1` (if you have not set it before).
 2. If the step 1 is not available to you, try this one.
 
 Setting up admin user account is required. You can modify /opt/couchdb/etc/local.d/10-admins.ini
@@ -60,8 +60,8 @@ curl 127.0.0.1:5984/_node/_local/_config/ -u admin:<your CouchDB password>
 curl -X PUT http://127.0.0.1:5984/_node/_local/_config/query_server_config/reduce_limit -d '"false"' -u admin:<your CouchDB password>
 
 ### If you don't set bind_address before, use below commands to modify.
-curl -X PUT http://127.0.0.1:5984/_node/_local/_config/chttpd/bind_address -d '"0.0.0.0"' -u admin:<your CouchDB password>
-curl -X PUT http://127.0.0.1:5984/_node/_local/_config/httpd/bind_address -d '"0.0.0.0"' -u admin:<your CouchDB password>
+curl -X PUT http://127.0.0.1:5984/_node/_local/_config/chttpd/bind_address -d '"172.17.0.1"' -u admin:<your CouchDB password>
+curl -X PUT http://172.17.0.1:5984/_node/_local/_config/httpd/bind_address -d '"172.17.0.1"' -u admin:<your CouchDB password>
 ```
 After modify configs, restart couchDB service via `sudo service couchdb restart` to access CouchDB from Docker containers: running `curl <your CouchDB IP>:5984` should now output CouchDB info. My couchdb IP is: `172.17.0.1`
 
