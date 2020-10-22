@@ -88,10 +88,14 @@ Boot Option #5 HDD
 Boot Option #6 Network.  
 11- Use right arrow to select "Save & Exit".  
 12- You should see a GRUB window; use the down arrow to select Install Ubuntu.  
-13- The Ubuntu user interface will show up. Select language, keyboard to your preference.  
-14- Select "Minimal installation".  
-15- TBD install Ubuntu on the SD card.  
-16- Reboot the gateway. Remove the USB drive and boot into Ubuntu.  
+13- The Ubuntu user interface will show up. Select English, English (US) keyboard; Continue.  
+14- Select "Minimal installation", Continue.  
+15- Select "Erase disk and install Ubuntu", Continue.  
+16- Select the "MMC/SD card #1" device from drop-down list to install Ubuntu on the SD card.  
+17- Click "Install Now", then Continue.  
+18- After the installation is complete, power off the fitlet2.   
+19- Remove the USB drive, but keep the SD card in the fitlet2.  
+20- Power up the fitlet2 - it should now boot from the SD card.  
 
 ### Bios Update
 
