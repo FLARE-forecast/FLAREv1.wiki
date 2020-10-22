@@ -1,5 +1,5 @@
 # Hardware
-[Fitlet2](https://fit-iot.com/web/products/fitlet2/)
+The gateway hardware is the [Fitlet2](https://fit-iot.com/web/products/fitlet2/)
 
 ### Carina:
 **SN:** 1180222-01905  
@@ -62,36 +62,40 @@
 
 ## Operating System
 
-Ubuntu Desktop (64-bit)
+Ubuntu Desktop 18.04 (64-bit)
 
 ## Bios
 
-### Bios Update
+  
 
-[Source](http://www.fit-pc.com/wiki/index.php?title=Fitlet2:_BIOS_Update)
-
-### Bios Settings
-
-Main > OS Selection > Linux  
-
-Boot > Setup Prompt Timeout > 1  
-
-Boot > Fixed Boot Order Priorities >  
-Boot Option #1 USB HDD  
-Boot Option #2 USB CD/DVD  
-Boot Option #3 USB Key  
-Boot Option #4 SD  
-Boot Option #5 HDD  
-Boot Option #6 Network  
-
-## Ubuntu Installation on SD Card
+## Initial setup: BIOS and Ubuntu Installation on SD Card
 
 1- [Download the Ubuntu Desktop image.](https://ubuntu.com/#download)  
 2- Write the image on a USB drive.  
 3- Connect the USB drive to the gateway.  
 4- Insert the SD card into the gateway.  
-5- Turn on the gateway and install Ubuntu on the SD card.  
-6- Reboot the gateway. Remove the USB drive and boot into Ubuntu.  
+5- Connect USB mouse and keyboard, and HDMI output to a monitor
+6- Turn on the gateway and press ESC on the keyboard during the fitlet2 splash screen to bring the BIOS menu
+7- Under Main, use the down arrows to go to OS Selection. Hit Enter and select Linux
+8- Use the right arrow to go to Boot menu
+9- Change "Setup Prompt Timeout" to 1
+10- Use up/down arrows to navigate to "Fixed Boot Order Priorities" and click Enter to select boot order #1 to #6 as follows:
+Boot Option #1 USB HDD  
+Boot Option #2 USB CD/DVD  
+Boot Option #3 USB Key  
+Boot Option #4 SD  
+Boot Option #5 HDD  
+Boot Option #6 Network
+11- Use right arrow to select "Save & Exit"
+12- You should see a GRUB window; use the down arrow to select Install Ubuntu
+13- The Ubuntu user interface will show up. Select language, keyboard to your preference
+14- Select "Minimal installation"
+15- TBD install Ubuntu on the SD card.  
+16- Reboot the gateway. Remove the USB drive and boot into Ubuntu.  
+
+### Bios Update
+
+**Optional - when in doubt, do not try this!** if you need to update the BIOS, information is available [here](http://www.fit-pc.com/wiki/index.php?title=Fitlet2:_BIOS_Update)
 
 ## Upgrade Ubuntu
 
