@@ -73,8 +73,16 @@ Ubuntu Desktop (64-bit)
 ### Bios Settings
 
 Main > OS Selection > Linux  
+
 Boot > Setup Prompt Timeout > 1  
-Boot > Fixed Boot Order Priorities  
+
+Boot > Fixed Boot Order Priorities >  
+Boot Option #1 USB HDD  
+Boot Option #2 USB CD/DVD  
+Boot Option #3 USB Key  
+Boot Option #4 SD  
+Boot Option #5 HDD  
+Boot Option #6 Network  
 
 ## Ubuntu Installation on SD Card
 
