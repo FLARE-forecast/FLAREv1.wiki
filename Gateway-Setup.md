@@ -70,13 +70,15 @@ Ubuntu Desktop 18.04 (64-bit)
 
 ## Initial setup: BIOS and Ubuntu Installation on SD Card
 
-What you will need:
+What you will need:  
+
 1- A computer with the ISO image of Ubuntu 18.04 downloaded.  
 2- A USB drive with 4GB or more space to "burn" this ISO image from your computer. Note: this device will be erased and overwritten with the ISO image.   
 3- Software in your computer to "burn" the ISO image to the USB disk; this depends on your O/S. [Here's one example of using dd with MacOS](https://www.raspberrypi.org/documentation/installation/installing-images/mac.md).  
 4- A blank micro-SD card with 64GB or more space.  
 
-Detailed steps:
+Detailed steps:  
+
 1- [Download the Ubuntu Desktop 18.04 image to your computer.](https://ubuntu.com/#download)  
 2- Write the ISO image to the USB drive on your computer.  
 3- Once the ISO image write is complete, remove the USB drive from your computer, and connect it to one of the USB ports of the fitlet2.  
