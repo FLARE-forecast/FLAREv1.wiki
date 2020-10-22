@@ -70,12 +70,19 @@ Ubuntu Desktop 18.04 (64-bit)
 
 ## Initial setup: BIOS and Ubuntu Installation on SD Card
 
-1- [Download the Ubuntu Desktop 18.04 image.](https://ubuntu.com/#download)  
-2- Write the image on a USB drive.  
-3- Connect the USB drive to the gateway.  
-4- Insert the SD card into the gateway.  
-5- Connect USB mouse and keyboard, and HDMI output to a monitor.  
-6- Turn on the gateway and press ESC on the keyboard during the fitlet2 splash screen to bring the BIOS menu.  
+What you will need:
+1- A computer with the ISO image of Ubuntu 18.04 downloaded.  
+2- A USB drive with 4GB or more space to "burn" this ISO image from your computer. Note: this device will be erased and overwritten with the ISO image.   
+3- Software in your computer to "burn" the ISO image to the USB disk; this depends on your O/S. [Here's one example of using dd with MacOS](https://www.raspberrypi.org/documentation/installation/installing-images/mac.md).  
+4- A blank micro-SD card with 64GB or more space.  
+
+Detailed steps:
+1- [Download the Ubuntu Desktop 18.04 image to your computer.](https://ubuntu.com/#download)  
+2- Write the ISO image to the USB drive on your computer.  
+3- Once the ISO image write is complete, remove the USB drive from your computer, and connect it to one of the USB ports of the fitlet2.  
+4- Make sure the fitlet2 is powered off. Insert the blank SD card into the gateway.  Note: if you are using a SanDisk device, the colored/labeled side of the micro SD card should be facing the bottom of the fitlet2; make sure you insert until it latches.  
+5- Connect USB mouse and keyboard to the fitlet2, and a cable to connect its HDMI output to a monitor.  
+6- Power up the gateway, and press ESC on the keyboard during the fitlet2 splash screen to bring the BIOS menu.  
 7- Under Main, use the down arrows to go to OS Selection. Hit Enter and select Linux.  
 8- Use the right arrow to go to Boot menu.  
 9- Change "Setup Prompt Timeout" to 1.  
