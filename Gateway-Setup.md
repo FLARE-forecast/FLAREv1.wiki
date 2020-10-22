@@ -70,7 +70,7 @@ Ubuntu Desktop 18.04 (64-bit)
 
 ## Initial setup: BIOS and Ubuntu Installation on SD Card
 
-1- [Download the Ubuntu Desktop image.](https://ubuntu.com/#download)  
+1- [Download the Ubuntu Desktop 18.04 image.](https://ubuntu.com/#download)  
 2- Write the image on a USB drive.  
 3- Connect the USB drive to the gateway.  
 4- Insert the SD card into the gateway.  
@@ -85,7 +85,7 @@ Boot Option #2 USB CD/DVD
 Boot Option #3 USB Key  
 Boot Option #4 SD  
 Boot Option #5 HDD  
-Boot Option #6 Network
+Boot Option #6 Network.  
 11- Use right arrow to select "Save & Exit".  
 12- You should see a GRUB window; use the down arrow to select Install Ubuntu.  
 13- The Ubuntu user interface will show up. Select language, keyboard to your preference.  
