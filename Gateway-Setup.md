@@ -102,9 +102,10 @@ Boot Option #6 Network.
 15- Select "Erase disk and install Ubuntu", Continue.  
 16- Select the "MMC/SD card #1" device from drop-down list to install Ubuntu on the SD card.  
 17- Click "Install Now", then Continue.  
-18- After the installation is complete, power off the fitlet2.   
-19- Remove the USB drive, but keep the SD card in the fitlet2.  
-20- Power up the fitlet2 - it should now boot from the SD card.  
+18- Select timezone, user name and password, Continue. **Note** make sure you store username and password in a password manager in your computer, so you can retrieve it later.  
+19- After the installation is complete, power off the fitlet2.   
+20- Remove the USB drive, but keep the SD card in the fitlet2.  
+21- Power up the fitlet2 - it should now boot from the SD card.  
 
 ### Bios Update
 
