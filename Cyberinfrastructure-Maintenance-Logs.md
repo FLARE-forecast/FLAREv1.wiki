@@ -53,3 +53,12 @@
 **Contact:** Adrienne  
 **Action:** Rewtite mcroSD Card Using Mia's Image  
 **Status:** Done  
+
+**Date:**  
+**Location:**  
+**Gateway:**  
+**Contact:**  
+**Power LED Status:**  
+**LED1 Status:**  
+**Modem LEDs Status:**  
+**Decision Tree Exit Code:**  
