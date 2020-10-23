@@ -54,14 +54,13 @@ admin = ******
 use below commands to modify configuration file 
 ```sh
 ### First check configuration file, and see which config varables you need to modified
-curl 127.0.0.1:5984/_node/_local/_config/ -u admin:<your CouchDB password>
+curl 172.17.0.1:5984/_node/_local/_config/ -u admin:<your CouchDB password>
 
 ### Modify reduce_limit under query_server_config
-curl -X PUT http://127.0.0.1:5984/_node/_local/_config/query_server_config/reduce_limit -d '"false"' -u admin:<your CouchDB password>
+curl -X PUT http://172.17.0.1:5984/_node/_local/_config/query_server_config/reduce_limit -d '"false"' -u admin:<your CouchDB password>
 
 ### If you don't set bind_address before, use below commands to modify.
-curl -X PUT http://127.0.0.1:5984/_node/_local/_config/chttpd/bind_address -d '"172.17.0.1"' -u admin:<your CouchDB password>
-curl -X PUT http://172.17.0.1:5984/_node/_local/_config/httpd/bind_address -d '"172.17.0.1"' -u admin:<your CouchDB password>
+curl -X PUT http://172.17.0.1:5984/_node/_local/_config/chttpd/bind_address -d '"172.17.0.1"' -u admin:<your CouchDB password>
 ```
 After modify configs, restart couchDB service via `sudo service couchdb restart` to access CouchDB from Docker containers: running `curl <your CouchDB IP>:5984` should now output CouchDB info. My couchdb IP is: `172.17.0.1`
 
