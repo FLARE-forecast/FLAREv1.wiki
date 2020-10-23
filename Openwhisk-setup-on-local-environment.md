@@ -124,9 +124,9 @@ Then continue deploying it, these steps may take a long time:
 ```sh
 cd ~/openwhisk/ansible
 sudo service couchdb stop
-ansible-playbook couchdb.yml
-ansible-playbook initdb.yml
-ansible-playbook wipe.yml
+sudo ansible-playbook couchdb.yml
+sudo ansible-playbook initdb.yml
+sudo ansible-playbook wipe.yml
 sudo ansible-playbook openwhisk.yml
 
 # installs a catalog of public packages and actions
