@@ -1,3 +1,52 @@
+# Open Deciosn Trees
+
+1- Clone the "CIBR" repository, "decision-trees" branch containing the latest decision trees:
+
+```bash
+git clone --single-branch -b decision-trees https://github.com/FLARE-forecast/CIBR.git decision-trees
+```
+
+2- Go to [http://silverdecisions.pl/](http://silverdecisions.pl/).
+
+3- Click on "Run".
+
+4- Click on "Open existing diagram" button from the top left corner of the page.
+
+5- Open `decision-trees/<decision-tree>.json` file.
+
+# Save Decision Trees
+
+1- Modify the decision tree as you wish.
+
+2- Click on "Save current diagram" button from the top left corner of the page.
+
+3- Save the file at `decision-trees/<decision-tree>.json`.
+
+4- Move to the local Git repository from terminal:
+
+```bash
+cd decision-trees
+```
+
+5- Stage the changes in Git:
+
+```bash
+git add .
+
+```
+
+6- Commit the changes in Git:
+
+```bash
+git commit -m "Update Decision Tree"
+```
+
+7- Push the changes to the GitHub:
+
+```bash
+git push
+```
+
 # Scenario 1: Gateway Didn't Push and Not Accessible by CIBR Admin
 
 ## Resources
@@ -22,17 +71,23 @@ Contact CIBR admin; If not accessible, take gateway to the lab.
 
 ### Modem Recognized?
 
+Check if the USB modem has been recognized by the operating system on the gateway.
+
 **command to Run:**
 
 ```bash
 lsusb
 ```
 
+This command lists all the USB devices recognized by the operating system.
+
 **What to Look for:**
 
 ```bash
 Bus 002 Device 003: ID 1410:b020 Novatel Wireless
 ```
+
+Our USB modems are recognized under the name of "Novatel Wireless". "Bus" number, "Device" number, and "ID" can be different from the sample output.
 
 **Sample output:**
 
@@ -47,11 +102,15 @@ Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 
 ### Modem Got IP?
 
+Check if the USB modem was able to get an IP address after getting recognized by the operating system on the gateway.
+
 **Command to Run:**
 
 ```bash
 ip a
 ```
+
+This command list all the network interfaces on the operating system.
 
 **What to Look for:**
 
@@ -60,6 +119,8 @@ ip a
 ...
     inet 10.227.142.115/29 brd 10.227.142.119 scope global dynamic noprefixroute enx0015ff030033
 ```
+
+"Novatel Wireless" modems' network interfaces start with `enx`. The actual name can be different from the sample output. Check if that interface have a line starting with `inet` following with an IP address such as `10.227.142.115/29`.
 
 **Sample Output:**
 
