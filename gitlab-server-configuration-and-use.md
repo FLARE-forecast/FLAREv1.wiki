@@ -40,9 +40,9 @@ $ gitlab-ctl reconfigure
 ```
 ```
 ### finally
-$ docker run --detach \      
+$ docker run --detach \
    --hostname gitlab.example.com \
-   --publish 8929:8929 \                         
+   --publish 8929:8929 \
    --publish 2289:22 \
    --name gitlab-test \
    --restart always \
