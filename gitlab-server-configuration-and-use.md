@@ -55,7 +55,7 @@ $ gitlab-ctl reconfigure
 **Step 2:** After waiting for several minutes, gitlab server is up. We can visit http://xxx.xxx.xxx.xxx:8929 to access to the gitlab interface. Or you can forward the port to localhost:9999: `ssh -L 9999:localhost:8929 [remote IP address]` .
 Here is how we would configure the repositories:
 
-* Every lake name corresponds to one repository on the GitLab server with the same name, and a branch to the container name, and there stores a tar.gz file there that contains just a config.yml file. It is consistent with: https://github.com/FLARE-forecast/FLARE/wiki/FLARE-external-driver-interface-NOAA#configuration-file. You should modify some parameters like username. 
+* Every lake name corresponds to one repository on the GitLab server with the same name, and a branch to the container name, and there stores a tar.gz file there that contains just a config.yml file. It is consistent with: https://github.com/FLARE-forecast/FLARE/wiki/Configuration-File. You should modify some parameters like username. 
 
 
 ### Configuration file
