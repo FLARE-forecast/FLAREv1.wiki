@@ -88,7 +88,7 @@ Now `db_local.ini` should contain the correct DB settings.
 As Openwhisk has default 5mins timeout setting is not enough for our project, we should modify it before building.
 ```sh
 vi ~/openwhisk/common/scala/src/main/resources/application.conf +394
-### modify line 394
+### modify line 453, in the time limit field under action timelimit configuration
 max = 500 m
 ```
 Let's continue with building OpenWhisk (it'll take a while):
