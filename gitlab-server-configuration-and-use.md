@@ -72,7 +72,7 @@ git:
     user-email: ******
 ## Container Settings
 container:
-  name: flare-download-noaa-dev
+  name: flare-download-noaa
   working-directory:
     pre-run-pull: FALSE
     post-run-push: FALSE
