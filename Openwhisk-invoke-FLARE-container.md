@@ -10,12 +10,12 @@ You can see the source code here: https://github.com/Jyuqi/FLARE_DEBUG_NODEJS/tr
 
 ```sh
 $ cd FLARE_DEBUG_NODEJS/functions/docker
-$ docker build -t <dockerhub-name>/flare-openwhisk-nodejs-debug .
-$ docker push <dockerhub-name>/flare-openwhisk-nodejs-debug
+$ docker build -t <dockerhub-name>/openwhisk-flare-download-noaa .
+$ docker push <dockerhub-name>/openwhisk-flare-download-noaa
 ### if the openwhisk action is not created before, '-t' is timeout flag
-$ wsk -i action create pushtest --docker <dockerhub-name>/flare-openwhisk-nodejs-debug -t 18000000
+$ wsk -i action create openwhisk-flare-download-noaa --docker <dockerhub-name>/openwhisk-flare-download-noaa -t 18000000
 ### if the openwhisk action is already existed
-$ wsk -i action update pushtest --docker <dockerhub-name>/flare-openwhisk-nodejs-debug -t 18000000
+$ wsk -i action update openwhisk-flare-download-noaa --docker <dockerhub-name>/openwhisk-flare-download-noaa -t 18000000
 ```
 
 We need to create the payload.json. It should contain all the parameters we need to pass while invoking the action through the /run endpoint. 
@@ -35,10 +35,10 @@ We need to create the payload.json. It should contain all the parameters we need
 }
 ```
 
-Then, we can invoke pushtest action using payload.json file we just created.
+Then, we can invoke openwhisk-flare-download-noaa action using payload.json file we just created.
 
 ```sh
-$ wsk -i action invoke pushtest --param-file payload.json
+$ wsk -i action invoke openwhisk-flare-download-noaa --param-file payload.json
 ```
 
 ## Openwhisk will then run `function.js` with payload.json with three main steps.
