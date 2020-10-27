@@ -52,8 +52,8 @@ gitlab_rails['gitlab_shell_ssh_port'] = 2289
 $ gitlab-ctl reconfigure
 ```
 
-**Step 2:** After waiting for several minutes, gitlab server is up. We can visit http://xxx.xxx.xxx.xxx:8929 to access to the gitlab interface. 
-
+**Step 2:** After waiting for several minutes, gitlab server is up. We can visit http://xxx.xxx.xxx.xxx:8929 to access to the gitlab interface. Or you can forward the port to localhost:9999: `ssh -L 9999:localhost:8929 [remote IP address]` 
+ssh -L 9999:localhost:8929
 Here is how we would configure the repositories:
 
 * Every lake name corresponds to one repository on the GitLab server with the same name, and a branch to the container name, and there stores a tar.gz file there that contains just a config.yml file. It is consistent with: https://github.com/FLARE-forecast/FLARE/wiki/FLARE-external-driver-interface-NOAA#configuration-file. You should modify some parameters like username. 
@@ -72,24 +72,25 @@ git:
     user-name: ******
     user-email: ******
 ## Container Settings
-flare-download-noaa-dev:
+container:
+  name: flare-download-noaa-dev
+  working-directory:
+    pre-run-pull: FALSE
+    post-run-push: FALSE
+    git:
+      remote:
+        server: 
+        port:
+        repository: ****/test-data
+        branch: master
+        directory: fcre
+        ssh-key-private:
+        user-name:
+        user-email:
   site:
     name: fcre
     latitude: 37.27
     longitude: 79.9
-    output:
-      git:
-        remote:
-        - server: github.com
-          repository: *******/test-data
-          branch: flare-download-noaa
-## Parameters to Be Set in R
-# parameters:
-#   group1:
-#     parameter1: value1
-#     parameter2: value2
-#   group2:
-#     parameter3: value3
 ```
 
 In openwhisk mode, we connect to gitlab server to store previous data. We use flare_pullworkdir.sh that does the following: 
