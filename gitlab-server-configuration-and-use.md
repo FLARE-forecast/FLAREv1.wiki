@@ -22,24 +22,8 @@ sudo docker run --detach \
 
 If any of these ports is already in use, we can expose gitlab on different ports. For example, to expose the web interface on the host’s port 8929, and the SSH service on port 2289:
 
-```
-### Modify /etc/gitlab/gitlab.rb in container "gitlab" ###
-# set the address of gitlab and cancel comment
-vi /etc/gitlab/gitlab.rb +32
-external_url "http://gitlab.example.com:8929" 
+```sh
 
-# make nginx to listen on the same port as confgured in external_url
-vi /etc/gitlab/gitlab.rb +1260
-nginx['listen_port'] = 8929
-
-vi /etc/gitlab/gitlab.rb +548
-gitlab_rails['gitlab_shell_ssh_port'] = 2289
-
-### reconfigure gitlab ecosystem ###
-$ gitlab-ctl reconfigure
-```
-```
-### finally
 $ docker run --detach \
    --hostname gitlab.example.com \
    --publish 8929:8929 \
@@ -49,6 +33,23 @@ $ docker run --detach \
    --volume /srv/gitlab/config:/etc/gitlab \
    --volume /srv/gitlab/logs:/var/log/gitlab \
    --volume /srv/gitlab/data:/var/opt/gitlab gitlab/gitlab-ce:latest
+
+### Modify /etc/gitlab/gitlab.rb in container "gitlab" ###
+# log into the container 
+docker exec -it gitlab-test /bin/bash
+# set the address of gitlab and cancel comment
+vi /etc/gitlab/gitlab.rb +32
+external_url "http://gitlab.example.com:8929" 
+
+# make nginx to listen on the same port as confgured in external_url
+vi /etc/gitlab/gitlab.rb +1300
+nginx['listen_port'] = 8929
+
+vi /etc/gitlab/gitlab.rb +593
+gitlab_rails['gitlab_shell_ssh_port'] = 2289
+
+### reconfigure gitlab ecosystem ###
+$ gitlab-ctl reconfigure
 ```
 
 **Step 2:** After waiting for several minutes, gitlab server is up. We can visit http://xxx.xxx.xxx.xxx:8929 to access to the gitlab interface. 
