@@ -29,7 +29,6 @@ We need to create the payload.json. It should contain all the parameters we need
     "gitlab_server": "XXX.XXX.XXX.XXX",
     "gitlab_port": "2289",
     "username": "acis",
-    "lake_name": "fcre",
     "container_name": "flare-download-noaa",
     "ssh_key": ["-----BEGIN RSA PRIVATE KEY-----", "...", "-----END RSA PRIVATE KEY-----"]
 }
