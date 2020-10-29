@@ -48,5 +48,77 @@ If all goes well, at the end of the process you should be able to ssh into your 
 
 ssh -i your_private_key ubuntu@Pub_IP
 
+# Deploy flare-storage instance (using Horizon GUI)
+
+Now you will deploy another instance that will serve as a storage node, hosting CouchDB and Git. This instance does *not* use a public IP address. 
+
+Follow steps similar to the ones you used for the front-end, except:
+
+* Give it a volume of 50GB in size
+* Add the “flarenet”/“flaresubnet” network you created earlier, but *do not* assign a floating IP
+* Leave the default security group
+* Name this instance  “flare-storage”
+
+Once the instance is deployed, you should be able to see both flare-frontend and flare-storage in the Horizon GUI under Project->Compute->Instances
+
+Check and take note of the three IP addresses you see - you will need them later:
+
+* PrivateIP_Frontend (a private address, looks like 10.1.1.xx) bound to flare-frontend
+* PubIP (a public address, looks like e.g. 129.114.xx.yy) also bound to flare-frontend
+* PrivateIP_Storage (it also looks like 10.1.1.xx), bound to flare-storage. You will not be able to ssh to this node from the public Internet, but you can ssh into flare-storage from flare-frontend
+
+# Initial configuration of flare-frontend (using terminal+ssh)
+
+ssh into the front-end from your computer, and install dependences including Docker:
+
+```
+ssh -i your_private_key ubuntu@Pub_IP
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install curl git python-pip python-setuptools build-essential libssl-dev libffi-dev python-dev software-properties-common
+sudo pip install ansible==2.5.2
+sudo pip install jinja2==2.9.6
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository  "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+sudo apt update
+sudo apt-get install docker-ce docker-ce-cli containerd.io
+sudo groupadd -f docker
+sudo usermod -a -G docker $USER
+```
+
+Logout from flare-frontend, and upload the ssh private key you configured in the previous step to flare-frontend using sftp:
+
+```
+sftp -i your_private_key ubuntu@Pub_IP
+sftp> cd .ssh
+sftp> put your_private_key 
+sftp> quit
+```
+
+Log back in to the flare-frontend and rename/chmod the key you just uploaded so you can ssh into flare-storage without password:
+
+```
+ssh -i your_private_key ubuntu@Pub_IP
+cd .ssh
+mv your_private_key id_rsa
+chmod 600 id_rsa
+```
+
+## Sanity check:
+
+Check that docker is running with 
+
+```
+docker ps
+```
+
+The command should work (but should not see no containers running yet)
+
+Check that you can log in to flare-storage, from flare-frontend, without a password:
+
+```
+ssh PrivateIP_Storage
+```
+
 
 
