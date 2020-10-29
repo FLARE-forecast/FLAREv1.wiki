@@ -370,7 +370,46 @@ If all goes well, you should see:
 
 # Deploy Gitlab container on flare-storage
 
-TBD
+Create a directory to store gitlab data on flare-storage, and deploy the container. **Note: this maps port 2289 to the ssh port 22 for this container, to avoid conflict with the host's port 22:
+
+```bash
+cd
+mkdir gitlab
+export GITLAB_HOME=/home/ubuntu/gitlab
+docker run --detach \
+  --hostname gitlab.flare \
+  --publish 443:443 --publish 80:80 --publish 2289:22 \
+  --name gitlab \
+  --restart always \
+  --volume $GITLAB_HOME/config:/etc/gitlab \
+  --volume $GITLAB_HOME/logs:/var/log/gitlab \
+  --volume $GITLAB_HOME/data:/var/opt/gitlab \
+  gitlab/gitlab-ee:latest
+```
+
+Log in to the gitlab container and configure ssh port:
+
+```bash
+docker exec -it gitlab /bin/bash
+# edit this configuration file
+vi /etc/gitlab/gitlab.rb +593
+# uncomment and set port to 2289, save the file
+gitlab_rails['gitlab_shell_ssh_port'] = 2289
+# reconfigure gitlab
+gitlab-ctl reconfigure
+# exit the container
+exit
+```
+
+Now go back to your client computer and set up an SSH tunnel from a local port 9999 to the GitLab container's port 80 on flare-storage, so you can connect to the GitLab web interface from your browser:
+
+```bash
+ssh -i your_private_key -L:9999:PrivateIP_Storage:80 ubuntu@PubIP
+```
+
+Open your browser to localhost:9999 and you will see a GitLab web page requesting you set a password for the gitlab "root" username.
+
+Select a strong password for your GitLab server's root user. Make sure you can log in back using the Web interface.
 
 # Configure SSL certificates
 
