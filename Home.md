@@ -43,17 +43,18 @@ Links to pages are organized by audience and topic of interest in the following 
 |---|---|
 | [Container Development Workflow](Development-Workflow) | Containers |
 | [OpenWhisk FLARE integration](Openwhisk-FLARE-integration) | OpenWhisk+FLARE |
-| [Openwhisk DIY](Openwhisk-setup-on-local-environment) | OpenWhisk |
-| [OpenWhisk helpful resources](OpenWhisk---helpful-resources) | OpenWhisk |
+| [OpenWhisk FLARE deployment on Jetstream](FLARE-OpenWhisk-setup-on-Jetstream) | OpenWhisk+FLARE |
+| [Gitlab Server](gitlab-server-configuration-and-use) | Git |
+| [OpenWhisk CLI invocations for NOAA container](Openwhisk-invoke-FLARE-container) | OpenWhisk |
 | [Gateway Hardware and Software Setup](Gateway-Setup) | Gateways |
 
 
-### FLARE OpenWhisk Cluster at UF (cibr-flareX.acis.ufl.edu)
+### Additional OpenWhisk documentation for developers
 
 | Title | Topic |
 |---|---|
-| [Gitlab Server](gitlab-server-configuration-and-use) | Git |
+| [Openwhisk DIY](Openwhisk-setup-on-local-environment) | OpenWhisk |
 | [OpenWhisk Setup](OpenWhisk-setup) | OpenWhisk |
-| [OpenWhisk CLI invocations for NOAA container](Openwhisk-invoke-FLARE-container) | OpenWhisk |
+| [OpenWhisk helpful resources](OpenWhisk---helpful-resources) | OpenWhisk |
 | [OpenWhisk Alarm](Install-alarm-package-in-Openwhisk) | OpenWhisk |
 | [OpenWhisk Compound trigger](Build-a-"compound-trigger"-action-in-Openwhisk) | OpenWhisk |
