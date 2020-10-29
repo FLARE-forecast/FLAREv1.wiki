@@ -120,5 +120,154 @@ Check that you can log in to flare-storage, from flare-frontend, without a passw
 ssh PrivateIP_Storage
 ```
 
+# Initial configuration of flare-storage for ssh access (using terminal+ssh)
+
+** make sure you are logged in via ssh into flare-storage
+
+Update and install dependences and Docker:
+
+```
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install curl git python-pip python-setuptools build-essential libssl-dev libffi-dev python-dev software-properties-common
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository  "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+sudo apt update
+sudo apt-get install docker-ce docker-ce-cli containerd.io
+sudo groupadd -f docker
+sudo usermod -a -G docker $USER
+```
+
+# CouchDB configuration of flare-storage for ssh access (using terminal+ssh)
+
+Here we will install CouchDB on flare-storage. It can also be installed as a Docker container, but we’ll stick to a host install.
+
+In a terminal in flare-storage:
+
+```
+sudo apt-get install -y apt-transport-https gnupg ca-certificates
+curl -L https://couchdb.apache.org/repo/bintray-pubkey.asc | sudo apt-key add -
+echo "deb https://apache.bintray.com/couchdb-deb bionic main" | sudo tee -a /etc/apt/sources.list.d/couchdb.list
+sudo apt-get update
+sudo apt-get install couchdb -y
+```
+
+A text screen will pop up:
+
+* Click Ok
+* Then select Standalone, Ok
+* Then enter your PrivateIP_Storage private address (it will look like 10.1.1.xx, as per above) as the interface to bind
+* Click Ok
+* Enter a strong password for your CouchDB admin. We’ll call this CouchDB_pwd in the rest of the document
+
+## Start CouchDB:
+
+```
+sudo service couchdb start
+```
+
+## Sanity check that CouchDB is listening:
+
+```
+curl PrivateIP_Storage:5984/_node/_local/_config/ -u admin
+```
+
+## Set the reduce_limit as per OpenWhisk recommendation:
+
+```
+curl -X PUT http://PrivateIP_Storage:5984/_node/_local/_config/query_server_config/reduce_limit -d '"false"' -u admin
+```
+
+## Restart CouchDB:
+
+```
+sudo service couchdb restart
+```
+
+## Sanity check 
+
+Check that you can access the database by issuing, from flare-frontend (not flare-storage):
+
+```
+curl PrivateIP_Storage:5984
+```
+
+You should see an output like:
+
+```
+{"couchdb":"Welcome","version":"3.1.1","git_sha":"ce596c65d","uuid":"0faXXXXXXX91","features":["access-ready","partitioned","pluggable-storage-engines","reshard","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
+```
+
+
+# Install OpenWhisk on flare-frontend (using terminal+ssh):
+
+**Make sure you are logged in to flare-frontend (not flare-storage)**
+
+Clone the OpenWhisk repository and perform initial setup, using the provided setup script:
+
+```
+cd
+git clone https://github.com/openwhisk/openwhisk.git
+cd openwhisk
+cd tools/ubuntu-setup && ./all.sh
+```
+
+Configure OpenWhisk to use the CouchDB instance you just set up - make sure to replace StorageIP and CouchDB_pwd appropriately:
+
+```
+cd ~/openwhisk/ansible
+export OW_DB=CouchDB
+export OW_DB_PROTOCOL=http
+export OW_DB_HOST=PrivateIP_Storage
+export OW_DB_PORT=5984
+export OW_DB_USERNAME=admin
+export OW_DB_PASSWORD=CouchDB_pwd
+```
+
+## Configure ansible with the private IP address of the front-end
+
+By default, ansible uses the 172.17.0.1 Docker interface address. Let’s change that to PrivateIP_Frontend instead, as we will eventually add more invoker nodes in the private network
+
+cd ~/openwhisk/ansible
+vi environments/local/hosts.j2.ini
+
+Replace all instances of 172.17.0.1 with your PrivateIP_Frontend  (again, it looks like 10.1.1.xx), and save
+
+## Perform initial ansible setup:
+
+cd ~/openwhisk/ansible
+ansible-playbook setup.yml
+
+Check that the file db_local.ini is populated with the variables for CouchDB as configured above - in particular, double-check the password is correct:
+
+cat db_local.ini
+[db_creds]
+db_provider=CouchDB
+db_username=admin
+db_password=CouchDB_pwd
+db_protocol=http
+db_host=PrivateIP_Storage
+db_port=5984
+
+
+## Change the maximum run time of containers 
+
+FLARE containers can run for longer than the default of 5 minutes. Let's set a generous timeout:
+
+```
+vi ~/openwhisk/common/scala/src/main/resources/application.conf +394
+```
+
+scroll down and change the time-limit max to 500 m (should be line 432), and save:
+
+```
+    time-limit {
+        min = 100 ms
+        max = 500 m
+        std = 1 m
+    }
+```
+
+
 
 
