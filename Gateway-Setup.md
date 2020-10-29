@@ -206,9 +206,6 @@ sudo sysctl -p /etc/sysctl.d/panic.conf
 
 [Source](https://www.supertechcrew.com/kernel-panics-and-lockups/)
 
-## Set up Watchdog
-
-[Source](http://www.fit-pc.com/wiki/index.php/Linux_Mint:_Watchdog_configuration)
 
 ## FTP
 
@@ -472,3 +469,10 @@ To apply changes to the read-only filesystem:
 ```
 sudo overlayroot-chroot
 ```
+
+
+## Set up Watchdog
+
+**Note: this is for future reference, but not do this on fitlet2 with Ubuntu 18.04; we might revisit with Ubuntu 20.04
+
+[Source](http://www.fit-pc.com/wiki/index.php/Linux_Mint:_Watchdog_configuration)
