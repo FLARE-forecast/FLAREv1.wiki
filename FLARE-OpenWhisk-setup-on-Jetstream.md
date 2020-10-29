@@ -368,6 +368,42 @@ If all goes well, you should see:
 }
 ```
 
+# Use wskadmin to delete guest user and create FLARE user
+
+The installation process creates a user account in the "guest" namespace:
+
+```
+cd ~/openwhisk/tools/admin
+./wskadmin user list guest -a
+```
+
+Let us create a new user, FLARE, in a new namespace, FLARE:
+
+```
+./wskadmin user create FLARE -ns FLARE
+./wskadmin user list FLARE -a
+```
+
+Now let's set the wsk CLI authentication key for this user; replace the argument after --auth with the key created for the FLARE user above:
+
+```
+wsk property set --auth XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX:YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+```
+
+Now you should be able to issue wsk commands as FLARE:
+
+```
+wsk property get --auth
+wsk -i action invoke /whisk.system/utils/echo -p message hello --result
+```
+
+And you can delete the default guest account:
+
+```
+./wskadmin user delete guest -ns guest
+```
+
+
 # Deploy Gitlab container on flare-storage
 
 Create a directory to store gitlab data on flare-storage, and deploy the container. **Note: this maps port 2289 to the ssh port 22 for this container, to avoid conflict with the host's port 22:
