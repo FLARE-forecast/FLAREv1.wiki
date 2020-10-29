@@ -224,19 +224,23 @@ export OW_DB_USERNAME=admin
 export OW_DB_PASSWORD=CouchDB_pwd
 ```
 
-## Configure ansible with the private IP address of the front-end
+## Configure ansible with the private IP address of flare-frontend
 
 By default, ansible uses the 172.17.0.1 Docker interface address. Let’s change that to PrivateIP_Frontend instead, as we will eventually add more invoker nodes in the private network
 
+```
 cd ~/openwhisk/ansible
 vi environments/local/hosts.j2.ini
+```
 
-Replace all instances of 172.17.0.1 with your PrivateIP_Frontend  (again, it looks like 10.1.1.xx), and save
+Replace *all* instances of 172.17.0.1 with your PrivateIP_Frontend  (again, it looks like 10.1.1.xx), and save
 
 ## Perform initial ansible setup:
 
+```
 cd ~/openwhisk/ansible
 ansible-playbook setup.yml
+```
 
 Check that the file db_local.ini is populated with the variables for CouchDB as configured above - in particular, double-check the password is correct:
 
@@ -268,6 +272,85 @@ scroll down and change the time-limit max to 500 m (should be line 432), and sav
     }
 ```
 
+# Finish OpenWhisk install and deploy
+
+Some of these steps may take several minutes...
+
+## Install nodejs and npm, as prerequisites for OpenWhisk:
+
+```
+curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+
+## Run the pre-requisites ansible playbook
+
+```
+cd ~/openwhisk/ansible
+ansible-playbook prereq.yml
+```
+
+## Run Gradle
+
+```
+cd ~/openwhisk
+./gradlew distDocker
+```
+
+## Initialize and clear the database
+
+** These two ansible playbooks (initdb, wipe) should only be activated the first time you install the cluster, or you will lose data!!!
+
+```
+cd ~/openwhisk/ansible
+ansible-playbook initdb.yml
+ansible-playbook wipe.yml
+```
+
+## Deploy OpenWhisk containers
+
+You will need to repeat these four steps after a reboot to deploy OpenWhisk
+
+```
+cd ~/openwhisk/ansible
+ansible-playbook openwhisk.yml
+ansible-playbook postdeploy.yml
+ansible-playbook apigateway.yml
+ansible-playbook routemgmt.yml
+```
 
 
+Now you should see all the containers running - docker ps should show containers for redis, kafka, apigateway, zookeeper, nginx, etc:
+
+```
+CONTAINER ID        IMAGE                                 COMMAND                  CREATED              STATUS              PORTS                                                                                                 NAMES
+39821871f84a        openwhisk/action-nodejs-v10:nightly   "docker-entrypoint.s…"   About a minute ago   Up About a minute   8080/tcp                                                                                              wsk00_12_prewarm_nodejs10
+fd243538e53b        openwhisk/apigateway:nightly          "/usr/bin/dumb-init …"   9 minutes ago        Up 9 minutes        80/tcp, 8423/tcp, 0.0.0.0:9000->9000/tcp, 0.0.0.0:9001->8080/tcp                                      apigateway
+55c8dca89186        redis:4.0                             "docker-entrypoint.s…"   10 minutes ago       Up 10 minutes       0.0.0.0:6379->6379/tcp                                                                                redis
+fc5979aec02c        nginx:1.19                            "/docker-entrypoint.…"   22 minutes ago       Up 22 minutes       0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp                                                              nginx
+cf6c3791bc17        whisk/invoker:latest                  "/bin/sh -c 'exec /i…"   22 minutes ago       Up 22 minutes       0.0.0.0:17000->17000/tcp, 0.0.0.0:18000->18000/tcp, 0.0.0.0:12001->8080/tcp                           invoker0
+16289d9747e2        whisk/controller:latest               "/bin/sh -c 'exec /i…"   28 minutes ago       Up 28 minutes       0.0.0.0:15000->15000/tcp, 0.0.0.0:16000->16000/tcp, 0.0.0.0:8000->2551/tcp, 0.0.0.0:10001->8080/tcp   controller0
+ea7f490a7f77        wurstmeister/kafka:2.12-2.3.1         "start-kafka.sh"         29 minutes ago       Up 29 minutes       0.0.0.0:9072->9072/tcp, 0.0.0.0:9093->9093/tcp                                                        kafka0
+4f1f60c4c74f        zookeeper:3.4                         "/docker-entrypoint.…"   29 minutes ago       Up 29 minutes       0.0.0.0:2181->2181/tcp, 0.0.0.0:2888->2888/tcp, 0.0.0.0:3888->3888/tcp                                zookeeper0
+```
+
+# Install wsk OpenWhisk command-line interface (CLI)
+
+Still on flare-frontend:
+
+```
+cd 
+git clone https://github.com/apache/openwhisk-cli.git
+cd openwhisk-cli
+./gradlew compile -PbuildPlatforms=linux-386
+```
+
+Copy the ask binary to /usr/local/bin and set variables to use it:
+
+```
+sudo cp ~/openwhisk-cli/build/linux-386/wsk /usr/local/bin/wsk
+cp ~/openwhisk-cli/build/linux-386/wsk ~/openwhisk/bin/wsk
+wsk property set --apihost PrivateIP_Frontend
+wsk property set --auth `cat ~/openwhisk/ansible/files/auth.guest`
+```
 
