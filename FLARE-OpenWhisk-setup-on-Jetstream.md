@@ -354,3 +354,31 @@ wsk property set --apihost PrivateIP_Frontend
 wsk property set --auth `cat ~/openwhisk/ansible/files/auth.guest`
 ```
 
+And you can test the wsk CLI and run a simple task:
+
+```
+wsk -i action invoke /whisk.system/utils/echo -p message hello --result
+```
+
+If all goes well, you should see:
+
+```
+{
+    "message": "hello"
+}
+```
+
+# Deploy Gitlab container on flare-storage
+
+TBD
+
+# Configure SSL certificates
+
+TBD
+
+# Add invoker nodes
+
+TBD
+
+
+
