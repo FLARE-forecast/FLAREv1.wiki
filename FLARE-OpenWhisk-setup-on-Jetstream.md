@@ -652,6 +652,15 @@ ansible-playbook routemgmt.yml
 
 From a browser, open: https://js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org
 
+
+# Renew letsencrypt certificate
+
+TBD
+
+# Configure github to issue API calls
+
+
+
 # Add invoker nodes
 
 TBD
