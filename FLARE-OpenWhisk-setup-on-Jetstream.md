@@ -5,7 +5,7 @@ This document describes how to deploy an OpenWhisk setup on Jetstream from scrat
 The two nodes are setup as follows:
 
 ## Front-end
-m1.medium instance, with 70GB volume, a floating public IP address and a security group that allows incoming ssh (for management) and https (for OpenWhisk events). 
+m1.medium instance, with 70GB volume, a floating public IP address and a security group that allows incoming ssh (port 22 for management), icmp (for pings), http and https (ports 80 and 443, for the OpenWhisk event API). 
 
 Terminology:  
 host name: flare-frontend  
