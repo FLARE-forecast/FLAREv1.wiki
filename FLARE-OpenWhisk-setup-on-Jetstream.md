@@ -158,7 +158,7 @@ A text screen will pop up:
 * Then select Standalone, Ok
 * Then enter your PrivateIP_Storage private address (it will look like 10.1.1.xx, as per above) as the interface to bind
 * Click Ok
-* Enter a strong password for your CouchDB admin. We’ll call this CouchDB_pwd in the rest of the document
+* Enter a strong password for your CouchDB admin. **Don't use special characters, though, as it can create problems with command-line arguments later on.** We’ll call this CouchDB_pwd in the rest of the document
 
 ## Start CouchDB:
 
@@ -446,6 +446,12 @@ ssh -i your_private_key -L:9999:PrivateIP_Storage:80 ubuntu@PubIP
 Open your browser to localhost:9999 and you will see a GitLab web page requesting you set a password for the gitlab "root" username.
 
 Select a strong password for your GitLab server's root user. Make sure you can log in back using the Web interface.
+
+# Install the OpenWhisk alarm package
+
+Back to the flare-frontend node, let's install the alarm package, which creates timer events.
+
+[Please refer to this documentation](Install-alarm-package-in-Openwhisk)
 
 # Configure SSL certificates
 
