@@ -455,7 +455,202 @@ Back to the flare-frontend node, let's install the alarm package, which creates 
 
 # Configure SSL certificates
 
-TBD
+Now we will configure SSL for the public API endpoint, so that our OpenWhisk cluster can receive requests from sites such as github. 
+
+## Roadmap
+
+We'll use letsencrypt to get a free certificate. letsencrypt requires that a web server successfully responds to a challenge in order to issue a short-term certificate; this is a little tricky, as the OpenWhisk nginx server is not configured to do that. Instead, the instructions below deploy a **temporary nginx server** configured to respond to letsencrypt challenge. We then copy the certificates over to the OpenWhisk nginx server and restart it. [These instructions are adapted from here](https://www.humankode.com/ssl/how-to-set-up-free-ssl-certificates-from-lets-encrypt-using-docker-and-nginx)
+
+## Setup temporary nginx for first certificate request:
+
+Let's kill our existing nginx and apigateway containers:
+
+```
+docker kill nginx
+docker kill apigateway
+```
+
+## Create configuration files for temporary nginx server
+
+Note: for this, you will need to find out the domain name that is mapped to your flare-frontend's PubIP. You can find this out by running: 
+
+```
+nslookup PubIP
+```
+
+It should look like this (replacing XXX, YYY, ZZZ, WWW with numbers which match the PubIP address) js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org
+
+Create a configuration file in this path:
+
+```
+sudo mkdir -p /docker/letsencrypt-docker-nginx/src/letsencrypt/letsencrypt-site
+
+sudo vi /docker/letsencrypt-docker-nginx/src/letsencrypt/nginx.conf
+#
+# here is the nginx.conf contents - make sure you set your domain name properly
+#
+server {
+    listen 80;
+    listen [::]:80;
+    server_name js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org www.js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org;
+
+    location ~ /.well-known/acme-challenge {
+        allow all;
+        root /usr/share/nginx/html;
+    }
+
+    root /usr/share/nginx/html;
+    index index.html;
+}
+```
+
+Next, create an index.html file for testing:
+
+```
+sudo vi /docker/letsencrypt-docker-nginx/src/letsencrypt/letsencrypt-site/index.html
+#
+# This is the index.html file
+#
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Let's Encrypt First Time Cert Issue Site</title>
+</head>
+<body>
+    <h1>Oh, hai there!</h1>
+    <p>
+        This is the temporary site that will only be used for the very first time SSL certificates are issued by Let's Encrypt's
+        certbot.
+    </p>
+</body>
+</html>
+```
+
+## Run temporary nginx container
+
+Before running the Certbot command, spin up a Nginx container in Docker to ensure the temporary Nginx site is up and running
+
+```
+docker run --name letsencrypt-nginx-container -v /docker/letsencrypt-docker-nginx/src/letsencrypt/nginx.conf:/etc/nginx/conf.d/default.conf -v /docker/letsencrypt-docker-nginx/src/letsencrypt/letsencrypt-site:/usr/share/nginx/html -p 80:80 -d nginx
+```
+
+Go to your browser and check that you can connect to the test page (html content above) at:
+
+http://js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org
+
+## Staging trial run to see if certbot works
+
+Now let’s do a staging run to test the letsencrypt container - again make sure to replace the domain name:
+
+```
+sudo docker run -it --rm \
+-v /docker-volumes/etc/letsencrypt:/etc/letsencrypt \
+-v /docker-volumes/var/lib/letsencrypt:/var/lib/letsencrypt \
+-v /docker/letsencrypt-docker-nginx/src/letsencrypt/letsencrypt-site:/data/letsencrypt \
+-v "/docker-volumes/var/log/letsencrypt:/var/log/letsencrypt" \
+certbot/certbot \
+certonly --webroot \
+--register-unsafely-without-email --agree-tos \
+--webroot-path=/data/letsencrypt \
+--staging \
+-d js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org 
+```
+
+If all goes well, you should see a message:
+
+````
+IMPORTANT NOTES:
+ - Congratulations! Your certificate and chain have been saved at:
+   /etc/letsencrypt/live/js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org/fullchain.pem
+   Your key file has been saved at:
+   /etc/letsencrypt/live/js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org/privkey.pem
+   Your cert will expire on 2021-01-28. To obtain a new or tweaked
+   version of this certificate in the future, simply run certbot
+   again. To non-interactively renew *all* of your certificates, run
+   "certbot renew"
+```
+
+## Obtain live certificate
+
+If the staging command executed successfully, execute the command to return a live certificate
+
+```
+sudo rm -rf /docker-volumes/
+```
+
+And then request a production certificate: (note that it's a good idea to supply your email address so that Let's Encrypt can send expiry notifications)
+
+```
+sudo docker run -it --rm \
+-v /docker-volumes/etc/letsencrypt:/etc/letsencrypt \
+-v /docker-volumes/var/lib/letsencrypt:/var/lib/letsencrypt \
+-v /docker/letsencrypt-docker-nginx/src/letsencrypt/letsencrypt-site:/data/letsencrypt \
+-v "/docker-volumes/var/log/letsencrypt:/var/log/letsencrypt" \
+certbot/certbot \
+certonly --webroot \
+--email youremail@domain.com --agree-tos --no-eff-email \
+--webroot-path=/data/letsencrypt \
+-d js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org 
+```
+
+If all goes well, you’ll see a message:
+
+```
+IMPORTANT NOTES:
+ - Congratulations! Your certificate and chain have been saved at:
+   /etc/letsencrypt/live/js-129-114-104-10.jetstream-cloud.org/fullchain.pem
+   Your key file has been saved at:
+   /etc/letsencrypt/live/js-129-114-104-10.jetstream-cloud.org/privkey.pem
+   Your cert will expire on 2021-01-28. To obtain a new or tweaked
+   version of this certificate in the future, simply run certbot
+   again. To non-interactively renew *all* of your certificates, run
+   "certbot renew"
+```
+
+## Kill off the temporary nginx container:
+
+```
+docker kill letsencrypt-nginx-container
+docker rm letsencrypt-nginx-container
+```
+
+## Copy certificate/key and update nginx configuration
+
+Copy the fullchain.pem and privkey.pem obtained from certbot to openwhisk/ansible/roles/nginx/files
+
+```
+sudo cp /docker-volumes/etc/letsencrypt/live/js-129-114-104-10.jetstream-cloud.org/fullchain.pem ~/openwhisk/ansible/roles/nginx/files/
+sudo chown ubuntu.ubuntu ~/openwhisk/ansible/roles/nginx/files/fullchain.pem
+sudo cp /docker-volumes/etc/letsencrypt/live/js-129-114-104-10.jetstream-cloud.org/privkey.pem ~/openwhisk/ansible/roles/nginx/files/
+sudo chown ubuntu.ubuntu ~/openwhisk/ansible/roles/nginx/files/privkey.pem
+```
+
+Update the nginx certificate section on line number 235 & 236 in file ~/openwhisk/ansible/group_vars/all to our certificate name
+
+```
+vi ~/openwhisk/ansible/group_vars/all +235
+#
+# replace these
+#
+cert: "{{ nginx_ssl_server_cert | default('fullchain.pem') }}"
+key: "{{ nginx_ssl_server_key | default('privkey.pem') }}"
+```
+
+## Restart OpenWhisk
+
+```
+cd ~/openwhisk/ansible
+ansible-playbook setup.yml
+ansible-playbook openwhisk.yml
+ansible-playbook postdeploy.yml
+ansible-playbook apigateway.yml
+ansible-playbook routemgmt.yml
+```
+
+## Check that it all works
+
+From a browser, open: https://js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org
 
 # Add invoker nodes
 
