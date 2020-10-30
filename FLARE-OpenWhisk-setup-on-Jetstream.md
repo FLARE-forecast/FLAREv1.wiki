@@ -559,7 +559,7 @@ certonly --webroot \
 
 If all goes well, you should see a message:
 
-````
+```
 IMPORTANT NOTES:
  - Congratulations! Your certificate and chain have been saved at:
    /etc/letsencrypt/live/js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org/fullchain.pem
