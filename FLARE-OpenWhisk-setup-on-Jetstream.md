@@ -657,9 +657,28 @@ From a browser, open: https://js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org
 
 TBD
 
-# Configure github to issue API calls
+# Configure GitHub to issue API calls
+
+[First, create a personal access token with the GitHub account](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token)
+
+While generating your personal access token, give it a name (e.g. FLARE) and be sure to select the following scopes:
+
+* repo: repo:status to allow access to commit status
+* admin:repo_hook: write:repo_hook to allow the feed action to create your webhook
 
 
+On flare-frontend, create a trigger for the GitHub push event type by using your myGit/webhook feed. The parameters are as follows:
+
+* username: The user name of the GitHub repository
+* repository: The GitHub repository
+* accessToken: Your GitHub personal access token
+* events: The GitHub event type of interest
+
+Example:
+
+```
+wsk trigger create myGitTrigger --feed /whisk.system/github/webhook --param username --param repository --param accessToken --param events
+```
 
 # Add invoker nodes
 
