@@ -652,6 +652,9 @@ ansible-playbook routemgmt.yml
 
 From a browser, open: https://js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org
 
+## Change APIHOST to use the certificate
+
+You can also now change the APIHOST under ~/.wskprop to point to PubIP. This will allow you to use wsk without the -i flag.
 
 # Renew letsencrypt certificate
 
@@ -659,26 +662,47 @@ TBD
 
 # Configure GitHub to issue API calls
 
+[Instructions adapted from this document](https://github.com/apache/openwhisk-catalog/blob/master/packages/github/README.md)
+
+## Create access token (using browser/GitHub)
+
 [First, create a personal access token with the GitHub account](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token)
 
-While generating your personal access token, give it a name (e.g. FLARE) and be sure to select the following scopes:
+** Make sure you copy and paste the token to a password manager - treat it like a password! You'll need to generate a new one if you lose it
+
+While generating your personal access token, give it any available name (e.g. FLARE). Be sure to select the following scopes, which will allow you to use wsk to register an event on GitHub that will fire every time there is a commit to a repository:
 
 * repo: repo:status to allow access to commit status
 * admin:repo_hook: write:repo_hook to allow the feed action to create your webhook
 
+## Create OpenWhisk trigger (using ssh/flare-frontend)
 
-On flare-frontend, create a trigger for the GitHub push event type by using your myGit/webhook feed. The parameters are as follows:
+On flare-frontend, create a trigger for the GitHub push event type by using the myGit/webhook feed. 
 
-* username: The user name of the GitHub repository
-* repository: The GitHub repository
-* accessToken: Your GitHub personal access token
-* events: The GitHub event type of interest
-
-Example:
+First, create a package binding that is configured for your GitHub repository, and with the personal access token created in the previous step. Replace myGitUser with your GitHub user name, myGitRepo with your repository name, and accessToken you had saved from the GitHub page:
 
 ```
-wsk trigger create myGitTrigger --feed /whisk.system/github/webhook --param username --param repository --param accessToken --param events
+wsk -i package bind /whisk.system/github myGit \
+  --param username myGitUser \
+  --param repository myGitRepo \
+  --param accessToken aaaaa1111a1a1a1a1a111111aaaaaa1111aa1a1a
 ```
+
+Create a trigger for the GitHub push event type by using your myGit/webhook feed:
+
+```
+wsk -i trigger create myGitTrigger --feed myGit/webhook --param events push
+```
+
+## Test webhook
+
+On flare-frontend, use this command to poll activations:
+
+```
+wsk -i activation poll
+```
+
+In GitHub, commit a new file to the repository, and check that the event appears on the activation poll
 
 # Add invoker nodes
 
