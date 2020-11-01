@@ -652,9 +652,15 @@ ansible-playbook routemgmt.yml
 
 From a browser, open: https://js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org
 
-## Change APIHOST to use the certificate
+## Change APIHOST 
 
-You can also now change the APIHOST under ~/.wskprop to point to PubIP. This will allow you to use wsk without the -i flag.
+Now you need to reconfigure OpenWhisk to use your public IP address PubIP as the API host. This will allow GitHub to send events to the OpenWhisk cluster, and you will be able to use wsk CLI without the -i flag.
+
+For this, edit the APIHOST under ~/.wskprops and replace the PrivateIP_Frontend with PubIP. 
+
+```
+vi ~/.wskprops
+```
 
 # Renew letsencrypt certificate
 
@@ -703,6 +709,15 @@ wsk -i activation poll
 ```
 
 In GitHub, commit a new file to the repository, and check that the event appears on the activation poll
+
+## Deleting 
+
+If you want to delete what you created for testing above:
+
+```
+wsk -i package delete myGit
+wsk -i trigger delete myGitTrigger
+```
 
 # Add invoker nodes
 
