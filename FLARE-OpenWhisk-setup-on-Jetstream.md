@@ -652,15 +652,6 @@ ansible-playbook routemgmt.yml
 
 From a browser, open: https://js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org
 
-## Change APIHOST 
-
-Now you need to reconfigure OpenWhisk to use your public IP address PubIP as the API host. This will allow GitHub to send events to the OpenWhisk cluster, and you will be able to use wsk CLI without the -i flag.
-
-For this, edit the APIHOST under ~/.wskprops and replace the PrivateIP_Frontend with PubIP. 
-
-```
-vi ~/.wskprops
-```
 
 # Renew letsencrypt certificate
 
@@ -700,11 +691,24 @@ Create a trigger for the GitHub push event type by using your myGit/webhook feed
 wsk -i trigger create myGitTrigger --feed myGit/webhook --param events push
 ```
 
+## Update webhook (on GitHub)
+
+The previous step has created a webhook on GitHub, but you need to edit it as follows before it works:
+
+* Using your browser, go back to GitHub's page for the repository
+* Click on the Settings tab
+* Select Webhooks on the left pane
+* Click the Edit button
+* In the Payload URL box, you should see a URL with the format: undefined@10.1.1.xxx
+* Replace this segment of the URL with a string of the format authkey:secret@DNSName - you can find authkey:secret from your ~/.wskprops file in flare-frontend, and DNSName with the name associate with PubIP (same you used for letsencrypt)
+* The Payload URL should look like: https://d4******-****-****-****-**********80:fr***********************************************************qhQ@js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org/api/v1/namespaces/_/triggers/myGitTrigger
+
 ## Test webhook
 
-On flare-frontend, use this command to poll activations:
+On flare-frontend, use these commands to create an action and poll activations:
 
 ```
+wsk -i rule create myRule myGitTrigger /whisk.system/samples/greeting
 wsk -i activation poll
 ```
 
