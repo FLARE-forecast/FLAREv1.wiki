@@ -9,6 +9,7 @@ Openwhisk is already set on one of ACIS clusters: cibr-flare1. Couchdb and gitla
 You can see the source code here: https://github.com/Jyuqi/FLARE_DEBUG_NODEJS/tree/master/functions/docker. And if you want to try this yourself, you can clone the source code, build the docker image and push it to your docker hub account as following.
 
 ```sh
+$ git clone git@github.com:Jyuqi/FLARE_DEBUG_NODEJS.git
 $ cd FLARE_DEBUG_NODEJS/functions/docker
 $ docker build -t <dockerhub-name>/openwhisk-flare-download-noaa .
 $ docker push <dockerhub-name>/openwhisk-flare-download-noaa
