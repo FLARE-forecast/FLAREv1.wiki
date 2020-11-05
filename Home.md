@@ -13,11 +13,7 @@ Links to pages are organized by audience and topic of interest in the following 
 
 | Title | Topic |
 |---|---|
-| [flare-download-noaa User's Guide]("flare-download-noaa"-Container-User-Guide) | Containers |
-| [flare-download-data User's Guide]("flare-download-data"-Container-User-Guide) | Containers |
-| [flare-process-observations User's Guide]("flare-process-observations"-Container-User-Guide) | Containers |
-| [flare-generate-forecast User's Guide]("flare-generate-forecast"-Container-User-Guide) | Containers |
-| [flare-visualize User's Guide]("flare-visualize"-Container-User-Guide) | Containers |
+| [Running FLARE Containers](How-to-Run-FLARE-Containers) | Containers |
 | [Container Configuration](Configuration-File) | Containers |
 
 ### Collaboration
