@@ -285,6 +285,7 @@ sudo apt install -y git
 Install Chromium depot_tools (It requires python 2.7 or 3.8 for python 3 support.):
 
 ```
+mkdir -p ~/applications
 cd ~/applications
 git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
 cd depot_tools
@@ -379,6 +380,13 @@ UUID=ab4dbe7c-1343-4bcf-a136-8bb15cc9bb5e /               ext4    errors=remount
 UUID=6C11-5CA7  /boot/efi       vfat    umask=0077      0       1
 /swapfile                                 none            swap    sw              0       0
 /dev/disk/by-label/data /data auto nosuid,nodev,nofail,x-gvfs-show 0 0
+```
+
+Then run:
+
+```bash
+sudo mkdir -p /data
+sudo chown -R $USER:$USER /data
 ```
 
 ## Setting up Static IP Address for Gateway-Datalogger Ethernet Interface
