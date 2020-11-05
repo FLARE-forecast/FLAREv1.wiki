@@ -287,6 +287,7 @@ Install Chromium depot_tools (It requires python 2.7 or 3.8 for python 3 support
 ```
 cd ~/applications
 git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+cd depot_tools
 git checkout chrome/3987
 ```
 
