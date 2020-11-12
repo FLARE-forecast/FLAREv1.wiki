@@ -360,6 +360,8 @@ sudo timedatectl set-timezone EST
 
 ## Partition the Hard Drive
 
+Follow the isntructions:
+
 [Source](https://help.ubuntu.com/community/InstallingANewHardDrive)
 
 Add label to the data partition:
