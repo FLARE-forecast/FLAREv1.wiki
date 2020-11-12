@@ -368,11 +368,19 @@ Add label to the data partition:
 sudo e2label /dev/sda1 data
 ```
 
+Then edit the `fstab`:
+
 ```
 sudo vi /etc/fstab
 ```
 
-It should look like this:
+Add this line to the end:
+
+```
+/dev/disk/by-label/data /data auto nosuid,nodev,nofail,x-gvfs-show 0 0
+```
+
+Now it should look like this:
 
 ```
 UUID=ab4dbe7c-1343-4bcf-a136-8bb15cc9bb5e /               ext4    errors=remount-ro 0       1
