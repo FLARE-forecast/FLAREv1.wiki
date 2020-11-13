@@ -10,6 +10,9 @@
 - flare-visualize
 - flare-visualize-dev
 
+# Prerequisite
+
+Make sure you can [access GitHub with SSH](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/connecting-to-github-with-ssh).
 
 # Build Container
 
