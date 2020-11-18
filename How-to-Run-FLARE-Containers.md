@@ -94,6 +94,6 @@ https://github.com/FLARE-forecast/FLARE-containers/tree/$FLARE_CONTAINER_NAME
 
 When you are done, unset the `FLARE_CONTAINER_NAME` environment variable:
 
-‍‍‍‍```bash
+```bash
 unset FLARE_CONTAINER_NAME
 ```
