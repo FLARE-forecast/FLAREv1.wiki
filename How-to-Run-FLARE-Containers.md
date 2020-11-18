@@ -16,6 +16,18 @@ For instance:
 export FLARE_CONTAINER_NAME=flare-download-noaa
 ```
 
+Make sure the environment variable has been set properly by printing that in the terminal
+
+```bash
+echo $FLARE_CONTAINER_NAME
+```
+
+The output should be the name of the variable you have already set:
+
+```bash
+flare-download-noaa
+```
+
 
 # Prerequisite
 
