@@ -90,7 +90,15 @@ wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/comm
 docker run -v /opt/flare/shared/:/root/flare/shared/ -it flareforecast/$FLARE_CONTAINER_NAME /bin/bash
 ```
 
-Run `flare-container.sh` script in debug mode from the bash inside the container and give `-d` and `$FLARE_CONTAINER_NAME` as parameters:
+Run `flare-container.sh` script in debug mode from the bash inside the container and give `-d` and `$FLARE_CONTAINER_NAME` as parameters. You need to set the environment variable `FLARE_CONTAINER_NAME` inside the container, again. For instance:
+
+First:
+
+```bash
+export FLARE_CONTAINER_NAME=flare-download-noaa
+```
+
+Then:
 
 ```bash
 /root/flare/flare-container.sh -d $FLARE_CONTAINER_NAME
