@@ -310,3 +310,32 @@ packet_write_wait: Connection to 140.82.112.4 port 22: Broken pipe
 fatal: The remote end hung up unexpectedly
 fatal: The remote end hung up unexpectedly
 ```
+
+## Clear up Disk Space on Gateways
+
+This should be done automatically on the gateways. But, in case it is needed to be done manually:
+
+1- Attach the gateway to an LCD and keyboard.
+
+2- Open the Terminal. (Shortcut: `CTRL + SHIFT + T`)
+
+3- Check the disk space usage on the data disk:
+
+```bash
+df -h /dev/sda1
+```
+
+4- Run the following commands in the Terminal to get rid of unnecessary residual files in the local Git repo, for instance `fcre-metstation-data`:
+
+```bash
+cd /data/fcre-metstation-data
+git gc --prune
+```
+
+It may take a while to get finished.
+
+5- Check the disk space usage on the data disk again:
+
+```bash
+df -h /dev/sda1
+```
