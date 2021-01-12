@@ -1,14 +1,9 @@
 **NOTE:** For running the commands, set `FLARE_CONTAINER_NAME` environment variable to the container name you are willing to run:
 - flare-download-noaa
-- flare-download-noaa-dev
 - flare-download-data
-- flare-download-data-dev
 - flare-process-observations
-- flare-process-observations-dev
 - flare-generate-forecasts
-- flare-generate-forecasts-dev
 - flare-visualize
-- flare-visualize-dev
 
 For instance:
 
@@ -34,13 +29,10 @@ flare-download-noaa
 Make sure you can [access GitHub with SSH](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/connecting-to-github-with-ssh).
 
 
-# Build Container
+# Run Container
 
 ```bash
-git clone git://github.com/FLARE-forecast/FLARE-containers
-cd FLARE-containers
-git checkout $FLARE_CONTAINER_NAME
-docker build -t flareforecast/$FLARE_CONTAINER_NAME .
+docker pull flareforecast/$FLARE_CONTAINER_NAME
 ```
 
 
