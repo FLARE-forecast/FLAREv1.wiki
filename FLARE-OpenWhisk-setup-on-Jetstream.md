@@ -661,7 +661,8 @@ The letsencrypt certificates have a relatively short lifetime. To regenerate the
 2. bring up a temporary nginx container that we'll need to accept the letsencrypt challenge
 3. bring up a temporary certbot container to request a renewal
 4. copy the renewed certificates over to the OpenWhisk nginx container
-5. restart the OpenWhisk cluster
+5. kill the temporary letsencrypt container
+6. restart the OpenWhisk cluster
 
 ## Kill OpenWhisk nginx container
 
@@ -672,7 +673,7 @@ docker kill apigateway
 
 ## Prepare configuration for temporary nginx container
 
-These steps are needed only the first time doing a renewal:
+*NOTE* These steps are needed only *the first time* doing a renewal:
 
 ```
 sudo mkdir -p /docker-volumes/data/letsencrypt
@@ -715,6 +716,12 @@ To do the actual renewal, remove the --dry-run option
 ```
 sudo cp /docker-volumes/etc/letsencrypt/live/js-129-114-104-10.jetstream-cloud.org/fullchain.pem ~/openwhisk/ansible/roles/nginx/files/fullchain.pem
 sudo chown ubuntu.ubuntu ~/openwhisk/ansible/roles/nginx/files/fullchain.pem
+```
+
+## Kill temporary nginx container
+
+```
+docker kill letsencrypt-nginx-container-renew
 ```
 
 ## Restart OpenWhisk
