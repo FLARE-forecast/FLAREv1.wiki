@@ -711,11 +711,13 @@ docker run --rm -it --name certbot -v "/docker-volumes/etc/letsencrypt:/etc/lets
 
 To do the actual renewal, remove the --dry-run option
 
-## Copy certificate
+## Copy certificate and private key
 
 ```
-sudo cp /docker-volumes/etc/letsencrypt/live/js-129-114-104-10.jetstream-cloud.org/fullchain.pem ~/openwhisk/ansible/roles/nginx/files/fullchain.pem
+sudo cp /docker-volumes/etc/letsencrypt/live/js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org/fullchain.pem ~/openwhisk/ansible/roles/nginx/files/fullchain.pem
 sudo chown ubuntu.ubuntu ~/openwhisk/ansible/roles/nginx/files/fullchain.pem
+sudo cp /docker-volumes/etc/letsencrypt/live/js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org/privkey.pem ~/openwhisk/ansible/roles/nginx/files/privkey.pem
+sudo chown ubuntu.ubuntu ~/openwhisk/ansible/roles/nginx/files/privkey.pem
 ```
 
 ## Kill temporary nginx container
@@ -728,6 +730,7 @@ docker kill letsencrypt-nginx-container-renew
 
 ```
 cd ~/openwhisk/ansible
+ansible-playbook setup.yml
 ansible-playbook openwhisk.yml
 ansible-playbook postdeploy.yml
 ansible-playbook apigateway.yml
