@@ -14,6 +14,8 @@ Links to pages are organized by audience and topic of interest in the following 
 | Title | Topic |
 |---|---|
 | [Running FLARE Containers](How-to-Run-FLARE-Containers) | Containers |
+| [Debugging FLARE Containers](How-to-Debug-FLARE-Containers) | Containers |
+| [Building FLARE Containers](How-to-Build-FLARE-Containers) | Containers |
 | [Container Configuration](Configuration-File) | Containers |
 
 ### Collaboration
