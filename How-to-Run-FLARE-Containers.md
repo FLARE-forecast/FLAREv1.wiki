@@ -2,7 +2,7 @@
 - flare-download-noaa
 - flare-download-data
 - flare-process-observations
-- flare-generate-forecasts
+- flare-generate-forecast
 - flare-visualize
 
 For instance:
