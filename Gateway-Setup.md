@@ -1,5 +1,5 @@
 # Hardware
-The gateway hardware is the [Fitlet2](https://fit-iot.com/web/products/fitlet2/)
+The gateway hardware is the [Fitlet2](https://fit-iot.com/web/products/fitlet2/).
 
 ### Carina:
 **SN:** 1180222-01905  
@@ -31,10 +31,10 @@ The gateway hardware is the [Fitlet2](https://fit-iot.com/web/products/fitlet2/)
 **PN:** FITLET2-CJ3455-D4-M64S-FPCI-WI8260-J0-HTI-TE  
 **TeamViewer ID:** 346 008 060 - 444 689 395  
 
-### Leo
+### Annie 
 **SN:** 1200227-00315  
 **PN:** FITLET2-CJ3455-D4-M64S-FPCI-WI8260-J0-HTI-TE  
-**TeamViewer ID:**  
+**TeamViewer ID:** 838 197 449  
 
 ## Hardware Specifications
 
@@ -109,7 +109,7 @@ Boot Option #6 Network.
 
 ### Bios Update
 
-**Optional - when in doubt, do not try this!** if you need to update the BIOS, information is available [here](http://www.fit-pc.com/wiki/index.php?title=Fitlet2:_BIOS_Update)
+**Optional - when in doubt, do not try this!** if you need to update the BIOS, information is available [here](http://www.fit-pc.com/wiki/index.php?title=Fitlet2:_BIOS_Update).
 
 ## Upgrade Ubuntu
 
@@ -134,7 +134,7 @@ sudo vi /etc/hostname
 sudo vi /etc/hosts
 ```
 
-Change the hostname before a reboot:
+Change the hostname without a reboot:
 
 ```
 sudo hostname <new_hostname>
