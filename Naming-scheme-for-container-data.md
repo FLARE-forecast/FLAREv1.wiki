@@ -43,3 +43,15 @@ scp lakename_todaydate_containername_workingdirectory.tgz server:lakename_todayd
 ## Removing old working directories
 
 We can create a garbage collector container that is invoked daily and removes old data from the server. This will be a little tricky with scp, as there's no delete operation, but we can cross that bridge later.
+
+# What goes into the working directory of each container
+
+## flare-download-noaa
+
+The working directory is the following data for the past 4 days:
+
+* raw data downloaded from NOAA by the QueueDownloader
+* NOAAGEFS_1hr data
+* NOAAGEFS_6hr data
+
+Data older than 4 days should be removed before pushing, so it does not accumulate in the working directory
