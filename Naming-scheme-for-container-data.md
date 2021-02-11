@@ -1,10 +1,23 @@
 # Introduction
 
-FLARE containers running in OpenWhisk mode use remote storage from a networked server. The idea is to "tar" working directory per lake+container+date into a single file with a well defined name on the server. This way, the server can use scp, and we can move to other storage technologies later (e.g. S3) should we want to.
+FLARE containers running in OpenWhisk mode use remote storage from a networked server. Each container is stateless, so it needs to "pull" data it needs at the beginning of execution, and "push" data it produces at the end. 
+
+When there are no errors, containers run once a day for a forecast cycle; when there are errors, containers may run more than once a day.
+
+Different containers operate on different data. Some containers depend on data from its own executions from previous days to execute with good performance. For example, flare-download-noaa uses files downloaded in previous days from the NOAA server, and flare-download-data uses git repository files fetched from its git repository from the previous day.
+
+Overall, the way we deal with these requirements is as follows:
+
+* Each container starts "blank, with an empty file system
+* A container then needs to download ("pull") one or more working directories into its file system. At a minimum, it downloads its own directory from a previous day (or the same day, if it's restarted); some containers may need to download additional working directories produced by others
+* The container then does its job (e.g. download more data for the day, generate a forecast, etc), at which point it needs to upload ("push") its working directory before it terminates
+
+Because each working directory can be several layers deep with subdirectories, and because we want to package this neatly in a way that facilitates storage, the the way we handle this is to archive/compress the entire working directory into a tar/gzip archive. Hence, "pulling" working directories amounts to downloading and expanding one (or more) .tgz files from remote storage, and "pushing" working directories amounts to compressing and uploading one .tgz file. This way, the server can use scp, and we can move to other storage technologies later (e.g. S3) should we want to.
+
 
 # Naming scheme
 
-The naming scheme for these archives is as follows:
+The naming scheme for each working directory archive is as follows:
 
 lakename_date_containername_workingdirectory.tgz
 
@@ -16,27 +29,41 @@ Where:
 * workingdirectory is a constant name
 * tgz is the gziped tar archive
 
-# What goes inside each tgz archive
+One example of an archive produced by flare-download-noaa on Feb. 11 2021 for the fcre lake would be:
 
-Each container creates an archive for its own working directory. The working directory has the same name as the container, and is created in the home directory of the contained. For instance, for flare-download-noaa:
+```
+fcre_20210211_flare-download-noaa_workingdirectory.tgz
+```
+
+# Push/pull working directory logic
+
+## Push 
+
+For push, we always upload *only today's date for this container*. In other words, a container only produces one output working directory - each container may use working directories from multiple containers, but it only *creates* an archive for its own working directory. 
+
+For instance, a container such as flare-download-noaa, when it finishes its job and is ready to push, should push only today's data for itself, e.g.:
 
 ```
 cd ~
 tar -czf fcre_20210211_flare-download-noaa_workingdirectory.tgz flare-download-noaa
+scp fcre_20210211_flare-download-noaa_workingdirectory.tgz server:fcre_20210211_flare-download-noaa_workingdirectory.tgz
 ```
-
-# Pull/push working directory
 
 ## Pull
 
-We need a scheme where a container tries to pull the latest working directories - for itself and any containers it depends on - starting from today and looking backwards day by day until it finds a working directory on the server. 
+Pulling is more complicated because:
 
-We can limit this search (e.g. to a single day, yesterday, or to a longer timeframe, e.g. a couple of weeks), as in the following pseudocode:
+* A container may need to pull from multiple sources
+* A container needs to determine the right date to pull from (today, or earlier)
+
+We need a scheme where a container can be configured to pull the latest working directories (for itself and any containers it depends on, starting from today and going backwards in time. 
+
+Both the set of dependences and the backward-in-time look should be configurable (e.g. to a single day, yesterday, or to a longer timeframe, e.g. a couple of weeks). We can then perform this search, as in the following pseudocode:
 
 ```
-for each containername in (set of dependences) {
+for each containername in ({set_of_dependences, from config file}) {
   downloaded = False
-    for scandate in (today down to N days in the past) {
+    for scandate in (today backwards {Ndays steps, from config file}) {
       if downloaded == False {
         if (scp server:lakename_scandate_containername_workingdirectory.tgz ~) is successful:
           downloaded = True
@@ -45,34 +72,24 @@ for each containername in (set of dependences) {
       }
     }
   }
-  if downloaded == False {exit container with error}
+  if downloaded == False {exit container with error - could not pull working directory}
 }
 ```
-
-## Push
-
-For push, we always upload *only today's date for this container*. For instance, a container such as flare-download-noaa, when it is ready to push, should push only today's data for itself, e.g.:
-
-```
-cd ~
-tar -czf fcre_20210211_flare-download-noaa_workingdirectory.tgz flare-download-noaa
-scp fcre_20210211_flare-download-noaa_workingdirectory.tgz server:fcre_20210211_flare-download-noaa_workingdirectory.tgz
-```
-
-## Removing old working directories
-
-We can create a garbage collector container that is invoked daily and removes old data from the server. This will be a little tricky with scp, as there's no delete operation, but we can cross that bridge later.
 
 
 # Dependences and what goes into the working directory of each container
 
 ## flare-download-noaa
 
-### Set of dependences to pull from:
+### set_of_dependences to pull from:
 
 The set is only this container:
 
 * flare-download-noaa
+
+### Ndays look back:
+
+This can look back N=1 (yesterday)
 
 ### Working directory contents:
 
@@ -87,11 +104,15 @@ Important: Data older than 4 days should be removed before pushing, so that old 
 
 ## flare-download-data
 
-### Set of dependences to pull from:
+### set_of_dependences to pull from:
 
 The set is only this container:
 
 * flare-download-data
+
+### Ndays look back:
+
+This can look back N=1 (yesterday)
 
 ### Working directory contents:
 
@@ -101,12 +122,16 @@ The working directory has the data in git repos from the sensors; git manages up
 
 ## flare-process-observations
 
-### Set of dependences to pull from:
+### set_of_dependences to pull from:
 
 The set of working directory dependences to pull from is: 
 
 * flare-process-observations
 * flare-download-data
+
+### Ndays look back:
+
+This can look back N=0 (just today)
 
 ### Working directory contents:
 
@@ -116,13 +141,17 @@ No need to delete anything for now; we may want to fine-tune later
 
 ## flare-generate-forecast
 
-### Set of dependences to pull from:
+### set_of_dependences to pull from:
 
 The set of working directory dependences to pull from is: 
 
 * flare-generate-forecast
 * flare-download-noaa
 * flare-process-observations
+
+### Ndays look back:
+
+This can look back N=0 (just today)
 
 ### Working directory contents:
 
@@ -132,13 +161,22 @@ No need to delete anything for now; we may want to fine-tune later
 
 ## flare-visualize
 
-### Set of dependences to pull from:
+### set_of_dependences to pull from:
 
 The set of working directory dependences to pull from is: 
 
 * flare-generate-forecast
 * flare-visualize
 
+### Ndays look back:
+
+This can look back N=0 (just today)
+
 ### Working directory contents:
 
 No need to delete anything for now; we may want to fine-tune later
+
+
+# Removing old working directories
+
+We can create a garbage collector container that is invoked daily and removes old data from the server. This will be a little tricky with scp, as there's no delete operation, but we can cross that bridge later.
