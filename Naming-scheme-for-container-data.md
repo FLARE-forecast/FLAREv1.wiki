@@ -48,10 +48,26 @@ We can create a garbage collector container that is invoked daily and removes ol
 
 ## flare-download-noaa
 
-The working directory is the following data for the past 4 days:
+The working directory should have the following data for *only today and the past 4 days*:
 
 * raw data downloaded from NOAA by the QueueDownloader
 * NOAAGEFS_1hr data
 * NOAAGEFS_6hr data
 
-Data older than 4 days should be removed before pushing, so it does not accumulate in the working directory
+Important: Data older than 4 days should be removed before pushing, so that old data does not accumulate in the working directory
+
+## flare-download-data
+
+The working directory has the data in git repos from the sensors; git manages updates here, so we don't need to delete anything
+
+## flare-process-observations
+
+No need to delete anything for now; we may want to fine-tune later
+
+## flare-generate-forecast
+
+No need to delete anything for now; we may want to fine-tune later
+
+## flare-visualize
+
+No need to delete anything for now; we may want to fine-tune later
