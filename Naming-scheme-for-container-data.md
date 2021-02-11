@@ -39,12 +39,12 @@ fcre_20210211_flare-download-noaa_workingdirectory.tgz
 
 ## Push 
 
-For push, we always upload *only today's date for this container*. In other words, a container only produces one output working directory - each container may use working directories from multiple containers, but it only *creates* an archive for its own working directory. 
+For push, we always upload *only today's date for this container*. In other words, a container only produces one output working directory - each container may use working directories from multiple containers, but it only *creates* an archive for its own working directory. The working directory has the same name as the container, and is created in the container shared directory, typically `/root/flare/shared/<containername>`
 
 For instance, a container such as flare-download-noaa, when it finishes its job and is ready to push, should push only today's data for itself, e.g.:
 
 ```
-cd ~
+cd /root/flare/shared/
 tar -czf fcre_20210211_flare-download-noaa_workingdirectory.tgz flare-download-noaa
 scp fcre_20210211_flare-download-noaa_workingdirectory.tgz server:fcre_20210211_flare-download-noaa_workingdirectory.tgz
 ```
@@ -67,7 +67,7 @@ for each containername in ({set_of_dependences, from config file}) {
       if downloaded == False {
         if (scp server:lakename_scandate_containername_workingdirectory.tgz ~) is successful:
           downloaded = True
-          cd ~
+          cd /root/flare/shared
           tar -xzf lakename_scandate_containername_workingdirectory.tgz
       }
     }
