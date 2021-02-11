@@ -61,13 +61,13 @@ We need a scheme where a container can be configured to pull the latest working 
 Both the set of dependences and the backward-in-time look should be configurable (e.g. to a single day, yesterday, or to a longer timeframe, e.g. a couple of weeks). We can then perform this search, as in the following pseudocode:
 
 ```
+cd /root/flare/shared
 for each containername in ({set_of_dependences, from config file}) {
   downloaded = False
     for scandate in (today backwards {Ndays steps, from config file}) {
       if downloaded == False {
-        if (scp server:lakename_scandate_containername_workingdirectory.tgz ~) is successful:
+        if (scp server:lakename_scandate_containername_workingdirectory.tgz .) is successful:
           downloaded = True
-          cd /root/flare/shared
           tar -xzf lakename_scandate_containername_workingdirectory.tgz
       }
     }
