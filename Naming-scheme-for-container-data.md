@@ -20,7 +20,9 @@ Where:
 
 Each container creates an archive for its own working directory; for instance, for flare-download-noaa:
 
+```
 tar -czf fcre_20210211_flare-download-noaa_workingdirectory.tgz flare-download-noaa
+```
 
 # Pull/push working directory
 
@@ -30,6 +32,7 @@ We need a scheme where a container tries to pull the latest working directories 
 
 We can limit this search (e.g. to a single day, yesterday, or to a longer timeframe, e.g. a couple of weeks), as in the following pseudocode:
 
+```
 for each containername in (set of dependences) {
   downloaded = False
     for scandate in (today down to N days in the past) {
@@ -42,13 +45,16 @@ for each containername in (set of dependences) {
   }
   if downloaded == False {exit container with error}
 }
+```
 
 ## Push
 
 For push, we always upload to today's date:
 
+```
 tar -czf . lakename_todaydate_containername_workingdirectory.tgz
 scp lakename_todaydate_containername_workingdirectory.tgz server:lakename_todaydate_containername_workingdirectory.tgz
+```
 
 ## Removing old working directories
 
