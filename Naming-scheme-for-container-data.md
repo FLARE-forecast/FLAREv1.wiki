@@ -104,7 +104,7 @@ No need to delete anything for now; we may want to fine-tune later
 
 ### Dependences to pull from:
 
-This container should pull working directories from itself, flare-download-data, and flare-process-observations
+This container should pull working directories from itself, flare-download-noaa, and flare-process-observations
 
 ### Working directory contents:
 
