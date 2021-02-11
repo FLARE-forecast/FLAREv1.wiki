@@ -9,4 +9,14 @@ Where:
 * Container name is the FLARE container name, e.g. flare-download-noaa
 * Within this directory, we have the container's working files - e.g. files downloaded from NOAA
 
+lakename_date_containername_workingdirectory.tgz
+
+pull working directory:
+lakename_today_containername_workingdirectory.tgz
+if not, pull:
+lakename_yesterday_containername_workingdirectory.tgz
+
+push_working_directory:
+lakename_today_containername_workingdirectory.tgz
+
 A container can use the [date] to 
