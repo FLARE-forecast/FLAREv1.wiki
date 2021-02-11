@@ -16,22 +16,32 @@ Where:
 * workingdirectory is a constant name
 * tgz is the gziped tar archive
 
+# What goes inside each tgz archive
+
+Each container creates an archive for its own working directory; for instance, for flare-download-noaa:
+
+tar -czf fcre_20210211_flare-download-noaa_workingdirectory.tgz flare-download-noaa
+
 # Pull/push working directory
 
 ## Pull
 
-We need a scheme where a container tries to pull the latest working directory created, starting from today and looking backwards day by day until it finds a working directory on the server. We can limit this search (e.g. to a single day, yesterday, or to a longer timeframe, e.g. a couple of weeks), as int he following pseudocode:
+We need a scheme where a container tries to pull the latest working directories - for itself and any containers it depends on - starting from today and looking backwards day by day until it finds a working directory on the server. 
 
-downloaded = False
-for scandate in (today down to N days in the past) {
-  if downloaded == False {
-    if (scp server:lakename_scandate_containername_workingdirectory.tgz .) is successful:
-      downloaded = True
-      tar -xzf lakename_scandate_containername_workingdirectory.tgz
+We can limit this search (e.g. to a single day, yesterday, or to a longer timeframe, e.g. a couple of weeks), as in the following pseudocode:
+
+for each containername in (set of dependences) {
+  downloaded = False
+    for scandate in (today down to N days in the past) {
+      if downloaded == False {
+        if (scp server:lakename_scandate_containername_workingdirectory.tgz .) is successful:
+          downloaded = True
+          tar -xzf lakename_scandate_containername_workingdirectory.tgz containername
+      }
     }
   }
+  if downloaded == False {exit container with error}
 }
-if downloaded == False {exit container with error}
 
 ## Push
 
