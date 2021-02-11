@@ -116,7 +116,7 @@ No need to delete anything for now; we may want to fine-tune later
 
 ## flare-generate-forecast
 
-### Dependences to pull from:
+### Set of dependences to pull from:
 
 The set of working directory dependences to pull from is: 
 
@@ -132,7 +132,7 @@ No need to delete anything for now; we may want to fine-tune later
 
 ## flare-visualize
 
-### Dependences to pull from:
+### Set of dependences to pull from:
 
 The set of working directory dependences to pull from is: 
 
