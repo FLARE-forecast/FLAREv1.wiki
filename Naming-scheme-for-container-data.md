@@ -51,12 +51,12 @@ for each containername in (set of dependences) {
 
 ## Push
 
-For push, we always upload only today's date:
+For push, we always upload *only today's date for this container*. For instance, a container such as flare-download-noaa, when it is ready to push, should push only today's data for itself, e.g.:
 
 ```
 cd ~
-tar -czf lakename_todaydate_containername_workingdirectory.tgz containername
-scp lakename_todaydate_containername_workingdirectory.tgz server:lakename_todaydate_containername_workingdirectory.tgz
+tar -czf fcre_20210211_flare-download-noaa_workingdirectory.tgz flare-download-noaa
+scp fcre_20210211_flare-download-noaa_workingdirectory.tgz server:fcre_20210211_flare-download-noaa_workingdirectory.tgz
 ```
 
 ## Removing old working directories
