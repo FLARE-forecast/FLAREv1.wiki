@@ -60,9 +60,15 @@ scp lakename_todaydate_containername_workingdirectory.tgz server:lakename_todayd
 
 We can create a garbage collector container that is invoked daily and removes old data from the server. This will be a little tricky with scp, as there's no delete operation, but we can cross that bridge later.
 
-# What goes into the working directory of each container
+# Dependences and what goes into the working directory of each container
 
 ## flare-download-noaa
+
+### Dependences to pull from:
+
+This container should only pull working directories from itself
+
+### Working directory contents:
 
 The working directory should have the following data for *only today and the past 4 days*:
 
@@ -74,16 +80,46 @@ Important: Data older than 4 days should be removed before pushing, so that old 
 
 ## flare-download-data
 
+### Dependences to pull from:
+
+This container should only pull working directories from itself
+
+### Working directory contents:
+
 The working directory has the data in git repos from the sensors; git manages updates here, so we don't need to delete anything
+
 
 ## flare-process-observations
 
+### Dependences to pull from:
+
+This container should pull working directories from itself and flare-download-data
+
+### Working directory contents:
+
 No need to delete anything for now; we may want to fine-tune later
+
 
 ## flare-generate-forecast
 
+### Dependences to pull from:
+
+This container should pull working directories from itself, flare-download-data, and flare-process-observations
+
+### Working directory contents:
+
 No need to delete anything for now; we may want to fine-tune later
 
+
+
 ## flare-visualize
+
+## flare-generate-forecast
+
+### Dependences to pull from:
+
+This container should pull working directories from flare-process-observations
+
+### Working directory contents:
 
 No need to delete anything for now; we may want to fine-tune later
