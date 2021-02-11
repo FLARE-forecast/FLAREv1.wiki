@@ -68,9 +68,9 @@ We can create a garbage collector container that is invoked daily and removes ol
 
 ## flare-download-noaa
 
-### Dependences to pull from:
+### Set of dependences to pull from:
 
-This container should only pull working directory from:
+The set is only this container:
 
 * flare-download-noaa
 
@@ -87,9 +87,9 @@ Important: Data older than 4 days should be removed before pushing, so that old 
 
 ## flare-download-data
 
-### Dependences to pull from:
+### Set of dependences to pull from:
 
-This container should only pull the working directory from: 
+The set is only this container:
 
 * flare-download-data
 
@@ -101,9 +101,9 @@ The working directory has the data in git repos from the sensors; git manages up
 
 ## flare-process-observations
 
-### Dependences to pull from:
+### Set of dependences to pull from:
 
-This container should pull working directories from: 
+The set of working directory dependences to pull from is: 
 
 * flare-process-observations
 * flare-download-data
@@ -118,7 +118,7 @@ No need to delete anything for now; we may want to fine-tune later
 
 ### Dependences to pull from:
 
-This container should pull working directories from:
+The set of working directory dependences to pull from is: 
 
 * flare-generate-forecast
 * flare-download-noaa
@@ -134,7 +134,7 @@ No need to delete anything for now; we may want to fine-tune later
 
 ### Dependences to pull from:
 
-This container should pull working directory from: 
+The set of working directory dependences to pull from is: 
 
 * flare-generate-forecast
 * flare-visualize
