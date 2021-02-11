@@ -1,22 +1,45 @@
-FLARE containers running in OpenWhisk mode use remote storage from a networked server. The naming scheme used to organize this storage is as follows:
+# Introduction
 
-[lake_name] / [date] / [container_name] / [working_files]
+FLARE containers running in OpenWhisk mode use remote storage from a networked server. The idea is to "tar" working directory per lake+container+date into a single file with a well defined name on the server. This way, the server can use scp, and we can move to other storage technologies later (e.g. S3) should we want to.
 
-Where:
+# Naming scheme
 
-* Lake name is the 4-letter code for a lake (e.g. fcre for Falling Creek Reservoir), and it is passed to the container via the configuration file
-* Date is today's date, in the format YYYYMMDD, e.g. 20210211 for Feb. 11 2021
-* Container name is the FLARE container name, e.g. flare-download-noaa
-* Within this directory, we have the container's working files - e.g. files downloaded from NOAA
+The naming scheme for these archives is as follows:
 
 lakename_date_containername_workingdirectory.tgz
 
-pull working directory:
-lakename_today_containername_workingdirectory.tgz
-if not, pull:
-lakename_yesterday_containername_workingdirectory.tgz
+Where:
 
-push_working_directory:
-lakename_today_containername_workingdirectory.tgz
+* lakename is the 4-letter code for a lake (e.g. fcre for Falling Creek Reservoir), and it is passed to the container via the configuration file
+* date is today's date, in the format YYYYMMDD, e.g. 20210211 for Feb. 11 2021
+* containername is the FLARE container name, e.g. flare-download-noaa
+* workingdirectory is a constant name
+* tgz is the gziped tar archive
 
-A container can use the [date] to 
+# Pull/push working directory
+
+## Pull
+
+We need a scheme where a container tries to pull the latest working directory created, starting from today and looking backwards day by day until it finds a working directory on the server. We can limit this search (e.g. to a single day, yesterday, or to a longer timeframe, e.g. a couple of weeks), as int he following pseudocode:
+
+downloaded = False
+for scandate in (today down to N days in the past) {
+  if downloaded == False {
+    if (scp server:lakename_scandate_containername_workingdirectory.tgz .) is successful:
+      downloaded = True
+      tar -xzf lakename_scandate_containername_workingdirectory.tgz
+    }
+  }
+}
+if downloaded == False {exit container with error}
+
+## Push
+
+For push, we always upload to today's date:
+
+tar -czf . lakename_todaydate_containername_workingdirectory.tgz
+scp lakename_todaydate_containername_workingdirectory.tgz server:lakename_todaydate_containername_workingdirectory.tgz
+
+## Removing old working directories
+
+We can create a garbage collector container that is invoked daily and removes old data from the server. This will be a little tricky with scp, as there's no delete operation, but we can cross that bridge later.
