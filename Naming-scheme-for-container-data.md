@@ -8,11 +8,11 @@ Different containers operate on different data. Some containers depend on data f
 
 Overall, the way we deal with these requirements is as follows:
 
-* Each container starts "blank, with an empty file system
+* Each container starts "blank", with an empty file system
 * A container then needs to download ("pull") one or more working directories into its file system. At a minimum, it downloads its own directory from a previous day (or the same day, if it's restarted); some containers may need to download additional working directories produced by others
 * The container then does its job (e.g. download more data for the day, generate a forecast, etc), at which point it needs to upload ("push") its working directory before it terminates
 
-Because each working directory can be several layers deep with subdirectories, and because we want to package this neatly in a way that facilitates storage, the the way we handle this is to archive/compress the entire working directory into a tar/gzip archive. Hence, "pulling" working directories amounts to downloading and expanding one (or more) .tgz files from remote storage, and "pushing" working directories amounts to compressing and uploading one .tgz file. This way, the server can use scp, and we can move to other storage technologies later (e.g. S3) should we want to.
+Because each working directory can be several layers deep with subdirectories, and because we want to package this neatly in a way that facilitates storage, the way we handle this is to archive/compress the entire working directory into a tar/gzip archive. Hence, "pulling" working directories amounts to downloading and expanding one (or more) .tgz files from remote storage, and "pushing" working directories amounts to compressing and uploading one .tgz file. This way, the server can use scp, and we can move to other storage technologies later (e.g. S3) should we want to.
 
 
 # Naming scheme
