@@ -18,9 +18,10 @@ Where:
 
 # What goes inside each tgz archive
 
-Each container creates an archive for its own working directory; for instance, for flare-download-noaa:
+Each container creates an archive for its own working directory. The working directory has the same name as the container, and is created in the home directory of the contained. For instance, for flare-download-noaa:
 
 ```
+cd ~
 tar -czf fcre_20210211_flare-download-noaa_workingdirectory.tgz flare-download-noaa
 ```
 
@@ -37,9 +38,10 @@ for each containername in (set of dependences) {
   downloaded = False
     for scandate in (today down to N days in the past) {
       if downloaded == False {
-        if (scp server:lakename_scandate_containername_workingdirectory.tgz .) is successful:
+        if (scp server:lakename_scandate_containername_workingdirectory.tgz ~) is successful:
           downloaded = True
-          tar -xzf lakename_scandate_containername_workingdirectory.tgz containername
+          cd ~
+          tar -xzf lakename_scandate_containername_workingdirectory.tgz
       }
     }
   }
@@ -49,10 +51,11 @@ for each containername in (set of dependences) {
 
 ## Push
 
-For push, we always upload to today's date:
+For push, we always upload only today's date:
 
 ```
-tar -czf . lakename_todaydate_containername_workingdirectory.tgz
+cd ~
+tar -czf lakename_todaydate_containername_workingdirectory.tgz containername
 scp lakename_todaydate_containername_workingdirectory.tgz server:lakename_todaydate_containername_workingdirectory.tgz
 ```
 
@@ -60,17 +63,20 @@ scp lakename_todaydate_containername_workingdirectory.tgz server:lakename_todayd
 
 We can create a garbage collector container that is invoked daily and removes old data from the server. This will be a little tricky with scp, as there's no delete operation, but we can cross that bridge later.
 
+
 # Dependences and what goes into the working directory of each container
 
 ## flare-download-noaa
 
 ### Dependences to pull from:
 
-This container should only pull working directories from itself
+This container should only pull working directory from:
+
+* flare-download-noaa
 
 ### Working directory contents:
 
-The working directory should have the following data for *only today and the past 4 days*:
+The working directory (inside flare-download-data) should have the following data for *only today and the past 4 days*:
 
 * raw data downloaded from NOAA by the QueueDownloader
 * NOAAGEFS_1hr data
@@ -78,33 +84,45 @@ The working directory should have the following data for *only today and the pas
 
 Important: Data older than 4 days should be removed before pushing, so that old data does not accumulate in the working directory
 
+
 ## flare-download-data
 
 ### Dependences to pull from:
 
-This container should only pull working directories from itself
+This container should only pull the working directory from: 
+
+* flare-download-data
 
 ### Working directory contents:
 
 The working directory has the data in git repos from the sensors; git manages updates here, so we don't need to delete anything
 
 
+
 ## flare-process-observations
 
 ### Dependences to pull from:
 
-This container should pull working directories from itself and flare-download-data
+This container should pull working directories from: 
+
+* flare-process-observations
+* flare-download-data
 
 ### Working directory contents:
 
 No need to delete anything for now; we may want to fine-tune later
 
 
+
 ## flare-generate-forecast
 
 ### Dependences to pull from:
 
-This container should pull working directories from itself, flare-download-noaa, and flare-process-observations
+This container should pull working directories from:
+
+* flare-generate-forecast
+* flare-download-noaa
+* flare-process-observations
 
 ### Working directory contents:
 
@@ -114,11 +132,12 @@ No need to delete anything for now; we may want to fine-tune later
 
 ## flare-visualize
 
-## flare-generate-forecast
-
 ### Dependences to pull from:
 
-This container should pull working directories from flare-process-observations
+This container should pull working directory from: 
+
+* flare-generate-forecast
+* flare-visualize
 
 ### Working directory contents:
 
