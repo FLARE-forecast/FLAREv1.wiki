@@ -2,7 +2,7 @@
 
 FLARE containers running in OpenWhisk mode use remote storage from a networked server. Each container is stateless, so it needs to "pull" data it needs at the beginning of execution, and "push" data it produces at the end. 
 
-When there are no errors, containers run once a day for a forecast cycle; when there are errors, containers may run more than once a day.
+Typically, when there are no errors, containers run once a day for a forecast cycle; when there are errors, containers may run more than once a day. The exception is flare-download-noaa, which is scheduled to run multiple times a day.
 
 Different containers operate on different data. Some containers depend on data from its own executions from previous days to execute with good performance. For example, flare-download-noaa uses files downloaded in previous days from the NOAA server, and flare-download-data uses git repository files fetched from its git repository from the previous day.
 
