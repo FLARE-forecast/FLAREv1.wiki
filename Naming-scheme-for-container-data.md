@@ -46,7 +46,7 @@ For instance, a container such as flare-download-noaa, when it finishes its job 
 ```
 cd /root/flare/shared/
 tar -czf fcre_20210211_flare-download-noaa_workingdirectory.tgz flare-download-noaa
-scp fcre_20210211_flare-download-noaa_workingdirectory.tgz server:fcre_20210211_flare-download-noaa_workingdirectory.tgz
+scp fcre_20210211_flare-download-noaa_workingdirectory.tgz <user>@<server>:fcre_20210211_flare-download-noaa_workingdirectory.tgz
 ```
 
 ## Pull
@@ -124,7 +124,7 @@ The working directory has the data in git repos from the sensors; git manages up
 
 ### set_of_dependences to pull from:
 
-The set of working directory dependences to pull from is: 
+The set of working directory dependencies to pull from is: 
 
 * flare-process-observations
 * flare-download-data
@@ -143,7 +143,7 @@ No need to delete anything for now; we may want to fine-tune later
 
 ### set_of_dependences to pull from:
 
-The set of working directory dependences to pull from is: 
+The set of working directory dependencies to pull from is: 
 
 * flare-generate-forecast
 * flare-download-noaa
@@ -163,7 +163,7 @@ No need to delete anything for now; we may want to fine-tune later
 
 ### set_of_dependences to pull from:
 
-The set of working directory dependences to pull from is: 
+The set of working directory dependencies to pull from is: 
 
 * flare-generate-forecast
 * flare-visualize
