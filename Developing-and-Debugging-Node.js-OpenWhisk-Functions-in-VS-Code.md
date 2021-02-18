@@ -95,14 +95,13 @@ $ wsk -i action update $FLARE_CONTAINER_NAME --docker <dockerhub-name>/openwhisk
 **Invocation and Payload**
 
 The payload.json should contain all the parameters we need to pass while invoking the action through the /run endpoint.
-* a lake name (a string, e.g. "fcre"), a container name (also a string, e.g. flare-download-noaa), a server IP and port,  and an SSH key. For example,
+* a lake name (a string, e.g. "fcre"), a container name (also a string, e.g. flare-download-noaa), a server IP,  and an SSH key. For example,
 
 ```json
 {
     "type": "payload",
     "lake": "fcre",
     "gitlab_server": "XXX.XXX.XXX.XXX",
-    "gitlab_port": "2289",
     "username": "acis",
     "container_name": "flare-download-noaa",
     "ssh_key": ["-----BEGIN RSA PRIVATE KEY-----", "...", "-----END RSA PRIVATE KEY-----"]
@@ -117,7 +116,20 @@ $ wsk -i action invoke $FLARE_CONTAINER_NAME -P payload.json
 ## Developing Functions about Flare Containers in openwhisk
 
 * The function.js is the starting point for each container. 
-* When it finishes initialization, it will run flare_pullworkdir.sh that pulls flare-config.yml and all the dependencies from remote storage through scp commands. You can refer to https://github.com/FLARE-forecast/FLAREv1/wiki/Naming-scheme-for-container-data for more infomation.
+* When it finishes initialization, it will run flare_pullworkdir.sh that pulls flare-config.yml and all the dependencies from remote 
+storage through scp commands. You can refer to https://github.com/FLARE-forecast/FLAREv1/wiki/Naming-scheme-for-container-data for more infomation.
 * Then it runs FLARE-containers as described here: https://github.com/FLARE-forecast/FLAREv1/wiki/How-to-Run-FLARE-Containers
 * After finishes the job, the function run flare_pushworkdir.sh that pushes current working directory with time stamp to the remote storage. You can refer to https://github.com/FLARE-forecast/FLAREv1/wiki/Naming-scheme-for-container-data for more infomation.
 * Finally it should use flare_triggernext.sh to trigger next action. The scheme is described here: https://docs.google.com/drawings/d/1vuVv8oTUOf1VD017zIsQ6Jdoys8al-Zy_55RJZvDK2Y/edit
+
+The information about next trigger should be included at the end of flare-config.yml, which is stored at the remote storage 
+```yaml
+## Openwhisk Settings
+openwhisk:
+  apihost: 
+  auth: 
+  next-trigger:
+    name: flare-download-data-ready-fcre
+    payload: 
+```
+
