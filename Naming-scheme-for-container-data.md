@@ -126,7 +126,6 @@ The working directory has the data in git repos from the sensors; git manages up
 
 The set of working directory dependencies to pull from is: 
 
-* flare-process-observations
 * flare-download-data
 
 ### Ndays look back:
@@ -151,7 +150,7 @@ The set of working directory dependencies to pull from is:
 
 ### Ndays look back:
 
-This can look back N=0 (just today)
+This can look back N=1 (today and yesterday)
 
 ### Working directory contents:
 
@@ -166,7 +165,6 @@ No need to delete anything for now; we may want to fine-tune later
 The set of working directory dependencies to pull from is: 
 
 * flare-generate-forecast
-* flare-visualize
 
 ### Ndays look back:
 
