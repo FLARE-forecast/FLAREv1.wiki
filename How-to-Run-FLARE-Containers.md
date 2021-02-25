@@ -1,6 +1,7 @@
 **NOTE:** For running the commands, set `FLARE_CONTAINER_NAME` environment variable to the container name you are willing to run:
-- flare-download-noaa
-- flare-download-data
+- flare-download-noaa (Under Progress, Not Functional Yet)
+- flare-process-noaa
+- flare-download-observations
 - flare-process-observations
 - flare-generate-forecast
 - flare-visualize
@@ -8,13 +9,13 @@
 For instance:
 
 ```bash
-export FLARE_CONTAINER_NAME=flare-download-noaa
+$ export FLARE_CONTAINER_NAME=flare-process-noaa
 ```
 
 Make sure the environment variable has been set properly by printing that in the terminal
 
 ```bash
-echo $FLARE_CONTAINER_NAME
+$ echo $FLARE_CONTAINER_NAME
 ```
 
 The output should be the name of the variable you have already set:
@@ -32,7 +33,7 @@ Make sure you can [access GitHub with SSH](https://docs.github.com/en/free-pro-t
 # Run Container
 
 ```bash
-docker pull flareforecast/$FLARE_CONTAINER_NAME
+$ docker pull flareforecast/$FLARE_CONTAINER_NAME
 ```
 
 
@@ -41,7 +42,7 @@ docker pull flareforecast/$FLARE_CONTAINER_NAME
 Run the `flare-install.sh` script to copy the required files into `/opt/flare` directory. That needs root access and asks for `sudo` password.
 
 ```bash
-wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/commons/flare-install.sh | /usr/bin/env bash -s $FLARE_CONTAINER_NAME
+$ wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/master/commons/flare-install.sh | /usr/bin/env bash -s $FLARE_CONTAINER_NAME
 ```
 
 
@@ -50,7 +51,7 @@ wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/comm
 Change the `flare-config.yml` file and update your GitHub user-name and user-email and any other settings you want:
 
 ```bash
-vi /opt/flare/shared/$FLARE_CONTAINER_NAME/flare-config.yml
+$ vi /opt/flare/shared/$FLARE_CONTAINER_NAME/flare-config.yml
 ```
 
 
@@ -59,7 +60,7 @@ vi /opt/flare/shared/$FLARE_CONTAINER_NAME/flare-config.yml
 Run the `flare-host.sh` script:
 
 ```bash
-/opt/flare/$FLARE_CONTAINER_NAME/flare-host.sh
+$ /opt/flare/$FLARE_CONTAINER_NAME/flare-host.sh
 ```
 
 It runs the container and the container runs the `flare-container.sh` script which does the job.
@@ -67,7 +68,7 @@ It runs the container and the container runs the `flare-container.sh` script whi
 
 # Source Code
 
-https://github.com/FLARE-forecast/FLARE-containers/tree/$FLARE_CONTAINER_NAME
+https://github.com/FLARE-forecast/FLARE-containers/tree/master/$FLARE_CONTAINER_NAME
 
 
 # Cleanup
@@ -75,5 +76,5 @@ https://github.com/FLARE-forecast/FLARE-containers/tree/$FLARE_CONTAINER_NAME
 When you are done, unset the `FLARE_CONTAINER_NAME` environment variable:
 
 ```bash
-unset FLARE_CONTAINER_NAME
+$ unset FLARE_CONTAINER_NAME
 ```
