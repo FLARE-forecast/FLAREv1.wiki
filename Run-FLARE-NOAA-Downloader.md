@@ -13,7 +13,7 @@ Here is the usage help:
 ```bash
 Usage: QueuedDownloader.py base_directory date lat lon
 
-Example: QueuedDownloader.py /opt/flare/shared/flare-download-noaa 20210224 255 560
+Example: QueuedDownloader.py /opt/flare/shared/flare-download-noaa 20210224 255 160
 ```
 
 For instance, for Feb 24, 2021 and store the data in `/opt/flare/share/flare-download-noaa`:
