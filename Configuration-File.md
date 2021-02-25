@@ -14,7 +14,7 @@ git:
     user-email:
 ## Container Settings
 container:
-  name: flare-generate-forecast-dev
+  name: flare-process-noaa
   working-directory:
     pre-run-pull: FALSE
     post-run-push: FALSE
@@ -24,15 +24,20 @@ container:
         port:
         repository: FLARE-forecast/test-data
         branch: master
-        directory: fcre
-
-##########################
-# Lake information
-###########################
-
+        directory:
+## Container Paths
+flare_path: /opt/flare
+flare_shared_path: /opt/flare/shared
+read_from_path: /opt/flare/shared/flare-download-noaa
+## Parameters
+downscale: TRUE
+run_parallel: TRUE
+overwrite: FALSE
+num_cores: 8
+forecast_date: .na
+forecast_time: .na
 lake_name_code: fcre
 lake_name: Falling Creek Reservoir
 lake_latitude: 37.307   #Degrees North
 lake_longitude: 79.837  #Degrees West
-local_tzone: "EST"
 ```
