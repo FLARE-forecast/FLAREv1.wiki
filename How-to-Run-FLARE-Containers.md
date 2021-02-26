@@ -78,3 +78,26 @@ When you are done, unset the `FLARE_CONTAINER_NAME` environment variable:
 ```bash
 $ unset FLARE_CONTAINER_NAME
 ```
+
+# First Run Configuration
+
+## flare-generate-forecast Container
+
+To run for the first time, you should run the `flare-host.sh` script once. It creates the `run_configuration.yml` file at `/opt/flare/shared/flare-generate-forecast/forecast/configuration_files/run_configuration.yml`. Then edit this file from the host as follows: (Suppose the first date for whom you have NOAA forecasts is `2021-02-23`.)
+
+```bash
+$ sudo vi /root/flare/shared/flare-generate-forecast/forecast/configuration_files/run_configuration.yml
+```
+
+```yaml
+restart_file: .na
+start_day_local: '2021-02-22'
+start_time_local: '07:00:00'
+end_day_local: .na
+forecast_start_day_local: '2021-02-23'
+forecast_horizon: 16.0
+forecast_project_id: wrr_runs
+sim_name: wrr_runs
+forecast_sss_on: no
+execute_location: /root/flare/shared/flare-generate-forecast/working_directory
+```
