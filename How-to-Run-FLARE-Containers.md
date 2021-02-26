@@ -9,7 +9,7 @@
 For instance:
 
 ```bash
-$ export FLARE_CONTAINER_NAME=flare-process-noaa
+$ export FLARE_CONTAINER_NAME=flare-download-noaa
 ```
 
 Make sure the environment variable has been set properly by printing that in the terminal
