@@ -59,5 +59,5 @@ $ ls /opt/flare/shared/flare-download-noaa/20210224
 Now you can use the download path, `/opt/flare/shared/flare-download-noaa` here, as the value for `read_from_file` in `flare-config.yml` of `flare-process-noaa` container:
 
 ```yaml
-read_from_path: /root/flare/shared/flare-download-noaa
+read_from_path: /root/flare/shared/flare-download-noaa # Path to the downloaded NOAA files. To directly download from NOMADS server, leave the path blank.
 ```
