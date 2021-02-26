@@ -38,10 +38,14 @@ $ cd FLARE-containers/$FLARE_CONTAINER_NAME
 $ docker build -t flareforecast/$FLARE_CONTAINER_NAME .
 ```
 
-# flare_lake_examples submodule modification
+# flare_lake_examples Submodule Modification
 
 ```bash
-03_generate_forecast.R
+$ git submodule add git@github.com:FLARE-forecast/flare_lake_examples.git
+```
+
+```bash
+**03_generate_forecast.R**
 
 #!/usr/bin/env Rscript
 args = commandArgs(trailingOnly=TRUE)
@@ -63,7 +67,7 @@ config$run_config$execute_location <- execute_location
 
 
 
-04_visualize.R
+**04_visualize.R**
 
 #!/usr/bin/env Rscript
 args = commandArgs(trailingOnly=TRUE)
@@ -87,7 +91,7 @@ manager_plot(output_directory = file.path(config$flare_shared_path, config$conta
              focal_depths = c(1, 5, 8))
 
 
-manager_plot.R
+**manager_plot.R**
 
 manager_plot <- function(output_directory,
                          file_name,
@@ -97,7 +101,8 @@ manager_plot <- function(output_directory,
 
   png_file_name <- paste0(output_directory, "/", basename(tools::file_path_sans_ext(file_name)), "_turnover.png")
 
-02_process_observations.R
+**02_process_observations.R**
+
 #!/usr/bin/env Rscript
 args = commandArgs(trailingOnly=TRUE)
 if (length(args)==0) {
@@ -109,24 +114,4 @@ library(dplyr)
 config <- yaml::read_yaml(file.path("/root/flare/shared", args[1], "flare-config.yml"))
 
 lake_directory <- file.path(config$flare_path, config$lakes_directory, config$lake_name_code)
-
-
-NOAA:
-
-
-#!/usr/bin/env Rscript
-args = commandArgs(trailingOnly=TRUE)
-if (length(args)==0) {
-  stop("Container name is required as an argument.", call.=FALSE)
-}
-
-library(dplyr)
-
-#source files and set paths on container
-#these directories won't change on container
-print(paste("Running NOAA scripts starting at:", as.character(Sys.time())))
-
-#Read configuration file
-config_file <- yaml::read_yaml(file.path("/root/flare/shared", args[1], "flare-config.yml"))
-output_directory <- file.path(config$flare_shared_path, config$container$name)
 ```
