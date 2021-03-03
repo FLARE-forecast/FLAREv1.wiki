@@ -41,7 +41,7 @@ Make sure you can [access GitHub with SSH](https://docs.github.com/en/free-pro-t
 # Run Container
 
 ```bash
-$ docker pull flareforecast/$FLARE_CONTAINER_NAME:$([[ -z "$FLARE_version" ]] && echo 'latest' || echo "$FLARE_version")
+$ docker pull flareforecast/$FLARE_CONTAINER_NAME:$([[ -z "$FLARE_VERSION" ]] && echo 'latest' || echo "$FLARE_VERSION")
 ```
 
 
