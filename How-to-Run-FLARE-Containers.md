@@ -76,7 +76,7 @@ It runs the container and the container runs the `flare-container.sh` script whi
 
 # Source Code
 
-https://github.com/FLARE-forecast/FLARE-containers/tree/$([[ -z "$FLARE_VERSION" ]] && echo 'latest' || echo "$FLARE_VERSION")/$FLARE_CONTAINER_NAME
+https://github.com/FLARE-forecast/FLARE-containers
 
 
 # Cleanup
