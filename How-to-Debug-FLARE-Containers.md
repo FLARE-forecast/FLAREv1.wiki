@@ -24,7 +24,7 @@ $ /root/flare/flare-container.sh -d $FLARE_CONTAINER_NAME
 To run the scripts in debug mode, just add a `-d` parameter right after the script name. For instance:
 
 ```bash
-$ wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/master/commons/flare-install.sh -d | /usr/bin/env bash -s $FLARE_CONTAINER_NAME
+$ wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/$([[ -z "$FLARE_VERSION" ]] && echo 'latest' || echo "$FLARE_VERSION")/commons/flare-install.sh -d | /usr/bin/env bash -s $FLARE_CONTAINER_NAME $([[ -z "$FLARE_VERSION" ]] && echo 'latest' || echo "$FLARE_VERSION")
 ```
 ```bash
 $ /opt/flare/$FLARE_CONTAINER_NAME/flare-host.sh -d
