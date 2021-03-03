@@ -24,13 +24,13 @@ The output should be the name of the variable you have already set:
 flare-download-noaa
 ```
 
-If you want to use a specific tag, set `FLARE_TAG` environment variable. For instance:
+If you want to use a specific version, set `FLARE_VERSION` environment variable. For instance:
 
 ```bash
-$ export FLARE_TAG=21.01.1
+$ export FLARE_VERSION=21.01.2
 ```
 
-If no tag is specified, the default `latest` tag will be used.
+If no version is specified, the default `latest` tag will be used.
 
 
 # Prerequisite
@@ -41,7 +41,7 @@ Make sure you can [access GitHub with SSH](https://docs.github.com/en/free-pro-t
 # Run Container
 
 ```bash
-$ docker pull flareforecast/$FLARE_CONTAINER_NAME:$([[ -z "$FLARE_TAG" ]] && echo 'latest' || echo "$FLARE_TAG")
+$ docker pull flareforecast/$FLARE_CONTAINER_NAME:$([[ -z "$FLARE_version" ]] && echo 'latest' || echo "$FLARE_version")
 ```
 
 
@@ -50,7 +50,7 @@ $ docker pull flareforecast/$FLARE_CONTAINER_NAME:$([[ -z "$FLARE_TAG" ]] && ech
 Run the `flare-install.sh` script to copy the required files into `/opt/flare` directory. That needs root access and asks for `sudo` password.
 
 ```bash
-$ wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/$([[ -z "$FLARE_TAG" ]] && echo 'latest' || echo "$FLARE_TAG")/commons/flare-install.sh | /usr/bin/env bash -s $FLARE_CONTAINER_NAME
+$ wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-containers/$([[ -z "$FLARE_VERSION" ]] && echo 'latest' || echo "$FLARE_VERSION")/commons/flare-install.sh | /usr/bin/env bash -s $FLARE_CONTAINER_NAME
 ```
 
 
@@ -76,16 +76,16 @@ It runs the container and the container runs the `flare-container.sh` script whi
 
 # Source Code
 
-https://github.com/FLARE-forecast/FLARE-containers/tree/$([[ -z "$FLARE_TAG" ]] && echo 'latest' || echo "$FLARE_TAG")/$FLARE_CONTAINER_NAME
+https://github.com/FLARE-forecast/FLARE-containers/tree/$([[ -z "$FLARE_VERSION" ]] && echo 'latest' || echo "$FLARE_VERSION")/$FLARE_CONTAINER_NAME
 
 
 # Cleanup
 
-When you are done, unset the `FLARE_CONTAINER_NAME` and `FLARE_TAG` environment variables:
+When you are done, unset the `FLARE_CONTAINER_NAME` and `FLARE_VERSION` environment variables:
 
 ```bash
 $ unset FLARE_CONTAINER_NAME
-$ unset FLARE_TAG
+$ unset FLARE_VERSION
 ```
 
 # First Run Configuration
