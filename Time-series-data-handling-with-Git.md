@@ -4,24 +4,69 @@ FLARE builds upon [Git services to handle time-series data from sensors](Role-of
 
 # Overview and terminology
 
+## Systems
+
 These are the main users/systems that interact with Git data in FLARE:
 
-* Data logger: responsible for acquiring data from sensors; deployed in the field
-* Gateway: responsible for staging data from the logger, and transferring data over the Internet; also deployed in the field/edge
-* Git server: responsible for storing data in the cloud, and exposing it via the Git protocol; may be deployed in a public cloud service (e.g. Github), or in a private server (e.g. Gitlab Docker container)
-* Git user client: responsible for manually editing data when needed (e.g. gap-filling, manual QA/QC) and issuing pull requests; typically a laptop or desktop computer
-* Git management client: responsible for management of Git repository data files (e.g. handling large files/repos); typically a laptop/desktop, or a cloud instance
-* Long-term archive: responsible for long-term, persistent storage of processed time-series data with associated meta-data; for example, [EDI](https://environmentaldatainitiative.org/edi/)
+* Data Logger: responsible for acquiring data from sensors; deployed in the field
+* Gateway: responsible for staging data from the logger, and transferring data over the Internet; also deployed in the field/edge, and connected to the Data Logger via a local interface (e.g. Ethernet)
+* Git Server: responsible for storing data in the cloud, and exposing it via the Git protocol; may be deployed in a public cloud service (e.g. GitHub), or in a private server (e.g. Gitlab Docker container)
+* Git User Client: responsible for manually editing data when needed (e.g. gap-filling, manual QA/QC) and issuing pull requests; typically a laptop or desktop computer
+* Git Management Client: responsible for management of Git repository data files (e.g. handling large files/repos); typically a laptop/desktop, or a cloud instance
+* Long-term Archive: responsible for long-term, persistent storage of processed time-series data with associated meta-data; for example, [EDI](https://environmentaldatainitiative.org/edi/)
+
+## Git storage
 
 These are Git repositories, branches and files associated with Git data in FLARE:
 
 * lake-data-raw: a Git repository storing raw time-series data for a lake
 * lake-data-processed: a Git repository storing processed time-series data for a lake
 * lake-site-data: a branch of a Git repository storing data for a particular sensor site (e.g. buoy, catwalk, metstation, inflow)
-* lake-timeseriesname-raw_id.csv: a file containing raw time series data from a given sensor. The identifier id is a monotonically increasing number
-* lake-timeseriesname-processed_id.csv: a file containing processed time series data from a given sensor. The identifier id is a monotonically increasing number
 
-# General workflow
+
+## Files
+
+* lake-timeseriesname-raw_id.csv: a file containing raw time series data from a given sensor
+* lake-timeseriesname-processed_id.csv: a file containing processed time series data from a given sensor
+* Each line/row of the .csv files has a monotonically-increasing timestamp: i.e., if line=x has a timestamp Tx, any line y<x must have a timestamp Ty <= Tx
+* The identifier "id" is also monotonically increasing: i.e., a file with id=i must have rows with timestamps Ti that are greater than or equal to all timestamps in all rows of a file with id=j, for all j<i
+
+
+# Configuration
+
+## At Git server
+
+The Git server needs to be configured by creating appropriate repositories for a lake, and adding SSH keys to provide access to authorized users. This involves steps particular to a given Git server, e.g. creating a GitHub account, deploying a GitLab container, etc.
+
+## At Data Logger and Gateway
+
+The Data Logger and Gateway need to be configured such that:
+
+* Raw data from the Data Logger can be uploaded to the Gateway (e.g. using Campbell Logger's FTP)
+* Data from the Gateway can be pushed to the Git Server (e.g. via SSH, with proper credentials)
+
+## At Git User Client and Management Client
+
+These need to be configured with proper credentials and Git client software to access the Git Server. They may also be configured with proper credentials to access the Long-term Archive
+
+# Workflow overview
+
+## At Gateway
+
+The workflow at the Gateway consists of:
+
+* An automated process to retrieve raw data from the Data Logger, and store it locally as lake-timeseriesname-raw_id.csv 
+* Note that raw time-series data from the Data Logger may overwrite the lake-timeseriesname-raw_id.csv file stored locally in the gateway
+* A (manual) process to generate a new id and reconfigure Data Logger and Gateway, when a data logger's storage capacity is near exhausted
+* An automated process to selectively append new data from lake-timeseriesname-raw_id.csv into lake-timeseriesname-processed_id.csv, as explained below
+* An automated process to pull/push data from the Git Server repositories for raw and processed data
+
+For the most part, lake-timeseriesname-processed_id.csv holds the same data as collected lake-timeseriesname-raw_id.csv; however, there are instances when data needs to be overridden (e.g. a manual update of incorrect sensor data). To support this, the workflow is:
+
+* Raw data from the logger goes into lake-timeseriesname-raw_id.csv of the lake-data-raw repository, and is not further processed
+* Processed data goes into lake-timeseriesname-processed_id.csv of the lake-data-processed repository
+* The Gateway pulls lake-timeseriesname-processed_id.csv from lake-data-processed, and appends to it from lake-timeseriesname-raw_id.csv with help of an append_timeseries process
+
 
 
 
