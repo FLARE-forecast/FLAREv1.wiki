@@ -63,9 +63,46 @@ The workflow at the Gateway consists of:
 
 For the most part, lake-timeseriesname-processed_id.csv holds the same data as collected lake-timeseriesname-raw_id.csv; however, there are instances when data needs to be overridden (e.g. a manual update of incorrect sensor data). To support this, the workflow is:
 
-* Raw data from the logger goes into lake-timeseriesname-raw_id.csv of the lake-data-raw repository, and is not further processed
-* Processed data goes into lake-timeseriesname-processed_id.csv of the lake-data-processed repository
-* The Gateway pulls lake-timeseriesname-processed_id.csv from lake-data-processed, and appends to it from lake-timeseriesname-raw_id.csv with help of an append_timeseries process
+* Raw data from the logger goes into lake-timeseriesname-raw_maxidR.csv of the lake-data-raw repository, and is not further processed, where maxidR is the largest id for raw data in the repo
+* Processed data goes into lake-timeseriesname-processed_maxidP.csv of the lake-data-processed repository, where maxidP is the largest id for processed data in the repo
+* At the Gateway, this is performed with a combination of Git pulls, an append process, and a Git push:
+* The Gateway pulls lake-timeseriesname-processed_maxidP.csv from lake-data-processed
+* The Gateway runs an append process that takes a subset of data from lake-timeseriesname-raw_maxidR.csv and appends to lake-timeseriesname-processed_maxidP.csv
+* The Gateway pushes the appended lake-timeseriesname-processed_maxidP.csv to lake-data-processed
+* The Gateway also pushed lake-timeseriesname-raw_maxidR.csv to lake-data-raw
+
+The append process works as follows. The intuition is to check for all differences, but only append new raw data:
+
+* generate a temporary diff_file = diff (lake-timeseriesname-raw_maxidR.csv, lake-timeseriesname-processed_maxidP.csv)
+* Scan diff_file backwards (i.e. from end of file backwards to begin) line by line
+* Compare the timestamp Tscandiff of line read from diff_file with the timestamp of last line of lake-timeseriesname-processed_maxidP.csv Tprocessedlast
+* If Tscandiff <= Tprocessedlast, stop. Then, read diff_file line by line, starting from Tscandiff, and append each line from diff_file to lake-timeseriesname-processed_maxidP.csv
+
+## At Git User Client
+
+Occasional manual updates can be handled as follows:
+
+* Pull latest data from lake-data-processed
+* Edit time series data
+* Generate a pull request
+
+Archival can also be handled:
+
+* Pull latest data from lake-data-processed
+* Generate metadata
+* Commit to Long-term Archive
+
+## At Git Management Client
+
+Occasional management operations can be performed to handle file/repo sizes:
+
+* Pull latest data from lake-data-processed
+* Create an empty lake-timeseriesname-processed_maxidP+1.csv file in lake-data-processed 
+* Populate the file with the last Nentries from lake-timeseriesname-processed_maxidP.csv
+* Ndays is a configurable value
+* If needed, archive older i<maxidP files and remove from lake-data-processed repo
+
+
 
 
 
