@@ -254,7 +254,7 @@ db_host=PrivateIP_Storage
 db_port=5984
 
 
-## Change the maximum run time of containers 
+## Change the maximum run time and memory of containers 
 
 FLARE containers can run for longer than the default of 5 minutes. Let's set a generous timeout:
 
@@ -262,13 +262,20 @@ FLARE containers can run for longer than the default of 5 minutes. Let's set a g
 vi ~/openwhisk/common/scala/src/main/resources/application.conf +394
 ```
 
-scroll down and change the time-limit max to 500 m (should be line 432), and save:
+scroll down and change the time-limit max to 500 m (should be line 432) and max memory to 4GB, and save:
 
 ```
     time-limit {
         min = 100 ms
         max = 500 m
         std = 1 m
+    }
+
+    # action memory configuration
+    memory {
+        min = 128 m
+        max = 4096 m
+        std = 256 m
     }
 ```
 
