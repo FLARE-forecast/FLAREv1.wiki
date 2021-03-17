@@ -816,5 +816,47 @@ wsk -i trigger delete myGitTrigger
 
 TBD
 
+# Miscellaneous notes, to-dos
+
+## When ./gradlew distDocker failed
+
+When it failed with the following message, the issue was a missing file in 
+
+```
+Step 19/20 : COPY openwhisk-server-key.pem /cert-gen
+COPY failed: stat /var/lib/docker/tmp/docker-builder297477457/openwhisk-server-key.pem: no such file or directory
+```
+
+This is due to how we're setting up the letsencrypt cert, and file names.
+
+In principle, I'd expect OW to instead look for privkey.pem for this file from:
+
+```
+/home/ubuntu/openwhisk/ansible/group_vars/all
+
+    cert: "{{ nginx_ssl_server_cert | default('fullchain.pem') }}"
+    key: "{{ nginx_ssl_server_key | default('privkey.pem') }}"
+#    cert: "{{ nginx_ssl_server_cert | default('openwhisk-server-cert.pem') }}"
+#    key: "{{ nginx_ssl_server_key | default('openwhisk-server-key.pem') }}"
+```
+
+But it didn't seem to? 
+
+Perhaps better to just:
+
+```
+cd /openwhisk/ansible/roles/nginx/files
+cp fullchain.pem openwhisk-server-cert.pem
+cp privkey.pem openwhisk-server-key.pem
+```
+
+## Using step tool for certs
+
+Using the [step](https://smallstep.com/docs/step-cli/basic-crypto-operations#get-a-tls-certificate-from-lets-encrypt) CLI tool seems like a much cleaner way to get a certificate from letsencrypt. 
+
+Should try bringing nginx down, run step, copy certs to the right place, restart
+
+
+
 
 
