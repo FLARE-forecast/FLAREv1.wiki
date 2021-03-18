@@ -32,86 +32,37 @@ Make sure you can [access GitHub with SSH](https://docs.github.com/en/free-pro-t
 
 # Build Container
 
+The easiest way to build a new version of the containers is to modify the latest version, apply the changes, and save it as a new image.
+
+## Build an Image from Scratch
+
+### Clone Codebase
+
 ```bash
 $ git clone git://github.com/FLARE-forecast/FLARE-containers
 $ cd FLARE-containers/$FLARE_CONTAINER_NAME
-$ docker build -t flareforecast/$FLARE_CONTAINER_NAME .
 ```
 
-# flare_lake_examples Submodule Modification
+### Add `flare_lake_examples` Submodule
 
 ```bash
 $ git submodule add git@github.com:FLARE-forecast/flare_lake_examples.git
 ```
 
+### Apply `flare_lake_examples` Submodule Modifications
+
+#### File Diffs
+
+[02_process_observations.R](https://www.diffchecker.com/fbVNm0B9)
+
+[03_generate_forecast.R](https://www.diffchecker.com/qEkmZhvj)
+
+[04_visualize.R](https://www.diffchecker.com/31XlWl4I)
+
+[visualization/manager_plot.R](https://www.diffchecker.com/xye2HHKB)
+
+### Build Image
+
 ```bash
-**03_generate_forecast.R**
-
-#!/usr/bin/env Rscript
-args = commandArgs(trailingOnly=TRUE)
-if (length(args)==0) {
-  stop("Container Shared Directory Path is required as an argument.", call.=FALSE)
-}
-
-library(dplyr)
-
-#### Move to 03_forecast_inflows.R
-config <- yaml::read_yaml(file.path("/root/flare/shared", args[1], "flare-config.yml"))
-run_config <- yaml::read_yaml(config$run_config)
-forecast_location <- config$forecast_location
-execute_location <- config$execute_location
-
-config$run_config <- run_config
-config$run_config$forecast_location <- forecast_location
-config$run_config$execute_location <- execute_location
-
-
-
-**04_visualize.R**
-
-#!/usr/bin/env Rscript
-args = commandArgs(trailingOnly=TRUE)
-if (length(args)==0) {
-  stop("Container Shared Directory Path is required as an argument.", call.=FALSE)
-}
-
-library(tibble)
-
-config <- yaml::read_yaml(file.path("/root/flare/shared", args[1], "flare-config.yml"))
-run_config <- yaml::read_yaml(config$run_config)
-forecast_location <- config$forecast_location
-qaqc_data_location <- config$qaqc_data_location
-lake_directory <-file.path("/root/flare", config$lakes_directory, config$lake_name_code)
-saved_file <- run_config$restart_file
-
-
-manager_plot(output_directory = file.path(config$flare_shared_path, config$container$name),
-             file_name = saved_file,
-             qaqc_location = qaqc_data_location,
-             focal_depths = c(1, 5, 8))
-
-
-**manager_plot.R**
-
-manager_plot <- function(output_directory,
-                         file_name,
-                         qaqc_location,
-                         focal_depths = c(1, 5, 8)){
-
-
-  png_file_name <- paste0(output_directory, "/", basename(tools::file_path_sans_ext(file_name)), "_turnover.png")
-
-**02_process_observations.R**
-
-#!/usr/bin/env Rscript
-args = commandArgs(trailingOnly=TRUE)
-if (length(args)==0) {
-  stop("Container Shared Directory Path is required as an argument.", call.=FALSE)
-}
-
-library(dplyr)
-
-config <- yaml::read_yaml(file.path("/root/flare/shared", args[1], "flare-config.yml"))
-
-lake_directory <- file.path(config$flare_path, config$lakes_directory, config$lake_name_code)
+$ docker build -t flareforecast/$FLARE_CONTAINER_NAME .
 ```
