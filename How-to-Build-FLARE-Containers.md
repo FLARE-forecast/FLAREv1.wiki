@@ -30,9 +30,9 @@ flare-download-noaa
 Make sure you can [access GitHub with SSH](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/connecting-to-github-with-ssh).
 
 
-# Build Container
+# Build FLARE Image
 
-The easiest way to build a new version of the containers is to modify the latest version, apply the changes, and save it as a new image.
+The easiest way to build a new version of a container image is to modify the latest version, apply the new changes, and save it as a new image using `docker commit`.
 
 ## Build an Image from Scratch
 
