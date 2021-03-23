@@ -450,29 +450,19 @@ This didn't work on Jetstream, and I'm not sure why - it worked on EC2. Using th
 
 ```
 mkdir old-certs
-cp ~/openwhisk/ansible/roles/nginx/files/openwhisk-server-cert.pem old
--udo cp /docker-volumes/etc/letsencrypt/live/js-129-114-104-10.jetstream-cloud.org/fullchain.pem ~/openwhisk/ansible/roles/nginx/files/
-sudo chown ubuntu.ubuntu ~/openwhisk/ansible/roles/nginx/files/fullchain.pem
-sudo cp /docker-volumes/etc/letsencrypt/live/js-129-114-104-10.jetstream-cloud.org/privkey.pem ~/openwhisk/ansible/roles/nginx/files/
-sudo chown ubuntu.ubuntu ~/openwhisk/ansible/roles/nginx/files/privkey.pem
+cp ~/openwhisk/ansible/roles/nginx/files/openwhisk-server-cert.pem old-certs
+cp ~/openwhisk/ansible/roles/nginx/files/openwhisk-server-key.pem old-certs
+sudo chown ubuntu.ubuntu js-129*
+openssl x509 -in js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org.crt -out js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org.cert.pem
+cp js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org.cert.pem ~/openwhisk/ansible/roles/nginx/files/openwhisk-server-cert.pem
+cp js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org.key ~/openwhisk/ansible/roles/nginx/files/openwhisk-server-key.pem
 ```
 
-Update the nginx certificate section on line number 235 & 236 in file ~/openwhisk/ansible/group_vars/all to our certificate name
-
-```
-vi ~/openwhisk/ansible/group_vars/all +235
-#
-# replace these
-#
-cert: "{{ nginx_ssl_server_cert | default('fullchain.pem') }}"
-key: "{{ nginx_ssl_server_key | default('privkey.pem') }}"
-```
 
 ## Restart OpenWhisk
 
 ```
 cd ~/openwhisk/ansible
-ansible-playbook setup.yml
 ansible-playbook openwhisk.yml
 ansible-playbook postdeploy.yml
 ansible-playbook apigateway.yml
@@ -482,91 +472,6 @@ ansible-playbook routemgmt.yml
 ## Check that it all works
 
 From a browser, open: https://js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org
-
-
-# Renew letsencrypt certificate
-
-The letsencrypt certificates have a relatively short lifetime. To regenerate them, we need to take the following actions:
-
-1. kill the OpenWhisk nginx container  
-2. bring up a temporary nginx container that we'll need to accept the letsencrypt challenge
-3. bring up a temporary certbot container to request a renewal
-4. copy the renewed certificates over to the OpenWhisk nginx container
-5. kill the temporary letsencrypt container
-6. restart the OpenWhisk cluster
-
-## Kill OpenWhisk nginx container
-
-```
-docker kill nginx
-docker kill apigateway
-```
-
-## Prepare configuration for temporary nginx container
-
-*NOTE* These steps are needed only *the first time* doing a renewal:
-
-```
-sudo mkdir -p /docker-volumes/data/letsencrypt
-cd /docker/letsencrypt-docker-nginx/src/letsencrypt/
-cp nginx.conf nginx-renewal.conf
-vi nginx-renewal.conf
-#
-# copy this into nginx-renewal.conf, replacing the names appropriately, and save
-#
-server {
-    listen 80;
-    listen [::]:80;
-    server_name js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org www.js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org;
-
-    location ~ /.well-known/acme-challenge {
-        allow all;
-        root /data/letsencrypt;
-    }
-}
-```
-
-## Deploy temporary nginx container
-
-```
-docker run --rm --name letsencrypt-nginx-container-renew -v /docker/letsencrypt-docker-nginx/src/letsencrypt/nginx-renewal.conf:/etc/nginx/conf.d/default.conf -v /docker-volumes/data/letsencrypt:/data/letsencrypt -p 80:80 -d nginx
-```
-
-## Deploy temporary certbot container
-
-The example above is for a dry-run, so you can check that the renewal process works:
-
-```
-docker run --rm -it --name certbot -v "/docker-volumes/etc/letsencrypt:/etc/letsencrypt" -v "/docker-volumes/var/lib/letsencrypt:/var/lib/letsencrypt" -v "/docker-volumes/data/letsencrypt:/data/letsencrypt" -v "/docker-volumes/var/log/letsencrypt:/var/log/letsencrypt" certbot/certbot renew --webroot -w /data/letsencrypt --dry-run
-```
-
-To do the actual renewal, remove the --dry-run option
-
-## Copy certificate and private key
-
-```
-sudo cp /docker-volumes/etc/letsencrypt/live/js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org/fullchain.pem ~/openwhisk/ansible/roles/nginx/files/fullchain.pem
-sudo chown ubuntu.ubuntu ~/openwhisk/ansible/roles/nginx/files/fullchain.pem
-sudo cp /docker-volumes/etc/letsencrypt/live/js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org/privkey.pem ~/openwhisk/ansible/roles/nginx/files/privkey.pem
-sudo chown ubuntu.ubuntu ~/openwhisk/ansible/roles/nginx/files/privkey.pem
-```
-
-## Kill temporary nginx container
-
-```
-docker kill letsencrypt-nginx-container-renew
-```
-
-## Restart OpenWhisk
-
-```
-cd ~/openwhisk/ansible
-ansible-playbook setup.yml
-ansible-playbook openwhisk.yml
-ansible-playbook postdeploy.yml
-ansible-playbook apigateway.yml
-ansible-playbook routemgmt.yml
-```
 
 
 # Configure GitHub to issue Webhook/API calls
