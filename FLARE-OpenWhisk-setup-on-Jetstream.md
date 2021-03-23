@@ -1,31 +1,28 @@
 # Overview
 
-This document describes how to deploy an OpenWhisk setup on Jetstream from scratch. This setup serves as a starting point, with one node hosting the OpenWhisk controller and invoker, and another node hosting CouchDB and a git server. It follows the documentation for deployment of OpenWhisk using ansible.
+This document describes how to deploy an OpenWhisk setup on Jetstream from scratch. This setup is the simplest possible OpenWhisk "local" deployment - with one node (m1.medium, or larger) hosting the entire cluster, and using Jetstream S3 storage for data. The instructions follow the documentation for deployment of OpenWhisk using ansible in Ubuntu 18.04. Future documentation will consider a multi-node deployment.
 
-The two nodes are setup as follows:
+The cluster is setup as follows:
 
-## Front-end
-m1.medium instance, with 70GB volume, a floating public IP address and a security group that allows incoming ssh (port 22 for management), icmp (for pings), http and https (ports 80 and 443, for the OpenWhisk event API). 
-
-Terminology:  
-host name: flare-frontend  
-Public IP address: PubIP  
-Private IP address: PrivateIP_frontend  
-
-## Storage
-m1.small instance, with 50GB volume, a private IP address and default security group
+* m1.medium instance
+* 100GB volume
+* a floating public IP address
+* a security group that allows incoming ssh (port 22 for management), icmp (for ping), http and https (ports 80 and 443, for the OpenWhisk event API). 
 
 Terminology:  
-host name: flare-storage  
-Private IP address: PrivateIP_storage  
+
+* host name: flare-frontend  
+* Public IP address: PubIP  
+* Private IP address: PrivateIP_frontend  
 
 Private network/subnet on Jetstream:  
-Network: flarenet  
-Associated subnet: flaresubnet  
-Subnet: 10.1.1.0/24  
-Gateway: 10.1.1.1  
 
-# Obtain Jetstream API Access
+* Network: flarenet  
+* Associated subnet: flaresubnet  
+* Subnet: 10.1.1.0/24  
+* Gateway: 10.1.1.1  
+
+# Before getting started: obtain Jetstream API Access
 
 [Contact XSEDE to request access to Jetstream API, following the guidelines](https://iujetstream.atlassian.net/wiki/spaces/JWT/pages/39682057/Using+the+Jetstream+API)
 
@@ -36,7 +33,7 @@ Gateway: 10.1.1.1
 To avoid repeating documentation, [refer to this page and follow the steps there to create a network, security group, and instance using the Horizon GUI. Before you start the steps in the document below to deploy an instance for your cluster front-end, make note of the following:](https://iujetstream.atlassian.net/wiki/spaces/JWT/pages/44826638/Using+the+OpenStack+Horizon+GUI+Interface). 
 
 * When launching an instance, select Ubuntu 18.04 from the list of JS-API-Featured
-* Select the m1.small flavor, and give it a 70GB volume
+* Select the m1.medium flavor, and give it a 100GB volume
 * Leave the default settings (create new volume: YES; delete volume on instance delete: NO)
 * Name this instance “flare-frontend”
 * As part of the process, you need to create a network. Call it “flarenet”. You may use the default 10.1.1.0/24 subnet (call it “flaresubnet”) with 10.1.1.1 as gateway address. 
@@ -48,24 +45,12 @@ If all goes well, at the end of the process you should be able to ssh into your 
 
 ssh -i your_private_key ubuntu@Pub_IP
 
-# Deploy flare-storage instance (using Horizon GUI)
+You should be able to see the status of the instance in the Horizon GUI under Project->Compute->Instances
 
-Now you will deploy another instance that will serve as a storage node, hosting CouchDB and Git. This instance does *not* use a public IP address. 
+Check and take note of the two IP addresses you see - you will need them later:
 
-Follow steps similar to the ones you used for the front-end, except:
-
-* Give it a volume of 50GB in size
-* Add the “flarenet”/“flaresubnet” network you created earlier, but *do not* assign a floating IP
-* Leave the default security group
-* Name this instance  “flare-storage”
-
-Once the instance is deployed, you should be able to see both flare-frontend and flare-storage in the Horizon GUI under Project->Compute->Instances
-
-Check and take note of the three IP addresses you see - you will need them later:
-
-* PrivateIP_Frontend (a private address, looks like 10.1.1.xx) bound to flare-frontend
-* PubIP (a public address, looks like e.g. 129.114.xx.yy) also bound to flare-frontend
-* PrivateIP_Storage (it also looks like 10.1.1.xx), bound to flare-storage. You will not be able to ssh to this node from the public Internet, but you can ssh into flare-storage from flare-frontend
+* PrivateIP_Frontend (a private address, looks like 10.1.1.xx) 
+* PubIP (a public address, looks like e.g. 129.114.xx.yy) 
 
 # Initial configuration of flare-frontend (using terminal+ssh)
 
@@ -74,75 +59,33 @@ ssh into the front-end from your computer, and install dependences including Doc
 ```
 ssh -i your_private_key ubuntu@Pub_IP
 sudo apt-get update
-sudo apt-get upgrade
-sudo apt-get install curl git python-pip python-setuptools build-essential libssl-dev libffi-dev python-dev software-properties-common
+sudo apt-get upgrade -y
+sudo apt-get install curl git python-pip python-setuptools build-essential libssl-dev libffi-dev python-dev software-properties-common -y
 sudo pip install ansible==2.5.2
 sudo pip install jinja2==2.9.6
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 sudo add-apt-repository  "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
 sudo apt update
-sudo apt-get install docker-ce docker-ce-cli containerd.io
+sudo apt-get install docker-ce docker-ce-cli containerd.io -y
 sudo groupadd -f docker
 sudo usermod -a -G docker $USER
 ```
 
-Logout from flare-frontend, and upload the ssh private key you configured in the previous step to flare-frontend using sftp:
+Logout from flare-frontend, and log back in, so the Docker group addition takes effect. Sanity check that Docker is running:
 
 ```
-sftp -i your_private_key ubuntu@Pub_IP
-sftp> cd .ssh
-sftp> put your_private_key 
-sftp> quit
-```
-
-Log back in to the flare-frontend and rename/chmod the key you just uploaded so you can ssh into flare-storage without password:
-
-```
+exit
 ssh -i your_private_key ubuntu@Pub_IP
-cd .ssh
-mv your_private_key id_rsa
-chmod 600 id_rsa
-```
-
-## Sanity check:
-
-Check that docker is running with 
-
-```
 docker ps
 ```
 
 The command should work (but should not see no containers running yet)
 
-Check that you can log in to flare-storage, from flare-frontend, without a password:
+# Setup CouchDB 
 
-```
-ssh PrivateIP_Storage
-```
+Here we will install CouchDB on the host. It can also be installed as a Docker container, but we’ll stick to a host install.
 
-# Initial configuration of flare-storage for ssh access (using terminal+ssh)
-
-** make sure you are logged in via ssh into flare-storage
-
-Update and install dependences and Docker:
-
-```
-sudo apt-get update
-sudo apt-get upgrade
-sudo apt-get install curl git python-pip python-setuptools build-essential libssl-dev libffi-dev python-dev software-properties-common
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-sudo add-apt-repository  "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
-sudo apt update
-sudo apt-get install docker-ce docker-ce-cli containerd.io
-sudo groupadd -f docker
-sudo usermod -a -G docker $USER
-```
-
-# CouchDB configuration of flare-storage for ssh access (using terminal+ssh)
-
-Here we will install CouchDB on flare-storage. It can also be installed as a Docker container, but we’ll stick to a host install.
-
-In a terminal in flare-storage:
+In a terminal in flare-frontend:
 
 ```
 sudo apt-get install -y apt-transport-https gnupg ca-certificates
@@ -156,26 +99,21 @@ A text screen will pop up:
 
 * Click Ok
 * Then select Standalone, Ok
-* Then enter your PrivateIP_Storage private address (it will look like 10.1.1.xx, as per above) as the interface to bind
+* Then enter your PrivateIP_frontend private address (it will look like 10.1.1.xx, as per above) as the interface to bind
 * Click Ok
 * Enter a strong password for your CouchDB admin. **Don't use special characters, though, as it can create problems with command-line arguments later on.** We’ll call this CouchDB_pwd in the rest of the document
 
-## Start CouchDB:
-
-```
-sudo service couchdb start
-```
 
 ## Sanity check that CouchDB is listening:
 
 ```
-curl PrivateIP_Storage:5984/_node/_local/_config/ -u admin
+curl PrivateIP_frontend:5984/_node/_local/_config/ -u admin
 ```
 
 ## Set the reduce_limit as per OpenWhisk recommendation:
 
 ```
-curl -X PUT http://PrivateIP_Storage:5984/_node/_local/_config/query_server_config/reduce_limit -d '"false"' -u admin
+curl -X PUT http://PrivateIP_frontend:5984/_node/_local/_config/query_server_config/reduce_limit -d '"false"' -u admin
 ```
 
 ## Restart CouchDB:
@@ -201,8 +139,6 @@ You should see an output like:
 
 # Install OpenWhisk on flare-frontend (using terminal+ssh):
 
-**Make sure you are logged in to flare-frontend (not flare-storage)**
-
 Clone the OpenWhisk repository and perform initial setup, using the provided setup script:
 
 ```
@@ -212,57 +148,50 @@ cd openwhisk
 cd tools/ubuntu-setup && ./all.sh
 ```
 
-Configure OpenWhisk to use the CouchDB instance you just set up - make sure to replace StorageIP and CouchDB_pwd appropriately:
+Configure OpenWhisk to use the CouchDB instance you just set up - make sure to replace PrivateIP_fronend and CouchDB_pwd appropriately:
 
 ```
 cd ~/openwhisk/ansible
 export OW_DB=CouchDB
 export OW_DB_PROTOCOL=http
-export OW_DB_HOST=PrivateIP_Storage
+export OW_DB_HOST=PrivateIP_frontend
 export OW_DB_PORT=5984
 export OW_DB_USERNAME=admin
 export OW_DB_PASSWORD=CouchDB_pwd
 ```
 
-## Configure ansible with the private IP address of flare-frontend
-
-By default, ansible uses the 172.17.0.1 Docker interface address. Let’s change that to PrivateIP_Frontend instead, as we will eventually add more invoker nodes in the private network
-
-```
-cd ~/openwhisk/ansible
-vi environments/local/hosts.j2.ini
-```
-
-Replace *all* instances of 172.17.0.1 with your PrivateIP_Frontend  (again, it looks like 10.1.1.xx), and save
-
 ## Perform initial ansible setup:
 
+The OpenWhisk git repo as of 03/23/2021 has a syntax error in a file used by ansible - you'll need to fix that manually. The file name is ~/openwhisk/ansible/group_vars/all - you need to look for a line with "default(1 second)", and remove the "second" string so it looks like: "default(1)"
+
 ```
 cd ~/openwhisk/ansible
+vi group_vars/all
 ansible-playbook setup.yml
 ```
 
 Check that the file db_local.ini is populated with the variables for CouchDB as configured above - in particular, double-check the password is correct:
 
+```
 cat db_local.ini
 [db_creds]
 db_provider=CouchDB
 db_username=admin
 db_password=CouchDB_pwd
 db_protocol=http
-db_host=PrivateIP_Storage
+db_host=PrivateIP_frontend
 db_port=5984
-
+```
 
 ## Change the maximum run time and memory of containers 
 
 FLARE containers can run for longer than the default of 5 minutes. Let's set a generous timeout:
 
 ```
-vi ~/openwhisk/common/scala/src/main/resources/application.conf +394
+vi ~/openwhisk/common/scala/src/main/resources/application.conf
 ```
 
-scroll down and change the time-limit max to 500 m (should be line 432) and max memory to 4GB, and save:
+scroll down and change the time-limit max to 500 m (should be around line 435) and max memory to 4GB, and save:
 
 ```
     time-limit {
