@@ -124,10 +124,10 @@ sudo service couchdb restart
 
 ## Sanity check 
 
-Check that you can access the database by issuing, from flare-frontend (not flare-storage):
+Check that you can access the database by issuing, from flare-frontend:
 
 ```
-curl PrivateIP_Storage:5984
+curl PrivateIP_frontend:5984
 ```
 
 You should see an output like:
@@ -272,21 +272,16 @@ ea7f490a7f77        wurstmeister/kafka:2.12-2.3.1         "start-kafka.sh"      
 
 # Install wsk OpenWhisk command-line interface (CLI)
 
-Still on flare-frontend:
+[Download the wsk CLI amd64 binary from the releases repository](https://github.com/apache/openwhisk-cli/releases), then copy it to /usr/local/bin and set properties to use the cluster:
+
 
 ```
 cd 
-git clone https://github.com/apache/openwhisk-cli.git
-cd openwhisk-cli
-./gradlew compile -PbuildPlatforms=linux-386
-```
-
-Copy the ask binary to /usr/local/bin and set variables to use it:
-
-```
-sudo cp ~/openwhisk-cli/build/linux-386/wsk /usr/local/bin/wsk
-cp ~/openwhisk-cli/build/linux-386/wsk ~/openwhisk/bin/wsk
-wsk property set --apihost PrivateIP_Frontend
+wget https://github.com/apache/openwhisk-cli/releases/download/latest/OpenWhisk_CLI-latest-linux-amd64.tgz
+tar -xzf OpenWhisk_CLI-latest-linux-amd64.tgz
+chmod +x wsk
+sudo cp wsk /usr/local/bin
+wsk property set --apihost PrivateIP_frontend
 wsk property set --auth `cat ~/openwhisk/ansible/files/auth.guest`
 ```
 
@@ -340,48 +335,6 @@ And you can delete the default guest account:
 ```
 
 
-# Deploy Gitlab container on flare-storage
-
-Create a directory to store gitlab data on flare-storage, and deploy the container. **Note: this maps port 2289 to the ssh port 22 for this container, to avoid conflict with the host's port 22:
-
-```bash
-cd
-mkdir gitlab
-export GITLAB_HOME=/home/ubuntu/gitlab
-docker run --detach \
-  --hostname gitlab.flare \
-  --publish 443:443 --publish 80:80 --publish 2289:22 \
-  --name gitlab \
-  --restart always \
-  --volume $GITLAB_HOME/config:/etc/gitlab \
-  --volume $GITLAB_HOME/logs:/var/log/gitlab \
-  --volume $GITLAB_HOME/data:/var/opt/gitlab \
-  gitlab/gitlab-ee:latest
-```
-
-Log in to the gitlab container and configure ssh port:
-
-```bash
-docker exec -it gitlab /bin/bash
-# edit this configuration file
-vi /etc/gitlab/gitlab.rb +593
-# uncomment and set port to 2289, save the file
-gitlab_rails['gitlab_shell_ssh_port'] = 2289
-# reconfigure gitlab
-gitlab-ctl reconfigure
-# exit the container
-exit
-```
-
-Now go back to your client computer and set up an SSH tunnel from a local port 9999 to the GitLab container's port 80 on flare-storage, so you can connect to the GitLab web interface from your browser:
-
-```bash
-ssh -i your_private_key -L:9999:PrivateIP_Storage:80 ubuntu@PubIP
-```
-
-Open your browser to localhost:9999 and you will see a GitLab web page requesting you set a password for the gitlab "root" username.
-
-Select a strong password for your GitLab server's root user. Make sure you can log in back using the Web interface.
 
 # Install the OpenWhisk alarm package
 
