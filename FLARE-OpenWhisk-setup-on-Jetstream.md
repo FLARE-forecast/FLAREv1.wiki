@@ -403,18 +403,7 @@ Now we will configure SSL for the public API endpoint, so that our OpenWhisk clu
 
 ## Roadmap
 
-We'll use letsencrypt to get a free certificate. letsencrypt requires that a web server successfully responds to a challenge in order to issue a short-term certificate; this is a little tricky, as the OpenWhisk nginx server is not configured to do that. The instructions below do this by temporarily bringing down OpenWhisk, then [run the "step" CLI tool to use the ACME protocol to grab a certificate from letsencrypt](https://smallstep.com/docs/step-cli/basic-crypto-operations#get-a-tls-certificate-from-lets-encrypt).
-
-## Install step CLI
-
-Download and install the Debian package from [the latest release](https://github.com/smallstep/cli/releases/latest)
-
-```
-cd
-wget https://github.com/smallstep/cli/releases/download/v0.15.13/step-cli_0.15.13_amd64.deb
-sudo dpkg -i step-cli_0.15.13_amd64.deb
-```
-
+We'll use letsencrypt to get a free certificate. letsencrypt requires that a web server successfully responds to a challenge in order to issue a short-term certificate; this is a little tricky, as the OpenWhisk nginx server is not configured to do that. The instructions below do this by temporarily bringing down OpenWhisk, then run the certbot CLI tool to use the ACME protocol to grab a certificate from letsencrypt.
 
 ## Temporarily turn off nginx to request certificate
 
@@ -425,7 +414,18 @@ docker kill nginx
 docker kill apigateway
 ```
 
-## Grab certificate from letsencrypt using step CLI
+## Install certbot from snap
+
+
+```
+cd
+mkdir certbot
+cd certbot
+sudo snap install --classic certbot
+sudo ln -s /snap/bin/certbot /usr/bin/certbot
+```
+
+## Grab certificate from letsencrypt using certbot
 
 Note: for this, you will need to find out the domain name that is mapped to your flare-frontend's PubIP. You can find this out by running: 
 
@@ -436,26 +436,23 @@ nslookup PubIP
 It should look like this (replacing XXX, YYY, ZZZ, WWW with numbers which match the PubIP address) js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org
 
 ```
-mkdir letsencrypt-certs
-cd letsencrypt-certs
-sudo step ca certificate js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org.crt js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org.key \
-    --acme https://acme-v02.api.letsencrypt.org/directory
+cd ~/certbot
+sudo certbot certonly --standalone
 ```
-
-This didn't work on Jetstream, and I'm not sure why - it worked on EC2. Using the staging server endpoint it did - https://acme-staging-v02.api.letsencrypt.org/directory
 
 
 ## Copy certificate/key and save old nginx configuration
 
 
 ```
+cd ~/certbot
 mkdir old-certs
 cp ~/openwhisk/ansible/roles/nginx/files/openwhisk-server-cert.pem old-certs
 cp ~/openwhisk/ansible/roles/nginx/files/openwhisk-server-key.pem old-certs
-sudo chown ubuntu.ubuntu js-129*
-openssl x509 -in js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org.crt -out js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org.cert.pem
-cp js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org.cert.pem ~/openwhisk/ansible/roles/nginx/files/openwhisk-server-cert.pem
-cp js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org.key ~/openwhisk/ansible/roles/nginx/files/openwhisk-server-key.pem
+sudo bash
+# cp /etc/letsencrypt/live/js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org/fullchain.pem ~/openwhisk/ansible/roles/nginx/files/openwhisk-server-cert.pem
+# cp /etc/letsencrypt/live/js-XXX-YYY-ZZZ-WWW.jetstream-cloud.org/privkey.pem ~/openwhisk/ansible/roles/nginx/files/openwhisk-server-key.pem
+# chown ubuntu.ubuntu ~/openwhisk/ansible/roles/nginx/files/openwhisk-*.pem
 ```
 
 
