@@ -117,7 +117,7 @@ To invoke the action, you can either invoke by passing a json file or passing al
 $ wsk action invoke $FLARE_CONTAINER_NAME -P payload.json
 ```
 
-**wsk Cheat sheet**
+**wsk Cheatsheet**
 ```sh
 # invoke action with payload file
 $ wsk action invoke $FLARE_CONTAINER_NAME -P payload.json
