@@ -87,9 +87,9 @@ $ cd FLARE_DEBUG_NODEJS/functions/$FLARE_CONTAINER_NAME
 $ docker build -t <dockerhub-name>/openwhisk-$FLARE_CONTAINER_NAME .
 $ docker push <dockerhub-name>/openwhisk-$FLARE_CONTAINER_NAME
 ### if the openwhisk action is not created before, '-t' is timeout flag
-$ wsk -i action create $FLARE_CONTAINER_NAME --docker <dockerhub-name>/openwhisk-$FLARE_CONTAINER_NAME -t 18000000
+$ wsk action create $FLARE_CONTAINER_NAME --docker <dockerhub-name>/openwhisk-$FLARE_CONTAINER_NAME -t 18000000
 ### if the openwhisk action is already existed
-$ wsk -i action update $FLARE_CONTAINER_NAME --docker <dockerhub-name>/openwhisk-$FLARE_CONTAINER_NAME -t 18000000
+$ wsk action update $FLARE_CONTAINER_NAME --docker <dockerhub-name>/openwhisk-$FLARE_CONTAINER_NAME -t 18000000
 ```
 
 **Invocation and Payload**
@@ -100,18 +100,38 @@ The payload.json should contain all the parameters we need to pass while invokin
 ```json
 {
     "type": "payload",
+    "FLARE_VERSION": "21.01.2", 
+    "container_name": "flare-download-observations",
     "lake": "fcre",
-    "gitlab_server": "XXX.XXX.XXX.XXX",
-    "username": "acis",
-    "container_name": "flare-download-noaa",
+    "s3_endpoint": "xxx",
+    "s3_access_key": "xxx",
+    "s3_secret_key": "xxx",
+    "openwhisk_apihost": "xxx",
+    "openwhisk_auth": "xxx",
     "ssh_key": ["-----BEGIN RSA PRIVATE KEY-----", "...", "-----END RSA PRIVATE KEY-----"]
 }
 ```
 
 To invoke the action, you can either invoke by passing a json file or passing all parameters one by one.
 ```sh
-$ wsk -i action invoke $FLARE_CONTAINER_NAME -P payload.json
+$ wsk action invoke $FLARE_CONTAINER_NAME -P payload.json
 ```
+
+**wsk Cheat sheet**
+```sh
+# invoke action with payload file
+$ wsk action invoke $FLARE_CONTAINER_NAME -P payload.json
+# After invocation, open another terminal to monitor whether the action finishes
+$ wsk activation poll
+# Access the activation log
+$ wsk activation get [activation id]
+$ wsk activation result [activation id]
+# update an action with different memory limit or timeout limit setting 
+$ wsk action update $FLARE_CONTAINER_NAME -t [time in ms] -m [memory in MB]
+# create an action based on dockerhub  image
+$ wsk action create $FLARE_CONTAINER_NAME --docker <dockerhub-name>/openwhisk-$FLARE_CONTAINER_NAME
+```
+
 
 ## Developing Functions about Flare Containers in openwhisk
 
