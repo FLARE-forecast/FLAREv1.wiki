@@ -1,6 +1,6 @@
 This article is about how to develop a “compound trigger” container that handles receiving multiple triggers (e.g. from git webhooks, or alarms), waiting for all to arrive, and push a file to fire a trigger when all arrive. If you have not installed alarm package, visit this tutorial: https://github.com/FLARE-forecast/FLARE/wiki/Install-alarm-package-in-Openwhisk. 
 
-!["Wait multiple triggers" action](https://github.com/Jyuqi/FLARE_DEBUG_NODEJS/blob/master/functions/wait_triggers/wait_multiple_triggers.png)
+!["Wait multiple triggers" action](https://github.com/Jyuqi/FLARE_DEBUG_NODEJS/blob/master/images/wait_multiple_triggers.png)
 
 The "Wait multiple triggers" action also interact with our gitlab server. Once it receives a trigger, it will update the "state.json" file in the gitlab server. For example, if the action is fired by a alarm trigger, it will update the "alarm" field from false to true. 
 
