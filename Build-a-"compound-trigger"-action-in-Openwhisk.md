@@ -24,7 +24,7 @@ wsk rule create compound-trigger-rule1 flare-noaa-ready-fcre compound-trigger
 wsk rule create compound-trigger-rule2 flare-observations-ready-fcre compound-trigger
 ```
 
-## Step 3: Ready to work!
+## payload configuration
 
 The compound-trigger also uses flare-config.yml to get infomation for next trigger name and payload.
 ```yaml
