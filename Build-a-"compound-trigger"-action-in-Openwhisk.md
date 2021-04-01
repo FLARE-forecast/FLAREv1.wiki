@@ -1,6 +1,6 @@
 This article is about how to develop a “compound trigger” action in openwhisk that only fires the next trigger when all the previous triggers arrives  (e.g. from git webhooks, or alarms).
 
-!["Compound-trigger" action](https://docs.google.com/drawings/d/1vuVv8oTUOf1VD017zIsQ6Jdoys8al-Zy_55RJZvDK2Y/edit)
+["Compound-trigger" action](https://docs.google.com/drawings/d/1vuVv8oTUOf1VD017zIsQ6Jdoys8al-Zy_55RJZvDK2Y/edit)
 
 The "compound trigger" action also interact with our storage server(e.g. mc ls flare/fcre/compound-trigger). Once it receives a trigger, it will update the "state.json" file in the storage server. For example, if the action is fired by a alarm trigger, it will update the "alarm" field from false to true. 
 
@@ -56,7 +56,7 @@ The payload.json is exactly same with payload field above.
 
 ```json
 {
-    "type": "noaa",  // or "observations"
+    "type": "noaa/observations",
     "container_name": "compound-trigger",
     "lake": "fcre",
     "s3_endpoint": "xxx",
