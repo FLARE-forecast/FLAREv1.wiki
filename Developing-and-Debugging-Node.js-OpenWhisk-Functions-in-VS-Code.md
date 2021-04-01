@@ -144,23 +144,29 @@ storage through scp commands. You can refer to https://github.com/FLARE-forecast
 
 **wsk trigger deployment after creating all the actions**
 ```sh
+# create an every-3-hour alarm trigger
+wsk trigger create flare-download-noaa-alarm-fcre --feed /whisk.system/alarms/alarm -p cron "0 */3 * * * " -p trigger_payload -p '{"FLARE_VERSION":"21.01.2", "container_name":"flare-download-noaa", "lake":"fcre", "s3_endpoint": "xxx", "s3_access_key":"xxx", "s3_secret_key":"xxx", "openwhisk_apihost": "xxx", "openwhisk_auth":"xxx", "ssh_key":["-----BEGIN RSA PRIVATE KEY-----",..., "-----END RSA PRIVATE KEY-----"]}'
+wsk rule create flare-download-noaa-rule flare-download-noaa-alarm-fcre flare-download-noaa
+
 wsk trigger create flare-download-noaa-ready-fcre
-wsk rule create flare-download-noaa-rule flare-download-noaa-ready-fcre flare-process-noaa
+wsk rule create flare-process-noaa-rule flare-download-noaa-ready-fcre flare-process-noaa
+
+# flare-data-repo-push-fcre should be a webhook
+wsk rule create flare-download-observations-rule flare-data-repo-push-fcre flare-download-observations
 
 wsk trigger create flare-download-observations-ready-fcre
 wsk rule create flare-process-observations-rule flare-download-observations-ready-fcre flare-process-observations
+
+wsk trigger create flare-noaa-ready-fcre
+wsk trigger create flare-observations-ready-fcre
+wsk rule create compound-trigger-rule1 flare-noaa-ready-fcre compound-trigger
+wsk rule create compound-trigger-rule2 flare-observations-ready-fcre compound-trigger
 
 wsk trigger create flare-drivers-ready-fcre
 wsk rule create flare-generate-forecast-rule flare-drivers-ready-fcre flare-generate-forecast
 
 wsk trigger create flare-forecast-ready-fcre
 wsk rule create flare-visualize-rule flare-forecast-ready-fcre flare-visualize
-
-# flare-data-repo-push-fcre should be a webhook
-wsk rule create flare-download-observations-rule flare-data-repo-push-fcre flare-download-observations
-
-wsk rule create compound-trigger-rule1 flare-noaa-ready-fcre compound-trigger
-wsk rule create compound-trigger-rule2 flare-observations-ready-fcre compound-trigger
 ```
 
 The information about next trigger should be included at the end of flare-config.yml, which is stored at the remote storage 
