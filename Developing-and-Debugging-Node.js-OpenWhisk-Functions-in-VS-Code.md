@@ -99,7 +99,6 @@ The payload.json should contain all the parameters we need to pass while invokin
 
 ```json
 {
-    "type": "payload",
     "FLARE_VERSION": "21.01.2", 
     "container_name": "flare-download-observations",
     "lake": "fcre",
@@ -169,7 +168,7 @@ wsk trigger create flare-forecast-ready-fcre
 wsk rule create flare-visualize-rule flare-forecast-ready-fcre flare-visualize
 ```
 
-The information about next trigger should be included at the end of flare-config.yml, which is stored at the remote storage 
+The information about next trigger and which directories to pull(container-dependencies) should be included at the end of flare-config.yml, which is stored at the remote storage. 
 ```yaml
 ## Openwhisk Settings
 openwhisk:
@@ -177,6 +176,6 @@ openwhisk:
   container-dependencies: "flare-download-noaa"
   next-trigger:
     name: flare-download-data-ready-fcre
-    payload: 
+    payload: '{"FLARE_VERSION":"21.01.2", "container_name":"flare-download-noaa", "lake":"fcre", "s3_endpoint": "xxx", "s3_access_key":"xxx", "s3_secret_key":"xxx", "openwhisk_apihost": "xxx", "openwhisk_auth":"xxx", "ssh_key":["-----BEGIN RSA PRIVATE KEY-----",..., "-----END RSA PRIVATE KEY-----"]}'
 ```
 
