@@ -126,7 +126,7 @@ $ wsk activation poll
 # Access the activation log
 $ wsk activation get [activation id]
 $ wsk activation result [activation id]
-# update an action with different memory limit or timeout limit setting 
+# update an action with different memory limit or timeout limit setting, flare-process-observations requires 2G memory and flare-generate-forecast requires 512M memory
 $ wsk action update $FLARE_CONTAINER_NAME -t [time in ms] -m [memory in MB]
 # create an action based on dockerhub  image
 $ wsk action create $FLARE_CONTAINER_NAME --docker <dockerhub-name>/openwhisk-$FLARE_CONTAINER_NAME
