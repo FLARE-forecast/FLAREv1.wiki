@@ -1,68 +1,69 @@
-This article is about how to develop a “compound trigger” container that handles receiving multiple triggers (e.g. from git webhooks, or alarms), waiting for all to arrive, and push a file to fire a trigger when all arrive. If you have not installed alarm package, visit this tutorial: https://github.com/FLARE-forecast/FLARE/wiki/Install-alarm-package-in-Openwhisk. 
+This article is about how to develop a “compound trigger” action in openwhisk that only fires the next trigger when all the previous triggers arrives  (e.g. from git webhooks, or alarms).
 
-!["Wait multiple triggers" action](https://github.com/Jyuqi/FLARE_DEBUG_NODEJS/blob/master/images/wait_multiple_triggers.png)
+!["Compound-trigger" action](https://docs.google.com/drawings/d/1vuVv8oTUOf1VD017zIsQ6Jdoys8al-Zy_55RJZvDK2Y/edit)
 
-The "Wait multiple triggers" action also interact with our gitlab server. Once it receives a trigger, it will update the "state.json" file in the gitlab server. For example, if the action is fired by a alarm trigger, it will update the "alarm" field from false to true. 
+The "compound trigger" action also interact with our storage server(e.g. mc ls flare/fcre/compound-trigger). Once it receives a trigger, it will update the "state.json" file in the storage server. For example, if the action is fired by a alarm trigger, it will update the "alarm" field from false to true. 
 
-## Step 1: Build the wait_triggers container using the source code below and create the corresponding action. 
+## Step 1: Build the compound-trigger image using the source code below and create the corresponding action. 
 
-Source code: https://github.com/Jyuqi/FLARE_DEBUG_NODEJS/tree/master/functions/wait_triggers.
-To build the `wait_trigger` image, you need to build the `flare-download-noaa` image first: https://github.com/FLARE-forecast/FLARE-containers/tree/flare-download-noaa. Also, go through this article and now you have the `pushtest` action prepared: https://github.com/FLARE-forecast/FLARE/wiki/Openwhisk-invoke-FLARE-container.
+Source code: https://github.com/Jyuqi/FLARE_DEBUG_NODEJS/tree/master/functions/compound-trigger.
 
 ```sh
-$ docker build -t [dockerhub_username]/wait_triggers .
-$ docker push [dockerhub_username]/wait_triggers
-$ wsk -i action create wait_triggers --docker [dockerhub_username]/wait_triggers
+$ docker build -t [dockerhub_username]/compound-trigger .
+$ docker push [dockerhub_username]/compound-trigger
+$ wsk action create compound-trigger --docker [dockerhub_username]/compound-trigger
 ```
 
-## Step 2: Combine `pushtest` action and `wait_triggers` action as a action sequence. 
-
-When it collects all the triggers needed and the output for the next action, it will return success so the next action -- wait_triggers can be invoked. Otherwise it will return error and block the next action. The payload for the wait_triggers is stored in the "output" field.
+## Step 2: Combine flare-noaa-ready-[lake] and flare-observations-ready-[lake] triggers and compound-trigger action as two rules. 
+When either of  flare-noaa-ready-[lake] and flare-observations-ready-[lake] triggers is fired, the compound-trigger action would be invoked. The action updates state.json in storage server(e.g. mc cat flare/fcre/compound-trigger/state.json). If the action is invoked by flare-noaa-ready-[lake], it updates "noaa" field to "true"; If the action is invoked by flare-observations-ready-[lake], it updates "observations" field to "true". When two fields all turn to "true", it fires another trigger flare-drivers-ready-[lake], save the old state.json to state_{timestamp}.json and reinitiate a state.json with all fileds "false." Otherwise it will return developer error and block the next trigger from being fired. 
 
 ```sh
-$ wsk -i action create mySequence --sequence wait_triggers,pushtest
+wsk trigger create flare-noaa-ready-fcre
+wsk trigger create flare-observations-ready-fcre
+wsk rule create compound-trigger-rule1 flare-noaa-ready-fcre compound-trigger
+wsk rule create compound-trigger-rule2 flare-observations-ready-fcre compound-trigger
 ```
 
 ## Step 3: Ready to work!
 
-The payload.json file format for pushtest should be as below. It's consistent with this article: https://github.com/FLARE-forecast/FLARE/wiki/Openwhisk-invoke-FLARE-container. 
+The compound-trigger also uses flare-config.yml to get infomation for next trigger name and payload.
+```yaml
+## Openwhisk Settings
+openwhisk:
+  days-look-back: 1
+  container-dependencies: ""
+  next-trigger:
+    name: flare-drivers-ready-fcre
+    payload: '{"FLARE_VERSION":"21.01.2", "container_name":"flare-generate-forecast", "lake":"fcre", "s3_endpoint": "xxx", "s3_access_key":"xxx", "s3_secret_key":"xxx", "openwhisk_apihost": "xxx", "openwhisk_auth":"xxx", "ssh_key":["-----BEGIN RSA PRIVATE KEY-----",..., "-----END RSA PRIVATE KEY-----"]}'
+```
+
+The payload for compound-trigger is stored in flare-config.yml of flare-process-observations and flare-process-noaa. Remember to include type field with value "noaa" or "observations". For example,
+```yaml
+## Openwhisk Settings
+openwhisk:
+  days-look-back: 0
+  container-dependencies: "flare-download-observations"
+  next-trigger:
+    name: flare-observations-ready-fcre
+    payload: '{"type":"observations", "FLARE_VERSION":"21.01.2", "container_name":"compound-trigger", "lake":"fcre", "s3_endpoint": "xxx", "s3_access_key":"xxx", "s3_secret_key":"xxx", "openwhisk_apihost": "xxx", "openwhisk_auth":"xxx", "ssh_key":["-----BEGIN RSA PRIVATE KEY-----",..., "-----END RSA PRIVATE KEY-----"]}'
+```
+
+To test compound-trigger as an action only,
+```sh
+$ wsk action invoke compound-trigger -P payload.json
+```
+The payload.json is exactly same with payload field above.
 
 ```json
 {
-    "type": "payload",
+    "type": "noaa",  // or "observations"
+    "container_name": "compound-trigger",
     "lake": "fcre",
-    "gitlab_server": "[ip address of cibr-flare3]",
-    "gitlab_port": "2289",
-    "username": "acis",
-    "lake_name": "fcre",
-    "container_name": "flare-download-noaa",
-    "ssh_key": ["-----BEGIN RSA PRIVATE KEY-----", "MIIJJwIBAAKCAgEAwUcArjhUsg5IgN0lKUgaSB2yomKJjhTLupTj+aPpttC2ILsP", "...", "-----END RSA PRIVATE KEY-----"]
+    "s3_endpoint": "xxx",
+    "s3_access_key": "xxx",
+    "s3_secret_key": "xxx",
+    "openwhisk_apihost": "xxx",
+    "openwhisk_auth": "xxx",
+    "ssh_key": ["-----BEGIN RSA PRIVATE KEY-----", "...", "-----END RSA PRIVATE KEY-----"
 }
-
-```
-To send payload for pushtest,
-```sh
-$ wsk -i action invoke mySequence --param-file payload.json
-```
-
-The alarm_payload.json file format for alarm trigger (or the webhook_payload.json file format) should be as below. Remember to include trigger_payload in the header and modify the type field because we use a trigger to invoke action instead of invoking directly.
-
-```json
-{
-    "trigger_payload":{
-        "type": "alarm/webhook",
-        "lake": "fcre",
-        "gitlab_server": "[ip address of cibr-flare3]",
-        "gitlab_port": "2289",
-        "username": "acis",
-        "lake_name": "fcre",
-        "container_name": "triggers_state",
-        "ssh_key": ["-----BEGIN RSA PRIVATE KEY-----", "MIIEowIBAAKCAQEA0aUvWehr4Dv/4doqdXaG7XbNBFkCjzr5C2LJetphon1mPUJK", "...", "-----END RSA PRIVATE KEY-----"]
-    }
-}
-```
-To trigger the action sequence, use following wsk CLI:
-```sh
-$ wsk -i trigger create everyEightSeconds --feed /whisk.system/alarms/alarm -p cron "*/8 * * * * *"  --param-file alarm_payload.json
-$ wsk -i rule create alarm_trigger_rule everyEightSeconds mySequence
 ```
