@@ -142,12 +142,33 @@ storage through scp commands. You can refer to https://github.com/FLARE-forecast
 * After finishes the job, the function run flare_pushworkdir.sh that pushes current working directory with time stamp to the remote storage. You can refer to https://github.com/FLARE-forecast/FLAREv1/wiki/Naming-scheme-for-container-data for more infomation.
 * Finally it should use flare_triggernext.sh to trigger next action. The scheme is described here: https://docs.google.com/drawings/d/1vuVv8oTUOf1VD017zIsQ6Jdoys8al-Zy_55RJZvDK2Y/edit
 
+**wsk trigger deployment after creating all the actions**
+```sh
+wsk trigger create flare-download-noaa-ready-fcre
+wsk rule create flare-download-noaa-rule flare-download-noaa-ready-fcre flare-process-noaa
+
+wsk trigger create flare-download-observations-ready-fcre
+wsk rule create flare-process-observations-rule flare-download-observations-ready-fcre flare-process-observations
+
+wsk trigger create flare-drivers-ready-fcre
+wsk rule create flare-generate-forecast-rule flare-drivers-ready-fcre flare-generate-forecast
+
+wsk trigger create flare-forecast-ready-fcre
+wsk rule create flare-visualize-rule flare-forecast-ready-fcre flare-visualize
+
+# flare-data-repo-push-fcre should be a webhook
+wsk rule create flare-download-observations-rule flare-data-repo-push-fcre flare-download-observations
+
+wsk rule create compound-trigger-rule1 flare-noaa-ready-fcre compound-trigger
+wsk rule create compound-trigger-rule2 flare-observations-ready-fcre compound-trigger
+```
+
 The information about next trigger should be included at the end of flare-config.yml, which is stored at the remote storage 
 ```yaml
 ## Openwhisk Settings
 openwhisk:
-  apihost: 
-  auth: 
+  days-look-back: 0
+  container-dependencies: "flare-download-noaa"
   next-trigger:
     name: flare-download-data-ready-fcre
     payload: 
