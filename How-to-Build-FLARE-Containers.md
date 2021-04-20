@@ -59,7 +59,7 @@ $ git submodule add git@github.com:FLARE-forecast/flare_lake_examples.git
 
 [04_visualize.R](https://www.diffchecker.com/31XlWl4I)
 
-[visualization/manager_plot.R](https://www.diffchecker.com/xye2HHKB)
+[visualization/manager_plot.R](https://www.diffchecker.com/FhAymQoC)
 
 ### Build Image
 
