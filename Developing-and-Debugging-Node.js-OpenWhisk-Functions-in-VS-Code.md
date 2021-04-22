@@ -86,7 +86,7 @@ Here is how to deploy the function locally.
 $ cd FLARE_DEBUG_NODEJS/functions/$FLARE_CONTAINER_NAME
 $ docker build -t <dockerhub-name>/openwhisk-$FLARE_CONTAINER_NAME .
 $ docker push <dockerhub-name>/openwhisk-$FLARE_CONTAINER_NAME
-### if the openwhisk action is not created before, '-t' is timeout flag
+### if the openwhisk action is not created before, -t [time in ms] -m [memory in MB]
 $ wsk action create $FLARE_CONTAINER_NAME --docker <dockerhub-name>/openwhisk-$FLARE_CONTAINER_NAME -t 18000000
 ### if the openwhisk action is already existed
 $ wsk action update $FLARE_CONTAINER_NAME --docker <dockerhub-name>/openwhisk-$FLARE_CONTAINER_NAME -t 18000000
@@ -179,3 +179,9 @@ openwhisk:
     payload: '{"FLARE_VERSION":"21.01.2", "container_name":"flare-download-noaa", "lake":"fcre", "s3_endpoint": "xxx", "s3_access_key":"xxx", "s3_secret_key":"xxx", "openwhisk_apihost": "xxx", "openwhisk_auth":"xxx", "ssh_key":["-----BEGIN RSA PRIVATE KEY-----",..., "-----END RSA PRIVATE KEY-----"]}'
 ```
 
+## Trouble shooting
+If vscode remote-ssh keeps reconnecting from Jetstream server, try to add the following line to .bashrc file on remote machine: 
+
+export VSCODE_DISABLE_PROC_READING=true
+
+https://github.com/microsoft/vscode-remote-release/issues/4205
