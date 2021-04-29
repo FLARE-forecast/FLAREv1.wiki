@@ -175,8 +175,8 @@ openwhisk:
   days-look-back: 0
   container-dependencies: "flare-download-noaa"
   next-trigger:
-    name: flare-download-data-ready-fcre
-    payload: '{"FLARE_VERSION":"21.01.2", "container_name":"flare-download-noaa", "lake":"fcre", "s3_endpoint": "xxx", "s3_access_key":"xxx", "s3_secret_key":"xxx", "openwhisk_apihost": "xxx", "openwhisk_auth":"xxx", "ssh_key":["-----BEGIN RSA PRIVATE KEY-----",..., "-----END RSA PRIVATE KEY-----"]}'
+    name: flare-download-noaa-ready-fcre
+    container_name: flare-process-noaa
 ```
 
 ## Trouble shooting
