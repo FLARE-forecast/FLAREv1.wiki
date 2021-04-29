@@ -34,7 +34,7 @@ openwhisk:
   container-dependencies: ""
   next-trigger:
     name: flare-drivers-ready-fcre
-    payload: '{"FLARE_VERSION":"21.01.2", "container_name":"flare-generate-forecast", "lake":"fcre", "s3_endpoint": "xxx", "s3_access_key":"xxx", "s3_secret_key":"xxx", "openwhisk_apihost": "xxx", "openwhisk_auth":"xxx", "ssh_key":["-----BEGIN RSA PRIVATE KEY-----",..., "-----END RSA PRIVATE KEY-----"]}'
+    container_name: flare-generate-forecast
 ```
 
 The payload for compound-trigger is stored in flare-config.yml of flare-process-observations and flare-process-noaa. Remember to include type field with value "noaa" or "observations". For example,
@@ -45,7 +45,8 @@ openwhisk:
   container-dependencies: "flare-download-observations"
   next-trigger:
     name: flare-observations-ready-fcre
-    payload: '{"type":"observations", "FLARE_VERSION":"21.01.2", "container_name":"compound-trigger", "lake":"fcre", "s3_endpoint": "xxx", "s3_access_key":"xxx", "s3_secret_key":"xxx", "openwhisk_apihost": "xxx", "openwhisk_auth":"xxx", "ssh_key":["-----BEGIN RSA PRIVATE KEY-----",..., "-----END RSA PRIVATE KEY-----"]}'
+    container_name: compound-trigger
+    type: observations
 ```
 
 To test compound-trigger as an action only,
