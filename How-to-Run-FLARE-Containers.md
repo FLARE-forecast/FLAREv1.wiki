@@ -1,5 +1,5 @@
 **NOTE:** For running the commands, set `FLARE_CONTAINER_NAME` environment variable to the container name you are willing to run:
-- flare-download-noaa (Under Progress, Not Functional Yet)
+- flare-download-noaa
 - flare-process-noaa
 - flare-download-observations
 - flare-process-observations
@@ -27,7 +27,7 @@ flare-download-noaa
 If you want to use a specific version, set `FLARE_VERSION` environment variable. For instance:
 
 ```bash
-$ export FLARE_VERSION=21.01.2
+$ export FLARE_VERSION=21.01.4
 ```
 
 If no version is specified, the default `latest` tag will be used.
@@ -35,7 +35,7 @@ If no version is specified, the default `latest` tag will be used.
 
 # Prerequisite
 
-Make sure you can [access GitHub with SSH](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/connecting-to-github-with-ssh).
+Make sure you can [access GitHub with SSH], if you are using a private repository. (https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/connecting-to-github-with-ssh).
 
 
 # Run Container
