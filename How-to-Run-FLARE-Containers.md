@@ -59,7 +59,7 @@ $ source<(wget -O - https://raw.githubusercontent.com/FLARE-forecast/FLARE-conta
 Change the `flare-config.yml` file and update your GitHub user-name and user-email and any other settings you want:
 
 ```bash
-$ vi /opt/flare/shared/$FLARE_CONTAINER_NAME/flare-config.yml
+$ vi ~/flare-host/shared/$FLARE_CONTAINER_NAME/flare-config.yml
 ```
 
 
@@ -68,7 +68,7 @@ $ vi /opt/flare/shared/$FLARE_CONTAINER_NAME/flare-config.yml
 Run the `flare-host.sh` script:
 
 ```bash
-$ /opt/flare/$FLARE_CONTAINER_NAME/flare-host.sh
+$ ~/flare-host/$FLARE_CONTAINER_NAME/flare-host.sh
 ```
 
 It runs the container and the container runs the `flare-container.sh` script which does the job.
